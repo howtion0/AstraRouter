@@ -1,0 +1,14 @@
+{
+  "name": "@astra/agent-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "../../node_modules/.bin/tsc -p tsconfig.json",
+    "smoke": "node dist/cli.js smoke"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.6.1",
+    "@earendil-works/pi-ai": "1.6.1"
+  }
+}

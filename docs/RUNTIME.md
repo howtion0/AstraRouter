@@ -1,0 +1,43 @@
+# 统一 TypeScript 运行时
+
+入口 `src/controller/main.ts`。systemd只启动一个Node进程：Router/NPU/组网状态是Worker线程；DeepSeek任务临时创建Agent线程，结果落盘后退出。所有线程共用依赖安装目录，但各自有V8堆；线程并非安全隔离。
+
+## 板端当前安装
+
+- 源码：`/home/cat/AstraRouter`，Node24.22.3：`/home/cat/.local/opt/node-v24.22.3-linux-arm64/bin/node`。
+- 原始lnxrouter：`/opt/astra-router/vendor/lnxrouter`，自己的Router资源在`/opt/astra-router`，需要与源码同步。
+- 服务：`astra-runtime.service`；旧的独立`astra-router.service`已停用，防止多个Node/端口冲突。
+- 状态：`/var/lib/astra-router/runtime/runtime.json`；事件输入：同目录`npu/environment.json`，格式`{"kind":"network-observation","summary":"简短观测"}`。没有事件时每分钟只检查文件和资源，不持续推理。
+- 管理端口：loopback18001，管理员随机密码在`/var/lib/astra-router/admin.secret`，不要提交它。
+- 凭据：板端`/home/cat/.config/astra-router/deepseek.env`，0600；仅Agent线程读取。源码、线程IPC与日志均无密钥。
+
+## 启动与查看
+
+```sh
+# 先在Mac取得依赖及原始lnxrouter，再传板；请阅读scripts/router-install.sh
+# npm cache同步后，板端离线安装
+npm ci --offline --ignore-scripts --no-audit --no-fund --cache .npm-cache
+bash scripts/runtime-install.sh
+sudo systemctl status astra-runtime.service
+sudo journalctl -u astra-runtime.service -n 30 --no-pager
+sudo cat /var/lib/astra-router/runtime/runtime.json
+sudo systemctl show astra-runtime.service -p MainPID -p MemoryCurrent -p MemoryMax -p MemorySwapMax
+sudo systemctl stop astra-runtime.service
+sudo systemctl start astra-runtime.service
+```
+
+Mac本地访问：`ssh -N -L 18001:127.0.0.1:18001 astra-board`，浏览器打开http://127.0.0.1:18001。服务已enable，但整机重启恢复未实测。首次准备上游脚本时standalone router-install会启动诊断服务；runtime-install将其关闭。
+
+## 限制与失败行为
+
+统一cgroup MemoryHigh192MiB、MemoryMax320MiB、MemorySwapMax0、CPUQuota100%；Router堆24MiB、NPU64MiB、Agent64MiB只是V8堆限制，不等于线程总RAM上限。原生RKLLM服务独立存在，不在这320MiB内。路由wrapper的原生子进程在统一unit内。
+
+MemAvailable不足1.5GiB或可用PSI报告压力时，不启动新模型任务；板内核未提供PSI时明确缺失，继续用内存门槛。NPU同事件失败指数退避到15分钟。SDK单轮无工具、上下文不累积。大模型每天最多6次，间隔10分钟；生产端额外15分钟冷却。默认部署unit开启两个升级开关，但只有实际事件产生wake才会消费；需要禁用可将ASTRA_ALLOW_CLOUD/ASTRA_NPU_WAKE改false再重启。
+
+队列：wake/pending → processing → results。只接收有界、未过期请求，调用前保存预算；崩溃留下的processing不会自动重试，避免重复付费。结果最多64份。Router失败会重启整个unit清理原生子进程；其他常驻线程最多重试3次。
+
+当前服务因网络管理需求以root运行；无模型Shell工具，但所有Worker共享同一Unix身份，不提供模块间权限隔离。不要将不可信第三方扩展放入该宿主。未来增加任意工具前需单独设计受限原生执行边界。
+
+## 已知结果
+
+2026-11-28初始统一宿主Router+NPU线程RSS约82MiB，可用内存约2.43GiB。统一Agent线程真实请求遇到DeepSeek连接超时，失败已记录；较早独立Pi SDK板测HTTP200/ASTRA_OK通过。这两项不能混为统一调用已通过。完整决策、24小时运行、整机重启和无线转发尚待实测。

@@ -1,0 +1,14 @@
+✔ reject control characters and interface injection (5.72241ms)
+✔ no takeover of same LAN/WAN and invalid subnet (4.913921ms)
+✔ private password is retained but not exposed (1.998758ms)
+✔ subnet overlap handles broad and narrow existing networks (1.478815ms)
+✔ offline hotspot has no Internet forwarding flag (1.055081ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 266.168704
+/home/cat/.cache/astra-router/lnxrouter-70c73efda0270ee76fa2ea9fb6ed12c255d01678: OK

@@ -1,0 +1,32 @@
+[Unit]
+Description=AstraRouter single Node process with module worker threads
+After=network.target rkllm-chat.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=/home/cat/AstraRouter
+Environment=ASTRA_STATE_DIR=/var/lib/astra-router/runtime
+Environment=ASTRA_ROUTER_ROOT=/opt/astra-router
+Environment=ASTRA_ROUTER_STATE=/var/lib/astra-router
+Environment=ASTRA_ROUTER_PORT=18001
+Environment=ASTRA_DEEPSEEK_ENV=/home/cat/.config/astra-router/deepseek.env
+Environment=ASTRA_ALLOW_CLOUD=true
+Environment=ASTRA_NPU_WAKE=true
+Environment=ASTRA_TUNNEL_THREAD=false
+ExecStart=/home/cat/.local/opt/node-v24.22.3-linux-arm64/bin/node --jitless /home/cat/AstraRouter/src/controller/dist/main.js
+Restart=on-failure
+RestartSec=10
+MemoryHigh=192M
+MemoryMax=320M
+MemorySwapMax=0
+CPUQuota=100%
+TasksMax=64
+KillMode=mixed
+TimeoutStopSec=20
+UMask=0077
+BindPaths=/var/lib/astra-router/shm:/dev/shm
+
+[Install]
+WantedBy=multi-user.target

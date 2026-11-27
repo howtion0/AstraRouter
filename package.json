@@ -1,0 +1,28 @@
+{
+  "name": "astra-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:router && npm run build:agent && npm run build:npu && npm run build:controller",
+    "build:router": "tsc -p src/router/tsconfig.json",
+    "build:agent": "tsc -p src/agent-worker/tsconfig.json",
+    "test": "npm run build && node --test src/router/dist/tests/*.test.js src/agent-worker/dist/tests/*.test.js src/npu-worker/dist/tests/*.test.js src/controller/dist/tests/*.test.js",
+    "start:router": "node --max-old-space-size=16 src/router/dist/server.js",
+    "smoke:agent": "node src/agent-worker/dist/cli.js smoke",
+    "build:npu": "tsc -p src/npu-worker/tsconfig.json",
+    "build:controller": "tsc -p src/controller/tsconfig.json",
+    "start": "node --jitless src/controller/dist/main.js"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.6.1",
+    "@earendil-works/pi-ai": "1.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

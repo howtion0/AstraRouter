@@ -1,0 +1,12 @@
+✔ only schema decisions accepted (7.159902ms)
+✔ resource pressure skips (1.241333ms)
+✔ summaries bounded and redact credentials (1.551165ms)
+✔ one wrapped JSON can be used but ambiguous objects cannot (3.862496ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.74981

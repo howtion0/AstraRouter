@@ -1,0 +1,6 @@
+*.rkllm
+*.rknn
+*.downloading
+*.part
+*.part.*
+*.aria2

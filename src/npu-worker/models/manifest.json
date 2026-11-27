@@ -1,0 +1,133 @@
+{
+  "checkedAt": "2026-11-28",
+  "models": [
+    {
+      "name": "Qwen2.5-1.5B",
+      "file": "Qwen2.5-1.5B-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/Qwen2.5-1.5B-rk3576-w4a16.rkllm",
+      "bytes": 1384979988,
+      "sha256": "885cc197700c447afe9734a603aa83330a38c642ea3fb6f4ec93e5c7f7dc57c3",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": true,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified"
+        ]
+      }
+    },
+    {
+      "name": "Qwen2.5-3B",
+      "file": "Qwen2.5-3B-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/Qwen2.5-3B-rk3576-w4a16.rkllm",
+      "bytes": 2357307316,
+      "sha256": "1e5d6a4a13fca09b195ce290241127a0daa869e6f7bffdeb9c0a0c06b2794e56",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": false,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified",
+          "exceeds 2 GiB; needs documented split or external storage"
+        ]
+      }
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "file": "DeepSeek-R1-Distill-Qwen-1.5B-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/DeepSeek-R1-Distill-Qwen-1.5B-rk3576-w4a16.rkllm",
+      "bytes": 1384979860,
+      "sha256": "916631f1fad7efc42e7298a0b658e39f0167d21aa44cfa15788ae3439c5ebe9a",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": true,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified"
+        ]
+      }
+    },
+    {
+      "name": "Llama-3.2-1B-Instruct",
+      "file": "Llama-3.2-1B-Instruct-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/Llama-3.2-1B-Instruct-rk3576-w4a16.rkllm",
+      "bytes": 1300605380,
+      "sha256": "283dea8afa2b3cfb16ed5bb2d819d47b363529f60cd84f59fab25ac574ee2bf1",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": true,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified"
+        ]
+      }
+    },
+    {
+      "name": "TinyLlama-1.1B-Chat-v1.0",
+      "file": "TinyLlama-1.1B-Chat-v1.0-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/TinyLlama-1.1B-Chat-v1.0-rk3576-w4a16.rkllm",
+      "bytes": 700987756,
+      "sha256": "74000a40e1e8014c38c6c1d3db9de7caa000d14e0bbf2b26e22b25f2878025a2",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": true,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified"
+        ]
+      }
+    },
+    {
+      "name": "internlm2-1_8b",
+      "file": "internlm2-1_8b-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/internlm2-1_8b-rk3576-w4a16.rkllm",
+      "bytes": 1347675332,
+      "sha256": "a14ba1d7442fc72736e06395b12d9b7f392e7695c4dd3ed8d28a96733782b931",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": true,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified"
+        ]
+      }
+    },
+    {
+      "name": "gemma-2b",
+      "file": "gemma-2b-rk3576-w4a16.rkllm",
+      "boardSource": "/home/cat/rkllm-models/gemma-2b-rk3576-w4a16.rkllm",
+      "bytes": 2593764316,
+      "sha256": "b30892a940659803e13aa347a4e47d93751adacc0be5e6551fcb0a552fb5f820",
+      "checksumType": "locally computed; not vendor authenticity proof",
+      "redistribution": "unverified; do not upload weights",
+      "source": "pre-existing board file; original conversion provenance unknown",
+      "downloadUrl": null,
+      "releaseCandidate": {
+        "eligibleByConservativeSize": false,
+        "published": false,
+        "blockers": [
+          "conversion provenance and redistribution terms unverified",
+          "exceeds 2 GiB; needs documented split or external storage"
+        ]
+      }
+    }
+  ]
+}

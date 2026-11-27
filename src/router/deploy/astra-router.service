@@ -1,0 +1,23 @@
+[Unit]
+Description=AstraRouter lightweight network manager
+After=NetworkManager.service
+Wants=NetworkManager.service
+StartLimitIntervalSec=120
+StartLimitBurst=5
+[Service]
+Type=simple
+WorkingDirectory=/opt/astra-router
+ExecStart=/opt/astra-router/runtime/node --jitless --max-old-space-size=12 /opt/astra-router/dist/server.js
+Restart=on-failure
+RestartSec=5
+MemoryHigh=50M
+MemoryMax=96M
+MemorySwapMax=0
+CPUQuota=50%
+TasksMax=48
+KillMode=mixed
+TimeoutStopSec=20
+UMask=0077
+BindPaths=/var/lib/astra-router/shm:/dev/shm
+[Install]
+WantedBy=multi-user.target

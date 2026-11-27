@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.runtime/
+.npm-cache/
+data/
+logs/
+/vendor/
+*.tar.gz
+*.tar.xz
+.DS_Store
+
+.cache/
+*.rkllm
+*.rknn

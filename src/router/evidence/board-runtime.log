@@ -1,0 +1,38 @@
+2026-11-27T16:30:28Z
+0.8.2
+700 root /dev/shm
+f3c3c30cbfaf411cafa72094c0bb9bfa4b9e1979b0b0581914c7a98edfbb7480  /opt/astra-router/vendor/lnxrouter
+d7ba8b98864ae609588fca7215d5b8b1f1c5dc36946640c0fdedd05da1d678fa  /opt/astra-router/dist/server.js
+d7ba8b98864ae609588fca7215d5b8b1f1c5dc36946640c0fdedd05da1d678fa  /home/cat/AstraRouter/src/router/dist/server.js
+MainPID=282253
+NRestarts=0
+MemoryCurrent=19173376
+ActiveState=active
+00400000-7fe4fc1000 ---p 00000000 00:00 0                                [rollup]
+Rss:               55052 kB
+Pss:               53024 kB
+Pss_Dirty:         15240 kB
+Pss_Anon:          15240 kB
+Pss_File:          37784 kB
+Pss_Shmem:             0 kB
+Shared_Clean:       2620 kB
+Shared_Dirty:          0 kB
+Private_Clean:     37192 kB
+Private_Dirty:     15240 kB
+Referenced:        55052 kB
+Anonymous:         15240 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+Nov 28 00:10:52 lubancat node[220954]: {"service":"astra-router","port":18001,"credentials":"/var/lib/astra-router/admin.secret"}
+Nov 28 00:13:04 lubancat node[228676]: {"service":"astra-router","port":18001,"credentials":"/var/lib/astra-router/admin.secret"}
+Nov 28 00:19:02 lubancat node[249178]: {"service":"astra-router","port":18001,"credentials":"/var/lib/astra-router/admin.secret"}
+Nov 28 00:28:09 lubancat node[282253]: {"service":"astra-router","port":18001,"credentials":"/var/lib/astra-router/admin.secret"}
+[{"dst":"default","gateway":"10.42.76.1","dev":"eth0","protocol":"dhcp","prefsrc":"10.42.76.124","metric":100,"flags":[]}]
+active

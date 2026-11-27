@@ -1,0 +1,12 @@
+{
+  "name": "@astra/router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone mini router UI and linux-router supervisor; no Pi SDK runtime dependency",
+  "scripts": {
+    "build": "../../node_modules/.bin/tsc -p tsconfig.json",
+    "test": "node --test dist/tests/*.test.js",
+    "start": "node --max-old-space-size=16 dist/server.js"
+  }
+}

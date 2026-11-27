@@ -1,0 +1,18 @@
+2026-11-28T01:13:16+08:00
+✔ split routes and placeholder private keys only (9.937712ms)
+✔ reject overlap including remote phone LAN (2.109912ms)
+✔ reject default route, IPv6, command injection and unknown fields (1.401049ms)
+✔ reject repeated or invalid public keys (1.254145ms)
+✔ reject malformed endpoint labels and noncanonical networks (11.504245ms)
+✔ hub forwards phone to board VPN address as well as home LAN (1.353502ms)
+✔ generated firewall shell parses and refuses no-argument activation (22.179318ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (185.560499ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384.175901
+{"backend":"kernel-wireguard","kernel":"6.1.99-rk3576","kernelSupport":"disabled","toolsInstalled":false,"ready":false,"deployed":false,"ipv6Supported":false}
