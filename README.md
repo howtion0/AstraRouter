@@ -22,7 +22,7 @@
 | [src/router](src/router) | 小型管理网页、配置校验、原生网络后端适配 |
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek Pi SDK 调用与短生命周期线程 |
-| [src/tailscaled](src/tailscaled) | 内核 / 用户态 WireGuard 能力探测与离线配置模板 |
+| [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
 | [src/csi-worker](src/csi-worker) | CSI / FTM 预留；AX210尚未安装 |
 | [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
 
@@ -41,7 +41,7 @@ npm test
 
 - 管理界面默认仅 `127.0.0.1:18001`，通过 SSH 转发访问。
 - 密钥只在板外部私有配置文件，不进入源码、Git 或日志。
-- 新服务 RAM 高水位192MiB、上限320MiB、Swap上限0；CPU配额100%。这不包含既有 RKLLM 服务，整个板的剩余内存还要单独检查。
+- 新服务 RAM 高水位192MiB、上限320MiB、Swap上限0；CPU亲和性限制为两个逻辑核，CPUQuota=200%限制总CPU时间。这不包含既有 RKLLM 服务，整个板的剩余内存还要单独检查。
 - 云升级最多每天6次、间隔至少10分钟；NPU生产端至少15分钟。输入有大小/过期检查，无自动 Shell 或网络配置工具。
 - **模型只选一个下载，切勿全部下载。** 七个权重合计约11GB，文件大小不是推理内存。详见 [模型目录](src/npu-worker/models)。
 
@@ -49,6 +49,6 @@ npm test
 
 Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
 
-AX210未安装，AP吞吐、DHCP/NAT真实无线链路、CSI、FTM尚未验证。内核未启用WireGuard；已找到无需重编的wireguard-go候选，当前完成能力探测与离线模板，尚未云端部署或打通VPN。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
+AX210未安装，AP吞吐、DHCP/NAT真实无线链路、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
 
 要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。

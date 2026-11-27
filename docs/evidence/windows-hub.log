@@ -1,0 +1,16 @@
+UTC=2026-11-27T19:03:33.0460095Z
+=== WIREGUARD SAFE COUNTERS ===
+xgmqr4KpOAvswkzyL/h06WGX4rEfLkY4lfvm9zoAaSQ=	1795806140
+xgmqr4KpOAvswkzyL/h06WGX4rEfLkY4lfvm9zoAaSQ=	5476	4828
+xgmqr4KpOAvswkzyL/h06WGX4rEfLkY4lfvm9zoAaSQ=	192.168.1.192:42922
+=== TCP22 OVER TUNNEL ===
+{"ComputerName":"10.88.0.2","RemoteAddress":{"Address":33576970,"AddressFamily":2,"ScopeId":null,"IsIPv6Multicast":false,"IsIPv6LinkLocal":false,"IsIPv6SiteLocal":false,"IsIPv6Teredo":false,"IsIPv4MappedToIPv6":false},"RemotePort":22,"InterfaceAlias":"AstraWGTest","SourceAddress":{"CimClass":{"CimSuperClassName":"CIM_IPProtocolEndpoint","CimSuperClass":"ROOT/StandardCimv2:CIM_IPProtocolEndpoint","CimClassProperties":"Caption Description ElementName InstanceID CommunicationStatus DetailedStatus HealthState InstallDate Name OperatingStatus OperationalStatus PrimaryStatus Status StatusDescriptions AvailableRequestedStates EnabledDefault = 2 EnabledState OtherEnabledState RequestedState = 12 TimeOfLastStateChange TransitioningToState = 12 CreationClassName SystemCreationClassName SystemName NameFormat OtherTypeDescription ProtocolIFType = 4096 ProtocolType Address AddressOrigin = 0 AddressType IPv4Address IPv6Address IPVersionSupport PrefixLength SubnetMask AddressFamily AddressState InterfaceAlias InterfaceIndex IPAddress PreferredLifetime PrefixOrigin SkipAsSource Store SuffixOrigin Type ValidLifetime","CimClassQualifiers":"UMLPackagePath = \"CIM::Network::ProtocolEndpoints\" ClassVersion = \"1.0.0\" dynamic = True locale = 1033 provider = \"nettcpip\"","CimClassMethods":"RequestStateChange Create","CimSystemProperties":"Microsoft.Management.Infrastructure.CimSystemProperties"},"CimInstanceProperties":["Caption","Description","ElementName","InstanceID","CommunicationStatus","DetailedStatus","HealthState","InstallDate","Name = \";:8BB8:8;55A?55;55;\"","OperatingStatus","OperationalStatus","PrimaryStatus","Status","StatusDescriptions","AvailableRequestedStates","EnabledDefault = 2","EnabledState","OtherEnabledState","RequestedState = 12","TimeOfLastStateChange","TransitioningToState = 12","CreationClassName = \"\"","SystemCreationClassName = \"\"","SystemName = \"\"","NameFormat","OtherTypeDescription","ProtocolIFType = 4096","ProtocolType","Address","AddressOrigin = 0","AddressType","IPv4Address = \"10.88.0.1\"","IPv6Address","IPVersionSupport","PrefixLength = 32","SubnetMask","AddressFamily = 2","AddressState = 4","InterfaceAlias = \"AstraWGTest\"","InterfaceIndex = 75","IPAddress = \"10.88.0.1\"","PreferredLifetime = 10675199.02:48:05.4775807","PrefixOrigin = 1","SkipAsSource = False","Store = 1","SuffixOrigin = 1","Type = 1","ValidLifetime = 10675199.02:48:05.4775807"],"CimSystemProperties":{"Namespace":"ROOT/StandardCimv2","ServerName":"LAPTOP-JQQD9L56","ClassName":"MSFT_NetIPAddress","Path":null}},"TcpTestSucceeded":true}
+=== SCOPED FIREWALL ===
+{"LocalAddress":"192.168.1.193","RemoteAddress":"192.168.1.192"}
+{"Protocol":"UDP","LocalPort":"51876"}
+=== ORIGINAL NETWORK ===
+{"InterfaceAlias":"WLAN","NextHop":"192.168.1.1"}
+[{"InterfaceAlias":"AstraWGTest","Forwarding":0,"NlMtu":1280},{"InterfaceAlias":"WLAN","Forwarding":0,"NlMtu":1500}]
+[{"Name":"Tailscale","Status":4,"StartType":2},{"Name":"WireGuardTunnel$AstraWGTest","Status":4,"StartType":3}]
+
+SSH_EXIT=0

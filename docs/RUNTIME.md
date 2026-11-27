@@ -30,7 +30,7 @@ Mac本地访问：`ssh -N -L 18001:127.0.0.1:18001 astra-board`，浏览器打�
 
 ## 限制与失败行为
 
-统一cgroup MemoryHigh192MiB、MemoryMax320MiB、MemorySwapMax0、CPUQuota100%；Router堆24MiB、NPU64MiB、Agent64MiB只是V8堆限制，不等于线程总RAM上限。原生RKLLM服务独立存在，不在这320MiB内。路由wrapper的原生子进程在统一unit内。
+统一cgroup MemoryHigh192MiB、MemoryMax320MiB、MemorySwapMax0；CPUAffinity=0 1限制最多两个逻辑核。生产服务实际具有cpu.max；CPUQuota=200%限制总CPU时间为两个逻辑核的额度。此前临时测试未暴露cpu.max，不能泛化为内核不支持；Router堆24MiB、NPU64MiB、Agent64MiB只是V8堆限制，不等于线程总RAM上限。原生RKLLM服务独立存在，不在这320MiB内。路由wrapper的原生子进程在统一unit内。
 
 MemAvailable不足1.5GiB或可用PSI报告压力时，不启动新模型任务；板内核未提供PSI时明确缺失，继续用内存门槛。NPU同事件失败指数退避到15分钟。SDK单轮无工具、上下文不累积。大模型每天最多6次，间隔10分钟；生产端额外15分钟冷却。默认部署unit开启两个升级开关，但只有实际事件产生wake才会消费；需要禁用可将ASTRA_ALLOW_CLOUD/ASTRA_NPU_WAKE改false再重启。
 
@@ -49,3 +49,5 @@ Router、NPU、WireGuard状态三线程共用一个PID，23项板端测试通过
 板原DNS8.8.8.8和114.114.114.114在本次测试超时。独立service drop-in `lab-dns.conf`将runtime/resolv.conf只读挂入该unit的/etc/resolv.conf，使用Kali10.42.76.1；没有改板全局resolv.conf。解析已恢复但HTTPS连接仍超时，不能称云端已修复。此drop-in仅适合当前Kali直连实验环境，换网络请移除它并daemon-reload/restart。源码示例在src/controller/deploy/lab-dns.conf.example。
 
 原始证据位于docs/evidence/runtime。失联后服务继续存在、日志更新已检查；无机器重启测试、无24小时持续性结论。
+
+WireGuard更新：同一Node内的tunnel线程管理一个wireguard-go原生子进程，也在统一cgroup/CPU亲和性范围内；读取私有backend.json并将状态推回主线程。Windows模拟云端握手、Mac经WindowsSSH中继访问板UI已通过，参见docs/tunnel.md及docs/windows-hub.md。

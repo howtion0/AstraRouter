@@ -1,0 +1,22 @@
+[
+  {
+    "stopRemovedInterface": true
+  },
+  {
+    "restartHandshake": true,
+    "defaultRouteUnchanged": true,
+    "runtime": {
+      "backend": "wireguard-go",
+      "state": "running",
+      "error": "",
+      "pid": 801313,
+      "interface": "wg-astra",
+      "lastHandshake": 1795806290,
+      "handshakeRecent": true,
+      "receivedBytes": 92,
+      "sentBytes": 180,
+      "rssBytes": 3440640,
+      "homeForwarding": false
+    }
+  }
+]

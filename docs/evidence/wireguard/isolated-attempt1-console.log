@@ -1,0 +1,6 @@
+Running as unit: astra-wg-proof-20261128-0221.service
+{"startedAt": "2026-11-28T02:57:26+0800", "passed": false, "exitCode": 1, "networkScope": "two temporary network namespaces only", "samples": [], "error": "FileNotFoundError", "cleanup": {"namespacesAbsent": true, "processesExited": true, "errors": []}, "elapsedSeconds": 0.007, "processMemoryPeaks": {}, "cgroupFinal": {"memory.current": "9293824", "memory.peak": "9695232", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"}}
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 222ms
+CPU time consumed: 214ms

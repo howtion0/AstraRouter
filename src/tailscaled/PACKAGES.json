@@ -1,0 +1,23 @@
+{
+  "accessDate": "2026-11-28",
+  "source": "Debian bookworm main signed Packages index, arm64; pinned versions, not a claim of latest upstream",
+  "verification": "Debian InRelease gpgv with system archive keyring; Packages SHA256 matched signed InRelease; archive hashes matched Packages",
+  "packages": [
+    {
+      "name": "wireguard-go",
+      "version": "0.0.20220316-1+b4",
+      "architecture": "arm64",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard-go/wireguard-go_0.0.20220316-1+b4_arm64.deb",
+      "sha256": "b2321ad498293ca2264afde55ea9e5b063156a6e130a2da4766b320559c6d1f5",
+      "bytes": 755212
+    },
+    {
+      "name": "wireguard-tools",
+      "version": "1.0.20210914-1+b1",
+      "architecture": "arm64",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard/wireguard-tools_1.0.20210914-1+b1_arm64.deb",
+      "sha256": "83ad3d2aa77b22485adc72bcc674e5919e915e6400e6e5435547a9355e16b9a5",
+      "bytes": 89272
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-27T19:05:49.265819+00:00",
+  "path": "Mac localhost:18081 \u2192 SSH via Windows \u2192 WireGuard 10.88.0.2 \u2192 board localhost:18001",
+  "checks": [
+    {
+      "path": "/health",
+      "http": 200,
+      "bytes": 39,
+      "body": {
+        "service": "astra-router",
+        "ready": true
+      }
+    },
+    {
+      "path": "/",
+      "http": 200,
+      "bytes": 2623,
+      "body": "HTML received"
+    }
+  ]
+}

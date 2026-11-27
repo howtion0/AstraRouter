@@ -44,7 +44,7 @@
 <rect x="1120" y="520" width="200" height="140" rx="18" fill="#fff" stroke="#d4b56c" stroke-width="2"/>
 <text x="1140" y="558" font-size="25" fill="#273e58" font-weight="700" text-anchor="start">tailscaled</text>
 <text x="1140" y="596" font-size="19" fill="#233248" font-weight="400" text-anchor="start">状态 / 配置线程</text>
-<text x="1140" y="630" font-size="17" fill="#65758a" font-weight="400" text-anchor="start">非 Tailscale 服务</text>
+<text x="1140" y="630" font-size="17" fill="#65758a" font-weight="400" text-anchor="start">管理原生 WG-Go 进程</text>
 <path d="M940 660V730" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="955" y="702" font-size="17" fill="#718397" font-weight="400" text-anchor="start">需要大模型时</text>
 <rect x="790" y="730" width="280" height="95" rx="17" fill="#fff8e9" stroke="#e1c98e" stroke-width="2"/>
@@ -80,7 +80,7 @@
 <text x="615" y="1134" font-size="18" fill="#718397" font-weight="400" text-anchor="start">转发 / NAT</text>
 <rect x="480" y="1160" width="240" height="72" rx="18" fill="#e9eff6" stroke="#c3d0de" stroke-width="2"/>
 <text x="600" y="1205" font-size="21" fill="#334d67" font-weight="600" text-anchor="middle">上游网络 / Internet</text>
-<text x="470" y="1260" font-size="21" fill="#234c74" font-weight="600" text-anchor="start">网络数据由系统转发，不经过 LLM。</text>
+<text x="470" y="1260" font-size="21" fill="#234c74" font-weight="600" text-anchor="start">路由流量不经过 LLM。</text>
 <rect x="60" y="520" width="280" height="220" rx="20" fill="#f6f7f9" stroke="#a8b0bd" stroke-width="2" stroke-dasharray="8 7"/>
 <text x="85" y="563" font-size="29" fill="#637184" font-weight="700" text-anchor="start">CSI / FTM</text>
 <rect x="230" y="580" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
@@ -96,16 +96,16 @@
 <rect x="1440" y="270" width="300" height="390" rx="22" fill="#f6f7f9" stroke="#a8b0bd" stroke-width="2" stroke-dasharray="8 7"/>
 <text x="1465" y="315" font-size="29" fill="#637184" font-weight="700" text-anchor="start">远程访问</text>
 <rect x="1650" y="286" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
-<text x="1662" y="306" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
+<text x="1662" y="306" font-size="16" fill="#926011" font-weight="600" text-anchor="start">部分</text>
 <rect x="1470" y="350" width="240" height="74" rx="15" fill="#fff" stroke="#cad0d8" stroke-width="2" stroke-dasharray="8 7"/>
-<text x="1590" y="397" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">手机 WireGuard</text>
+<text x="1590" y="397" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">Mac 管理端 · SSH</text>
 <path d="M1590 424V475" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
 <rect x="1470" y="475" width="240" height="80" rx="15" fill="#fff" stroke="#cad0d8" stroke-width="2" stroke-dasharray="8 7"/>
-<text x="1590" y="524" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">阿里云中转</text>
-<text x="1465" y="598" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">尚未部署；内核 WG 不支持</text>
-<text x="1465" y="629" font-size="19" fill="#7a8798" font-weight="400" text-anchor="start">备选 wireguard-go · 未部署</text>
+<text x="1590" y="524" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">Windows 模拟 hub</text>
+<text x="1465" y="598" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">Windows ↔ 板：握手通过</text>
+<text x="1465" y="629" font-size="19" fill="#7a8798" font-weight="400" text-anchor="start">公网 / 手机 VPN：待验证</text>
 <path d="M1440 590H1320" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
-<text x="1368" y="570" font-size="17" fill="#7a8798" font-weight="400" text-anchor="start">规划</text>
+<text x="1368" y="570" font-size="17" fill="#7a8798" font-weight="400" text-anchor="start">状态</text>
 <rect x="1440" y="730" width="300" height="160" rx="22" fill="#fff8e9" stroke="#d4b56c" stroke-width="2"/>
 <text x="1465" y="774" font-size="29" fill="#785b24" font-weight="700" text-anchor="start">DeepSeek API</text>
 <text x="1465" y="808" font-size="19" fill="#7d725b" font-weight="400" text-anchor="start">独立 SDK 曾调用成功</text>
@@ -117,6 +117,11 @@
 <text x="1440" y="994" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">线程间：消息 + 持久队列</text>
 <text x="1440" y="1030" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">跨进程：本地模型 API</text>
 <text x="1440" y="1066" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">跨网络：HTTPS / 规划 VPN</text>
+<rect x="810" y="1195" width="510" height="70" rx="16" fill="#edf7ef" stroke="#9fc7aa" stroke-width="2"/>
+<text x="830" y="1223" font-size="22" fill="#305b3e" font-weight="600">WireGuard-Go 原生进程 → TUN</text>
+<text x="830" y="1251" font-size="17" fill="#597563">省内存后端 · Windows 模拟链路实测通过</text>
+<path d="M1220 660V690H1340V1230H1320" fill="none" stroke="#63768b" stroke-width="2" marker-end="url(#arrow)"/>
+<text transform="translate(1358 990) rotate(90)" font-size="15" fill="#718397">配置 / 启停 / 状态</text>
 <rect x="60" y="1320" width="1680" height="66" rx="18" fill="#fff" stroke="#d6dee8" stroke-width="2"/>
 <text x="84" y="1362" font-size="21" fill="#526a82" font-weight="600" text-anchor="start">验证状态</text>
 <rect x="210" y="1340" width="75" height="28" rx="14" fill="#e4f2e9" stroke="#e4f2e9" stroke-width="2"/>

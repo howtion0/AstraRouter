@@ -1,133 +1,93 @@
-# AstraRouter 私有子网访问
+# 用户态 WireGuard 后端
 
-本模块沿用目录名 `src/tailscaled`，实际实现是 **内核 WireGuard 的只读检测与离线配置生成 Worker**，没有运行或复制 Tailscale。它在 controller 的同一个 Node 进程中运行一个线程，不新增 Node 守护进程；默认检测路径保留内核 WireGuard，另外报告用户态 WireGuard 候选能力；当前没有运行任何隧道后端。
+`src/tailscaled` 沿用原目录名，实际管理 **wireguard-go + wireguard-tools**，没有运行或复制 Tailscale。TypeScript 控制逻辑在统一 Node 的 tunnel Worker 线程；WireGuard 加解密由一个原生 Go 子进程承担，经 TUN 进入 Linux 网络栈。无需重编内核，不依赖 AX210。
 
-用户已决定本阶段先完成本地代码及 Git 同步，云端部署以后进行。当前没有建立远程访问隧道，也没有修改板卡默认路由、网络接口、防火墙或 SSH。
+## 本次已经实现和验证
 
-## 拓扑与访问方式
+2026-11-28，LubanCat-3 / RK3576 / Debian12 / Linux6.1.99-rk3576：
 
-```text
-手机 WireGuard 客户端
-       │ 加密 UDP，固定公网 endpoint
-       ▼
-云服务器 / WireGuard hub
-       │ 加密 UDP，板卡主动连接并保活
-       ▼
-RK3576 / WireGuard 子网路由端
-       │ 受限转发；必要时仅对远程手机地址做 SNAT
-       ▼
-家中设备原有内网 IP：HTTP(S)、SSH 等
-```
+- 原厂 `CONFIG_TUN=m`、tun.ko 已加载。`CONFIG_WIREGUARD` 仍未启用，内核版本未改变。
+- 在 Mac 下载并验证 Debian ARM64 go/tools 两包，传板离线安装；无内核、DKMS、编译器或额外 Node 守护进程。
+- 双隔离 namespace：真实非零握手，3次ping零丢包，1MiB HTTP传输SHA256一致；主机接口与路由前后相同，临时key/process/namespace/socket已清理。
+- Windows 模拟 hub `10.88.0.1`，板端 `10.88.0.2`：经 Kali NAT 主动连接，实际握手与SSH通过。
+- Mac经Windows SSH跳板访问板VPN地址，再通过SSH本地转发访问管理页面：`/`与`/health`均HTTP200。
+- 生产后端停止时移除自有接口/路由，重新启用后恢复握手；默认路由不变。
 
-这是三层 hub-and-spoke 子网路由。手机访问 `http://设备内网IP` 或 `ssh 用户@设备内网IP`，不需要在每台家庭设备上安装 VPN。没有二层桥接、广播或 mDNS 自动发现；没有自动 NAT 打洞、DERP、账号控制面或 Tailscale 的 ACL 功能。公网 hub 是所有远程访问流量的中转点，其带宽和链路延迟影响速度；不能承诺所有网络下均能连通 UDP。
+**边界：这是同一现场网络中的模拟云端，不是公网阿里云部署。Mac当前使用SSH中继，不是整台Mac加入三层VPN；手机端及家庭子网转发尚未开启。** 两个终端的既有默认路由、Windows Tailscale、板端 RKLLM 服务保持正常。
 
-`vpnSubnet` 使用一个与家庭、云 VPC、手机所处网络均不重叠的私有 `/24`：hub `.1`、板卡 `.2`、手机 `.3`。目前只支持一台板卡、一部手机和一个家庭子网、IPv4。手机 VPN AllowedIPs 仅包含这三个隧道地址及家庭子网，不接管手机全网流量。家庭终端自己的防火墙与登录认证仍然生效。
+证据：[隔离测试](evidence/wireguard/isolated/result.json)、[Mac网页](evidence/wireguard/mac-web-via-windows.json)、[生命周期](evidence/wireguard/wireguard-lifecycle.json)、[Windows](evidence/windows-hub.log)。前两次未完整通过的测试及初次安装失败日志保留，不混作成功。
 
-## 板端实测
+## 安装与来源
 
-2026-11-28，`ssh astra-board`，内核 `6.1.99-rk3576`：
-
-- headers `.config` 明确 `# CONFIG_WIREGUARD is not set`。
-- `modprobe -n wireguard` 报模块不存在。
-- 没有 `wg` 工具。
-- 因此本内核不能直接启用此方案，安装 `wireguard-tools` 本身不能补齐内核能力。当前 `ready:false` 是预期诊断结果，不是隧道通过。
-
-内核路径以后需要匹配厂商配置的 WireGuard 和密码学支持；但本项目不必为此重编内核，优先采用下面的用户态方案。本轮仅核查，未安装模块、替换内核、重启或启动用户态后端。不能以离线模板测试代替真实握手/流量测试。
-
-## 无需重编内核的首选路线
-
-2026-11-28 只读实测：板上 `/dev/net/tun` 是字符设备，`CONFIG_TUN=m`；`modprobe -n -v tun` 找到 `/lib/modules/6.1.99-rk3576/kernel/drivers/net/tun.ko`，但 `/sys/module/tun` 当前不存在，即模块尚未加载。本轮没有执行 modprobe 加载。`wireguard-go`、`wireguard-tools` 当前均未安装，Debian 12 ARM64 包可用。首选 **wireguard-go + wireguard-tools + 现有 TUN**。WireGuard 加解密在用户态原生进程运行，解密数据通过 TUN 交给 Linux IP 路由及防火墙；不依赖 `CONFIG_WIREGUARD`。存在 TUN 节点不等于接口创建和业务流量已经验收，仍需后续测试权限、实际建链与流量。
-
-| 候选 | 当前核实 | 选择理由与边界 |
-|---|---|---|
-| wireguard-go | Debian bookworm ARM64 候选 `0.0.20220316-1+b4`；tools `1.0.20210914-1+b1`；均仅依赖 libc6 ≥ 2.34 | 优先：可用 Debian 二进制包，保留现有 WireGuard 配置和三层路由设计，无需 Go 编译器或内核编译 |
-| BoringTun | 官方支持 `aarch64-unknown-linux-gnu`，用户态 Rust 实现，可由 wg 配置 | 备选；官方安装主要走 cargo，master 当前有重构提示，额外引入构建/版本固定工作。本轮未核实 Debian 12 现成包，不承诺更省内存 |
-| tailscaled | 官方支持 TUN 与 `--tun=userspace-networking` 两种路由模式 | 普通 Linux TUN 模式也无需 WireGuard 内核模块，但需要其控制面/设备授权。无 TUN netstack 模式也能做子网访问，但重建 TCP/UDP、ICMP 仅支持重构 ping，不是完整三层转发。不会自动切换现有 hub 方案 |
-
-来源：[Debian wireguard-go ARM64](https://packages.debian.org/bookworm/arm64/wireguard-go)、[Debian wireguard-tools ARM64](https://packages.debian.org/bookworm/arm64/wireguard-tools)、[WireGuard Go 官方使用说明](https://git.zx2c4.com/wireguard-go/about/)、[BoringTun 官方仓库](https://github.com/cloudflare/boringtun)、[Tailscale 子网路由模式](https://tailscale.com/docs/reference/kernel-vs-userspace-routers)、[Tailscale 无 TUN 模式](https://tailscale.com/docs/concepts/userspace-networking)。访问日期均为 2026-11-28。
-
-后续安装应显式选择这两个包并禁用 recommends：`apt-get --no-install-recommends install wireguard-go wireguard-tools`。**该命令此轮没有执行**。不要安装 `wireguard` 元包；`wireguard-tools` 的推荐项也可能引入内核模块/DKMS，所以仅避开元包不够。实际遵循本项目下载约束：在 Mac 下载 Debian 对应 ARM64 包、核查仓库签名索引/哈希，传到板后先模拟依赖事务，再离线安装，不能悄悄在板端下载。当前本机已有 apt 索引仅用于查询及 `apt-get -s --no-install-recommends` 模拟，见 `src/tailscaled/evidence/userspace-preflight.log`。
-
-官方用法是 `wireguard-go -f wg-astra` 前台创建 TUN，随后由 wg/ip 配置；这会新增一个原生 Go 进程。Node controller 仍为一个进程，不能把 Go 后端误称为 Node 内的 Worker 或承诺零额外进程。现有配置模板可复用，部署时需把启动/停止及进程清理集成到管理层；本次只增加候选状态，未实现自动选择或启动。没有私钥、握手或公网配置就不启动它。
-
-安装体积不等于 RAM。wireguard-go、BoringTun、tailscaled 在此板上的稳态 RSS/PSS、峰值 RAM、吞吐及 CPU 均未测量，不能承诺低于 50 MiB；需在真实吞吐负载下评估。
-
-## Worker 接口
-
-入口 `src/tailscaled/worker.ts`，独立构建入口对应 `src/tailscaled/dist/worker.js`。父进程使用 `new Worker(...)`。
-
-| 方向 | 消息 |
-|---|---|
-| Worker → controller | `{type:"ready",module:"tailscaled",backend:"kernel-wireguard",protocol:1}` |
-| 请求 → 响应 | `{type:"status",id}` → `{type:"status",id,data}` |
-| 请求 → 响应 | `{type:"templates",id,plan}` → `{type:"templates",id,data:{文件名:文本}}` |
-| 请求 → 响应 | `{type:"shutdown",id}` → `{type:"shutdown",id,ok:true}` 后退出线程 |
-| 失败 | `{type:"error",id,error:不含原始输入的说明}` |
-
-`ready` 消息只表示线程可接受请求；`status.data.ready` 表示检测到了内核支持和工具；`status.data.deployed` 本版本始终为 `false`，不能据此推断已有其他 VPN 的运行状态。status 不输出 WireGuard 密钥或运行配置；最多运行一次有 3 秒超时的 `modprobe -n` 模拟查询，不加载模块。`status.data.userspaceCandidate` 额外报告 backend、TUN 节点/配置、程序/工具是否存在，`runtimeVerified:false` 与 `deployed:false` 始终明确表示未验收；它不会把内核 `ready:false` 改成通过。没有自动轮询。线程隔离不等于安全隔离，只有可信 controller 可以提交消息。
-
-## 离线生成
-
-`plan.ts` 严格检查字段、IPv4 私网 CIDR、规范网络地址、重叠网段、接口名称、固定 endpoint、端口及 3 个独立的 32 字节公钥。拒绝 IPv6、默认路由、额外字段和注入字符。`otherLocalSubnets` 填写其他已知网络（云 VPC、上联、手机所在地等）；不要再次填写家庭目标网段自身。校验只能覆盖提供的信息，不能自动发现未来手机所在网段。冲突时应重新规划地址，不用更宽 AllowedIPs 绕过。
-
-示例形状（公钥占位符必须换成真实**公钥**；不是可直接部署配置）：
-
-```json
-{
-  "endpoint": "vpn.example.com:51820",
-  "homeSubnet": "10.77.0.0/24",
-  "vpnSubnet": "10.88.0.0/24",
-  "lanInterface": "wlan0",
-  "interfaceName": "wg-astra",
-  "hubPublicKey": "HUB_PUBLIC_KEY",
-  "boardPublicKey": "BOARD_PUBLIC_KEY",
-  "phonePublicKey": "PHONE_PUBLIC_KEY",
-  "masquerade": true,
-  "otherLocalSubnets": ["192.168.1.0/24"]
-}
-```
-
-地址只是示例；真实 LAN 及接口应由 router 模块最终配置决定，尤其不能把板卡当前管理上联误当作家庭 LAN。
-
-1. Linux hub 和板卡各自用 `scripts/prepare-config.sh generate-key /etc/wireguard/astra.key` 生成密钥；手机用其 WireGuard 客户端生成。只交换 `.pub` / 公钥，私钥留在产生它的设备。脚本依赖已安装 `wg`、使用 `umask 077`，拒绝覆盖已有文件，且不会启动网络。
-2. 把三端公钥及规划写入仓库以外的 `PLAN.json`。从项目根目录执行：
-   ```sh
-   node node_modules/typescript/bin/tsc -p src/tailscaled/tsconfig.json
-   node src/tailscaled/dist/cli.js /private/path/PLAN.json /private/path/new-output
-   ```
-   CLI 要求全新绝对输出目录，拒绝输出到当前项目目录内。输出 `hub.conf.in`、`board.conf.in`、`phone.conf.in` 与两份受限防火墙脚本。所有配置仍是占位私钥，不会连网。
-3. 各 Linux 端使用自己的私钥渲染：
-   ```sh
-   sudo sh prepare-config.sh render board.conf.in /etc/wireguard/astra.key /etc/wireguard/wg-astra.conf
-   ```
-   hub 选择自己的 `hub.conf.in`。必须确认本地私钥推导出的公钥与计划一致。手机将模板中的 Interface 私钥替换为手机本地密钥，或在客户端手工填写对应 Peer、Address、AllowedIPs；不把完整手机配置/二维码放入 Git 或日志。
-
-## 以后实际部署时的边界
-
-本轮不执行以下网络动作。部署前必须确认内核及工具、真实接口和地址、原有防火墙及云安全组。hub 开放规划的 UDP 端口（示例 51820），无需给整个家庭开放公网 TCP 端口。
-
-生成的防火墙脚本只有显式 `apply` / `remove` 才执行；无参数只显示用法退出。规则有 `astra-wg-hub` / `astra-wg-board` 注释，可重复执行；不清空其他规则，不修改 FORWARD 默认策略。脚本要求已明确启用 `net.ipv4.ip_forward=1`，自己不改 sysctl。部署时保留 SSH 管理路径和回滚通道，按需先启用 forwarding，再执行相关 `sh ROLE-firewall.sh apply`、`wg-quick up wg-astra`；停止时 `wg-quick down wg-astra`、`sh ROLE-firewall.sh remove`。默认不添加开机自动服务，也不自动恢复 sysctl，因为可能有其他路由服务依赖它。
-
-- hub 仅转发手机隧道 `/32` 到家庭网段和板卡隧道 IP；只允许对应已建立回包。
-- 板卡仅转发手机 `/32` 到指定 LAN/家庭子网；板卡自身额外允许手机访问 TCP 22、80、443。其它端口需要后续明确修改规则，不能默认开放任意本机服务。
-- `masquerade:true` 仅对手机 `/32` → 家庭子网、指定 LAN 做 MASQUERADE；家庭设备看到的来源是板卡 LAN 地址，因此通常不需要修改家庭网关回程路由。
-- `masquerade:false` 保留手机来源 IP，但家庭设备使用的网关必须能将手机隧道地址路由回板卡。缺回程路由时请求可能到达、回包却丢失。
-- 云上其它安全组、主机 nftables 规则、Docker chains 仍可能阻断；模板不证明其兼容性。不要盲目同时使用 iptables-legacy 和 nft 后端。失败时按握手、路由、FORWARD、NAT、终端防火墙逐层验证。
-
-## 验证与后续验收
+固定包版本与发布者SHA256见 [PACKAGES.json](../src/tailscaled/PACKAGES.json)：wireguard-go `0.0.20220316-1+b4`、wireguard-tools `1.0.20210914-1+b1`，来自 Debian bookworm main ARM64。仅依赖已存在的 libc6。
 
 ```sh
-node node_modules/typescript/bin/tsc -p src/tailscaled/tsconfig.json
-node --test src/tailscaled/dist/tests/*.test.js
+# Mac；下载到Git忽略的vendor/wireguard
+python3 scripts/fetch-wireguard.py
+ssh astra-board 'mkdir -p ~/AstraRouter/vendor/wireguard'
+scp vendor/wireguard/* astra-board:AstraRouter/vendor/wireguard/
+# 板端先只检查，再安装；--check不安装、不下载
+sudo bash scripts/wireguard-offline-install.sh --check /home/cat/AstraRouter/vendor/wireguard
+sudo bash scripts/wireguard-offline-install.sh --apply /home/cat/AstraRouter/vendor/wireguard
 ```
 
-本地/板端记录见 `src/tailscaled/evidence/board-validation.log`：配置拒绝规则、拆分路由、受限 NAT、hub 转发和 Worker 协议。真实隧道验收尚未执行：必须记录三端握手、手机经公网访问家庭设备网页/SSH、手机默认互联网流量未改道、当前管理 SSH 不受影响、断网重连，以及停止后自有规则清理。流量测试前后记录 RAM、CPU、吞吐及延迟；目前没有可声称的 WireGuard 稳态内存占用数据。
+安装脚本验证恰好两包、包名/架构/哈希与依赖模拟；实际 `dpkg --install` 只读本地包。第一次使用apt的no-download本地包模拟失败，最终分为apt只模拟＋dpkg离线安装。发布者来源由既有Debian archive keyring验证InRelease，Packages内容SHA匹配签名索引，再对包哈希；自算传输哈希与发布者索引校验分开记录。版本固定不等于宣称最新上游版本。不会安装`wireguard`元包或推荐的内核/DKMS。
 
-## 官方参考
+## 管理配置与启动
 
-访问日期 2026-11-28：
+统一服务 `astra-runtime.service` 设置 `ASTRA_TUNNEL_MANAGED=true`，状态目录 `/var/lib/astra-router/tunnel`：
 
-- [WireGuard Quick Start](https://www.wireguard.com/quickstart/)：内核接口、wg 工具、密钥与 NAT 保活。25 秒是此示例的保活设置，仍需依实际网络验证。
-- [WireGuard Linux 网络集成说明](https://www.wireguard.com/netns/)：接口、UDP socket 与路由。
+| 文件 | 用途 |
+|---|---|
+| `board.key` | 本地私钥，仅在本板生成，0600，不进入Git/日志 |
+| `backend.json` | 0600；`{enabled:boolean, plan?:TunnelPlan}`，只含公钥及网络规划 |
+| `status.json` | 定期状态，含原生PID、握手时间、RX/TX、RSS；没有私钥 |
 
-没有复制或修改第三方源码；仓库仅包含 AstraRouter 自己的校验、Worker 和配置生成脚本。
+使用 `src/tailscaled/scripts/prepare-config.sh generate-key /etc/wireguard/astra.key` 可独立生成本地key；交给托管后端时将它以0600安装为`board.key`。必须保留既有key，不要随意重生成导致对端公钥失效。公钥可用 `wg pubkey < board.key` 查询；不要输出私钥。
+
+完整 plan 字段和校验见 `src/tailscaled/plan.ts`：固定endpoint、公钥、家庭私有子网、独立VPN /24、接口名、已知其它子网。托管后端额外固定接口名为`wg-astra`，拒绝接管已存在的接口，检查本机实际地址与VPN子网重叠，核对本地私钥与plan.boardPublicKey。
+
+```json
+{"enabled": false}
+```
+
+这是安全的停用配置。启用需要完整合法plan和匹配key，不提供真实endpoint/key的模板不会启动。配置可用原子重命名写入；Worker每10秒读取，变化时先清理旧实例再重建。失败最多重试3次，至少间隔60秒；修正配置后才重置次数。启动前MemAvailable必须至少1.5GiB。
+
+当前实验配置将Windows `192.168.1.193:51876` 作为固定endpoint；hub地址`.1`、板`.2`、手机保留地址`.3`。手机公钥槽目前仅占位，不存在已部署的手机peer。生产时必须替换为真实手机公钥并配置hub。
+
+后端使用 `wireguard-go -f wg-astra`，通过 `wg set ... private-key 文件路径` 配置，私钥不进argv或线程IPC。只添加hub/phone两个 /32 路由，MTU1280、保活25秒；不改变默认路由，不自动启IP forwarding、防火墙或NAT。Go子进程受统一service的320MiB RAM/Swap0及CPU亲和性限制，`GOMAXPROCS=1`为当前省资源起点，不能当作最大吞吐配置。
+
+查询与停止：
+
+```sh
+sudo cat /var/lib/astra-router/tunnel/status.json
+sudo wg show wg-astra latest-handshakes
+sudo wg show wg-astra transfer
+# 编辑backend.json为 {"enabled":false}，等待至多10秒
+# 或停止整个项目（会同时停止Router/NPU线程）
+sudo systemctl stop astra-runtime.service
+```
+
+不要对托管中的同名接口再执行wg-quick或手工删除。controller停止会通知线程清理；tunnel线程异常退出会重启整个unit，以清理原生子进程，单进程设计因此存在故障联动。
+
+## Worker 协议
+
+`ready`仅表示线程可接收消息，protocol=2。支持status、templates和shutdown；实际启停由私有配置文件决定，不接受任意Shell或路径执行。`status.ready`表示具备后端与TUN工具能力，`deployed`表示托管接口运行，`runtime.handshakeRecent`才表示近期握手；没有握手不能声称远端打通。`runtime.homeForwarding=false`明确本阶段未开放家庭转发。
+
+所有TS依旧同一个Node进程。原生Go进程独立存在；RSS和cgroup含义不同，不相加。Windows详细部署、SSH转发及停止命令见 [Windows模拟hub](windows-hub.md)。
+
+## 资源实测
+
+隔离测试两Go进程采样峰RSS6.30/6.34MiB、PSS4.16/4.20MiB；整个含Python HTTP测试的cgroup峰36.32MiB，OOM0，最低MemAvailable2.387GiB。生产单peer空闲RSS约3.3MiB，持续大流量峰值尚未测试，不能由1MiB样本推算最大吞吐或保证长期低于50MiB。
+
+隔离试验的临时cgroup未暴露cpu.max，使用CPU0亲和性约束；后续生产服务实测cpu.max存在，纠正了早期“内核不支持quota”的判断。生产限制CPU0–1并配置CPUQuota=200%；RAM上限及Swap0从cgroup查询验证。/proc/pressure/memory仍不存在，不宣称PSI监控生效。保留多个CPU给系统和原有模型，不表示8核CPU已经不够用。
+
+## 后续家庭子网与公网部署
+
+仍保留三层hub-and-spoke计划生成器：`node src/tailscaled/dist/cli.js PLAN.json /private/new-output` 生成Linux hub/board/phone模板与受限apply/remove防火墙脚本。该工具不启动网络。手机访问家庭设备原有内网IP，无需每台安装VPN；不支持二层广播/mDNS、Tailscale控制面、自动打洞或DERP。
+
+真实部署需独立VPN网段，与家庭/云VPC/手机所在网络均不重叠；家庭LAN接口不能误选管理WAN。Linux hub/board转发脚本只允许手机/32到目标家庭子网及对应回包；选择masquerade时只SNAT此流量，不选则需家庭网关回程路由。需要明确启用IPv4 forwarding，脚本不会自动改全局sysctl。不要将这些Linux脚本直接用于当前Windows测试端。
+
+阿里云安全组/UDP入口、手机真实配置、家中设备防火墙、断网重连、大流量吞吐和公网NAT环境仍需单独验收。本次没有自动开机验证；板端unit已有enable，Windows测试隧道设Manual，不能承诺两端重启后自动恢复。
+
+官方来源（2026-11-28）：[WireGuard Go](https://git.zx2c4.com/wireguard-go/about/)、[Debian ARM64](https://packages.debian.org/bookworm/arm64/wireguard-go)、[WireGuard命令](https://www.wireguard.com/quickstart/)、[网络命名空间](https://www.wireguard.com/netns/)。第三方源码没有复制修改，自己的控制代码保留在此仓库。

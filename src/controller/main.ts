@@ -29,7 +29,7 @@ function start(name: string, entry: URL, heap: number, attempt = 0) {
     if (stopping) return;
     log({event:'thread_exit',name,code,attempt});
     // A router failure may have native descendants. Restart the whole unit for cgroup cleanup.
-    if (name === 'router' || attempt >= 3) { void shutdown(1); return; }
+    if (name === 'router' || name === 'tunnel' || attempt >= 3) { void shutdown(1); return; }
     setTimeout(() => { if (!stopping) start(name,entry,heap,attempt+1); },30000);
   });
 }

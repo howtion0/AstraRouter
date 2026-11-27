@@ -16,7 +16,7 @@
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
 | NPU | 构建/策略测试通过；推理决策未通过 | 完整skills请求超时，记录兜底 |
 | 统一Node宿主 | Router/NPU/WireGuard状态线程启动通过 | 23项板端测试；约93MiB RSS；云线程网络超时 |
-| WireGuard | 当前内核不支持 | 仅配置模板与探测，不宣称VPN打通 |
+| WireGuard | 用户态后端实测通过 | 隔离握手/传输；Windows模拟hub握手、Mac经Win访问SSH/UI；公网及家庭转发未验 |
 
 ## 新代码必须分别验收
 
