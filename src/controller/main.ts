@@ -8,6 +8,7 @@ const pending = join(state, 'wake/pending'), processing = join(state, 'wake/proc
 for (const dir of [state, pending, processing, results]) await mkdir(dir, {recursive:true,mode:0o700});
 const workers = new Map<string, Worker>();
 const ready = new Set<string>();
+const moduleStatus = new Map<string, unknown>();
 let stopping = false, busy = false;
 const log = (data: object) => console.log(JSON.stringify({time:new Date().toISOString(),pid:process.pid,...data}));
 const cleanEnv: Record<string,string> = {};
@@ -16,8 +17,10 @@ for (const [key,value] of Object.entries(process.env)) if (value !== undefined &
 function start(name: string, entry: URL, heap: number, attempt = 0) {
   const worker = new Worker(entry, {env:cleanEnv,resourceLimits:{maxOldGenerationSizeMb:heap,maxYoungGenerationSizeMb:8,stackSizeMb:2}});
   workers.set(name,worker);
-  worker.on('message', (message: {type?:string}) => {
+  worker.on('message', (message: {type?:string; data?:unknown}) => {
     if (message.type === 'ready') { ready.add(name); log({event:'thread_ready',name,threadId:worker.threadId}); }
+    if (name === 'tunnel' && message.type === 'ready') worker.postMessage({type:'status',id:'initial'});
+    if (name === 'tunnel' && message.type === 'status') moduleStatus.set(name,message.data);
     if (name === 'npu' && message.type === 'wake') void consume(); // Only read durable, validated queue files.
   });
   worker.on('error', () => log({event:'thread_error',name}));
@@ -87,7 +90,7 @@ async function consume() {
   } catch {log({event:'queue_error'});} finally {busy=false;}
 }
 async function snapshot() {
-  await atomic(join(state,'runtime.json'),{time:new Date().toISOString(),pid:process.pid,node:process.version,rssBytes:process.memoryUsage().rss,threads:[...workers].map(([name,w])=>({name,id:w.threadId,ready:ready.has(name)})),cloudEnabled:process.env.ASTRA_ALLOW_CLOUD==='true'});
+  await atomic(join(state,'runtime.json'),{time:new Date().toISOString(),pid:process.pid,node:process.version,rssBytes:process.memoryUsage().rss,threads:[...workers].map(([name,w])=>({name,id:w.threadId,ready:ready.has(name),status:moduleStatus.get(name)})),cloudEnabled:process.env.ASTRA_ALLOW_CLOUD==='true'});
 }
 let timer: NodeJS.Timeout;
 async function shutdown(code: number) {

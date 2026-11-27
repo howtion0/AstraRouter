@@ -1,0 +1,5 @@
+# Optional service-only mount for the current Kali direct-link lab.
+# /var/lib/astra-router/runtime/resolv.conf must exist before installation.
+# Never replace /etc/resolv.conf globally.
+[Service]
+BindReadOnlyPaths=/var/lib/astra-router/runtime/resolv.conf:/etc/resolv.conf

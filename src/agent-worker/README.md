@@ -1,7 +1,7 @@
 # Astra Agent Worker
 
 TypeScript + 实际 `@earendil-works/pi-agent-core` / `pi-ai` 1.6.1。
-当前提供独立的有限次 DeepSeek 调用和验收 CLI；未启动额外常驻 Agent。
+生产运行由统一controller按需创建Worker Thread，完成即退出；不再启动独立Node Agent进程。CLI仅用于人工诊断。
 不读取现有 Pi 全局认证，不加载 coding-agent 的文件、Shell 或扩展工具。
 
 ## 在板上构建与测试
@@ -17,4 +17,4 @@ node --env-file="$HOME/.config/astra-router/deepseek.env" src/agent-worker/dist/
 凭据文件权限为 0600，位于仓库外。不要将密钥、完整环境、认证头或请求对象打印到日志。
 `smoke` 请求至多 32 输出 tokens，无自动重试，45 秒超时，单轮无工具。
 只有返回真实 `ASTRA_OK` 才退出 0。认证、余额、限流、网络、超时分别报告。
-本验证不代表 NPU/云模型自动切换、工具执行、常驻看护已完成。
+统一宿主的队列、限额与生命周期见docs/RUNTIME.md。早期独立CLI真实调用通过；统一线程复验遇到连接超时，网络连通仍需恢复。没有工具执行或24小时稳定性通过的声明。

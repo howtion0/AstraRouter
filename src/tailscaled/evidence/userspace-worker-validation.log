@@ -1,0 +1,18 @@
+2026-11-28T01:55:53+08:00
+✔ split routes and placeholder private keys only (10.098321ms)
+✔ reject overlap including remote phone LAN (2.104634ms)
+✔ reject default route, IPv6, command injection and unknown fields (1.362314ms)
+✔ reject repeated or invalid public keys (1.155755ms)
+✔ reject malformed endpoint labels and noncanonical networks (10.876323ms)
+✔ hub forwards phone to board VPN address as well as home LAN (1.344946ms)
+✔ generated firewall shell parses and refuses no-argument activation (18.91238ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (182.93049ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.102273
+{"userspaceCandidate":{"backend":"wireguard-go","tunDevicePresent":true,"tunConfigured":true,"installed":false,"toolsInstalled":false,"requiresKernelRebuild":false,"runtimeVerified":false,"deployed":false},"backend":"kernel-wireguard","kernel":"6.1.99-rk3576","kernelSupport":"disabled","toolsInstalled":false,"ready":false,"deployed":false,"ipv6Supported":false}

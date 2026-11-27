@@ -23,7 +23,7 @@
 - Slab148292KiB，SUnreclaim50428KiB，Percpu2848KiB；这是鲁班猫当前数据，不要混入Kali以前的异常。
 - 既有rkllm-chat.service PID1074持续运行，加载Qwen2.5-1.5B-rk3576-w4a16。RSS约1.17GiB，cgroup MemoryCurrent当时约1.39GiB；cgroup还含缓存且波动，不能与RSS相加。
 - 模型服务HTTP仅localhost:8080，RKLLM runtime1.2.3，rknpu0.9.8；推理已有返回文本，但完整skills决策请求曾15s超时，不能称决策链稳定。
-- 当前正在把所有TypeScript组件合并为一个Node进程＋worker_threads，统一进程预算计划MemoryHigh192MiB / MemoryMax320MiB。此时尚未完成统一宿主实测。
+- 当前正在把所有TypeScript组件合并为一个Node进程＋worker_threads，统一进程预算计划MemoryHigh192MiB / MemoryMax320MiB。后续统一宿主已实测三个常驻线程RSS约93MiB，瞬时云线程峰值尚未完成有效调用实测。
 - 如果新增统一进程额外用约150–320MiB，粗估剩余MemAvailable约2.1–2.3GiB，尚未计入真实AP/CSI/FTM负载和推理峰值，不是保证值。至少保留1–1.5GiB余量，CSI先限速、固定环形缓冲，避免无限数据入内存。
 - 不重复加载七个模型；其余模型在磁盘只是文件，不等于同时驻留RAM。
 

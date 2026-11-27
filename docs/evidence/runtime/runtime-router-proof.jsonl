@@ -1,0 +1,13 @@
+{"check": "health", "http": 200, "pass": true}
+{"check": "unauthenticated status rejected", "http": 401, "pass": true}
+{"check": "invalid login rejected", "http": 401, "pass": true}
+{"check": "login", "http": 200, "pass": true}
+{"check": "status", "http": 200, "pass": true}
+{"state": "disabled", "interfaces": [{"name": "lo", "up": true, "wireless": false, "ipv4": [{"local": "127.0.0.1", "prefixlen": 8}]}, {"name": "dummy0", "up": false, "wireless": false, "ipv4": []}, {"name": "eth0", "up": true, "wireless": false, "ipv4": [{"local": "10.42.76.124", "prefixlen": 24}]}, {"name": "usb0", "up": false, "wireless": false, "ipv4": []}], "memory": {"totalMiB": 3895, "availableMiB": 2464, "processRssMiB": 93.7}}
+{"check": "CSRF rejected", "http": 403, "pass": true}
+{"check": "cross-origin rejected", "http": 403, "pass": true}
+{"check": "invalid interface rejected", "http": 400, "pass": true}
+{"check": "save AP configuration", "http": 200, "pass": true}
+{"check": "no wireless hardware blocks AP activation", "http": 400, "pass": true}
+{"check": "restore disabled configuration", "http": 200, "pass": true}
+{"check": "persistent stop", "http": 200, "pass": true}

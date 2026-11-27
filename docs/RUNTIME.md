@@ -41,3 +41,11 @@ MemAvailable不足1.5GiB或可用PSI报告压力时，不启动新模型任务�
 ## 已知结果
 
 2026-11-28初始统一宿主Router+NPU线程RSS约82MiB，可用内存约2.43GiB。统一Agent线程真实请求遇到DeepSeek连接超时，失败已记录；较早独立Pi SDK板测HTTP200/ASTRA_OK通过。这两项不能混为统一调用已通过。完整决策、24小时运行、整机重启和无线转发尚待实测。
+
+## 本次最终集成记录
+
+Router、NPU、WireGuard状态三线程共用一个PID，23项板端测试通过；三常驻线程RSS约93MiB。WireGuard线程已启动不代表VPN可用：状态分别报告kernelSupport=disabled、ready=false、deployed=false。
+
+板原DNS8.8.8.8和114.114.114.114在本次测试超时。独立service drop-in `lab-dns.conf`将runtime/resolv.conf只读挂入该unit的/etc/resolv.conf，使用Kali10.42.76.1；没有改板全局resolv.conf。解析已恢复但HTTPS连接仍超时，不能称云端已修复。此drop-in仅适合当前Kali直连实验环境，换网络请移除它并daemon-reload/restart。源码示例在src/controller/deploy/lab-dns.conf.example。
+
+原始证据位于docs/evidence/runtime。失联后服务继续存在、日志更新已检查；无机器重启测试、无24小时持续性结论。

@@ -1,0 +1,65 @@
+2026-11-28T01:47:50+08:00
+{
+  "time": "2026-11-27T17:47:20.078Z",
+  "pid": 499082,
+  "node": "v24.22.3",
+  "rssBytes": 102014976,
+  "threads": [
+    {
+      "name": "router",
+      "id": 1,
+      "ready": true
+    },
+    {
+      "name": "npu",
+      "id": 2,
+      "ready": true
+    },
+    {
+      "name": "tunnel",
+      "id": 3,
+      "ready": true,
+      "status": {
+        "backend": "kernel-wireguard",
+        "kernel": "6.1.99-rk3576",
+        "kernelSupport": "disabled",
+        "toolsInstalled": false,
+        "ready": false,
+        "deployed": false,
+        "ipv6Supported": false
+      }
+    }
+  ],
+  "cloudEnabled": true
+}
+    PID NLWP   RSS COMMAND
+ 499082   14 99872 MainThread
+MainPID=499082
+NRestarts=0
+MemoryCurrent=60088320
+CPUQuotaPerSecUSec=1s
+MemoryHigh=201326592
+MemoryMax=335544320
+MemorySwapMax=0
+MemTotal:        3988672 kB
+MemAvailable:    2531916 kB
+SwapTotal:             0 kB
+SUnreclaim:        50712 kB
+Percpu:             2848 kB
+active
+Nov 28 01:34:19 lubancat node[499082]: {"time":"2026-11-27T17:34:19.493Z","pid":499082,"event":"thread_started","name":"agent","threadId":4}
+Nov 28 01:34:19 lubancat node[499082]: {"at":"2026-11-27T17:34:19.898Z","stage":"idle","memKb":2518636,"psi":0,"psiAvailable":false}
+Nov 28 01:34:31 lubancat node[499082]: {"time":"2026-11-27T17:34:31.297Z","pid":499082,"event":"wake_finished","id":"9be85616-a94b-49d1-bc16-e97a3969b82e"}
+Nov 28 01:35:19 lubancat node[499082]: {"at":"2026-11-27T17:35:19.918Z","stage":"idle","memKb":2537096,"psi":0,"psiAvailable":false}
+Nov 28 01:36:19 lubancat node[499082]: {"at":"2026-11-27T17:36:19.930Z","stage":"idle","memKb":2536236,"psi":0,"psiAvailable":false}
+Nov 28 01:37:19 lubancat node[499082]: {"at":"2026-11-27T17:37:19.949Z","stage":"idle","memKb":2536500,"psi":0,"psiAvailable":false}
+Nov 28 01:38:19 lubancat node[499082]: {"at":"2026-11-27T17:38:19.959Z","stage":"idle","memKb":2537260,"psi":0,"psiAvailable":false}
+Nov 28 01:39:19 lubancat node[499082]: {"at":"2026-11-27T17:39:19.969Z","stage":"idle","memKb":2534356,"psi":0,"psiAvailable":false}
+Nov 28 01:40:19 lubancat node[499082]: {"at":"2026-11-27T17:40:19.986Z","stage":"idle","memKb":2537072,"psi":0,"psiAvailable":false}
+Nov 28 01:41:19 lubancat node[499082]: {"at":"2026-11-27T17:41:19.997Z","stage":"idle","memKb":2536148,"psi":0,"psiAvailable":false}
+Nov 28 01:42:20 lubancat node[499082]: {"at":"2026-11-27T17:42:20.015Z","stage":"idle","memKb":2536088,"psi":0,"psiAvailable":false}
+Nov 28 01:43:20 lubancat node[499082]: {"at":"2026-11-27T17:43:20.022Z","stage":"idle","memKb":2536640,"psi":0,"psiAvailable":false}
+Nov 28 01:44:20 lubancat node[499082]: {"at":"2026-11-27T17:44:20.036Z","stage":"idle","memKb":2536588,"psi":0,"psiAvailable":false}
+Nov 28 01:45:20 lubancat node[499082]: {"at":"2026-11-27T17:45:20.054Z","stage":"idle","memKb":2535964,"psi":0,"psiAvailable":false}
+Nov 28 01:46:20 lubancat node[499082]: {"at":"2026-11-27T17:46:20.062Z","stage":"idle","memKb":2536060,"psi":0,"psiAvailable":false}
+Nov 28 01:47:20 lubancat node[499082]: {"at":"2026-11-27T17:47:20.076Z","stage":"idle","memKb":2534464,"psi":0,"psiAvailable":false}

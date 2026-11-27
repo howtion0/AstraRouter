@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420" role="img" aria-labelledby="title desc">
+<title id="title">AstraRouter：软路由与本地 AI 管家的实际架构</title>
+<desc id="desc">一个 Node 进程包含 controller 主线程与 router、npu-worker、tailscaled 状态线程，agent-worker 按需运行。路由数据走独立原生组件，不经过大语言模型。板端已有单份 RKLLM NPU 模型；CSI、FTM 与云端 WireGuard 尚未部署。</desc>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e8edf3" stroke-width="1"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#63768b" stroke-width="1.5"/></marker>
+<marker id="arrowStart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#63768b" stroke-width="1.5"/></marker>
+<marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#98a2b1" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1800" height="1420" fill="#f9fbfd"/><rect width="1800" height="1420" fill="url(#grid)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="60" y="85" font-size="54" fill="#152f51" font-weight="700" text-anchor="start">AstraRouter</text>
+<text x="62" y="127" font-size="25" fill="#566b83" font-weight="400" text-anchor="start">让网络保持畅通，让管家按需思考。</text>
+<rect x="1352" y="48" width="388" height="58" rx="29" fill="#fff" stroke="#c8d2df" stroke-width="2"/>
+<text x="1546" y="85" font-size="23" fill="#566b83" font-weight="600" text-anchor="middle">实现架构 · 2026.11</text>
+<text x="60" y="205" font-size="24" fill="#566b83" font-weight="600" text-anchor="start">家庭侧</text>
+<text x="430" y="205" font-size="24" fill="#566b83" font-weight="600" text-anchor="start">LubanCat / RK3576 · Debian 12 · 4 GB</text>
+<text x="1440" y="205" font-size="24" fill="#566b83" font-weight="600" text-anchor="start">云端与手机</text>
+<rect x="410" y="235" width="980" height="1050" rx="28" fill="#f0f5fa" stroke="#c3d0de" stroke-width="2"/>
+<rect x="440" y="270" width="920" height="600" rx="23" fill="#fff" stroke="#91b1d0" stroke-width="2"/>
+<text x="470" y="310" font-size="25" fill="#234c74" font-weight="700" text-anchor="start">一个 Node.js 进程</text>
+<text x="1330" y="308" font-size="20" fill="#64809c" font-weight="400" text-anchor="end">Worker 线程协作</text>
+<rect x="480" y="340" width="840" height="105" rx="17" fill="#edf5fc" stroke="#a6c5e2" stroke-width="2"/>
+<text x="510" y="381" font-size="27" fill="#234c74" font-weight="700" text-anchor="start">controller 主线程</text>
+<text x="510" y="418" font-size="21" fill="#526a82" font-weight="400" text-anchor="start">systemd 托管 · 线程生命周期 · wake 队列 · 内存与云调用预算</text>
+<rect x="1190" y="358" width="75" height="28" rx="14" fill="#e4f2e9" stroke="#e4f2e9" stroke-width="2"/>
+<text x="1202" y="378" font-size="16" fill="#277446" font-weight="600" text-anchor="start">已验证</text>
+<path d="M900 445V475H600V520" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M900 475H940V520" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M940 475H1220V520" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="480" y="498" font-size="17" fill="#718397" font-weight="400" text-anchor="start">启动 / 状态消息</text>
+<rect x="480" y="520" width="240" height="140" rx="18" fill="#fff" stroke="#d4b56c" stroke-width="2"/>
+<text x="502" y="558" font-size="27" fill="#273e58" font-weight="700" text-anchor="start">router</text>
+<rect x="630" y="535" width="58" height="28" rx="14" fill="#fff1d6" stroke="#fff1d6" stroke-width="2"/>
+<text x="642" y="555" font-size="16" fill="#926011" font-weight="600" text-anchor="start">部分</text>
+<text x="502" y="596" font-size="21" fill="#233248" font-weight="400" text-anchor="start">迷你管理网页</text>
+<text x="502" y="630" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">配置 / AP 状态机</text>
+<rect x="790" y="520" width="300" height="140" rx="18" fill="#fff" stroke="#d4b56c" stroke-width="2"/>
+<text x="812" y="558" font-size="27" fill="#273e58" font-weight="700" text-anchor="start">npu-worker</text>
+<rect x="1000" y="535" width="58" height="28" rx="14" fill="#fff1d6" stroke="#fff1d6" stroke-width="2"/>
+<text x="1012" y="555" font-size="16" fill="#926011" font-weight="600" text-anchor="start">部分</text>
+<text x="812" y="596" font-size="20" fill="#233248" font-weight="400" text-anchor="start">skills + 环境输入 → 决策</text>
+<text x="812" y="630" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">Pi SDK · 本地 SSE 适配</text>
+<rect x="1120" y="520" width="200" height="140" rx="18" fill="#fff" stroke="#d4b56c" stroke-width="2"/>
+<text x="1140" y="558" font-size="25" fill="#273e58" font-weight="700" text-anchor="start">tailscaled</text>
+<text x="1140" y="596" font-size="19" fill="#233248" font-weight="400" text-anchor="start">状态 / 配置线程</text>
+<text x="1140" y="630" font-size="17" fill="#65758a" font-weight="400" text-anchor="start">非 Tailscale 服务</text>
+<path d="M940 660V730" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="955" y="702" font-size="17" fill="#718397" font-weight="400" text-anchor="start">需要大模型时</text>
+<rect x="790" y="730" width="280" height="95" rx="17" fill="#fff8e9" stroke="#e1c98e" stroke-width="2"/>
+<text x="812" y="767" font-size="23" fill="#785b24" font-weight="600" text-anchor="start">wake 持久化队列</text>
+<text x="812" y="801" font-size="18" fill="#7d725b" font-weight="400" text-anchor="start">controller 校验与限额</text>
+<path d="M1070 777H1120" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1120" y="730" width="200" height="95" rx="17" fill="#fff8e9" stroke="#d4b56c" stroke-width="2"/>
+<text x="1140" y="766" font-size="22" fill="#305b3e" font-weight="700" text-anchor="start">agent-worker</text>
+<text x="1140" y="800" font-size="18" fill="#597563" font-weight="400" text-anchor="start">按需线程 · Pi SDK</text>
+<path d="M600 660V930" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="615" y="894" font-size="18" fill="#718397" font-weight="400" text-anchor="start">控制指令</text>
+<rect x="480" y="930" width="240" height="160" rx="18" fill="#fff" stroke="#c5d2de" stroke-width="2"/>
+<text x="502" y="969" font-size="24" fill="#273e58" font-weight="700" text-anchor="start">原生路由组件</text>
+<text x="502" y="1005" font-size="19" fill="#233248" font-weight="400" text-anchor="start">lnxrouter 原版脚本</text>
+<text x="502" y="1039" font-size="19" fill="#233248" font-weight="400" text-anchor="start">hostapd / dnsmasq</text>
+<text x="502" y="1070" font-size="17" fill="#718397" font-weight="400" text-anchor="start">独立系统进程</text>
+<path d="M790 600H760V1005H810" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrowStart)"/>
+<text transform="translate(748 865) rotate(-90)" text-anchor="middle" font-size="17" fill="#718397">本地模型调用 / 返回</text>
+<rect x="810" y="930" width="510" height="160" rx="18" fill="#fff" stroke="#9fc7aa" stroke-width="2"/>
+<text x="835" y="970" font-size="24" fill="#305b3e" font-weight="700" text-anchor="start">已有 RKLLM 服务 → RK3576 NPU</text>
+<text x="835" y="1008" font-size="21" fill="#233248" font-weight="400" text-anchor="start">独立推理进程 · 模型只加载一份</text>
+<text x="835" y="1045" font-size="20" fill="#597563" font-weight="400" text-anchor="start">Qwen2.5-1.5B · 调用链路已验证</text>
+<rect x="835" y="1110" width="296" height="28" rx="14" fill="#fff1d6" stroke="#fff1d6" stroke-width="2"/>
+<text x="847" y="1130" font-size="16" fill="#926011" font-weight="600" text-anchor="start">决策超时 → record 兜底</text>
+<text x="835" y="1170" font-size="19" fill="#6b7787" font-weight="400" text-anchor="start">完整决策仍属部分验证；不自动执行工具。</text>
+<rect x="60" y="930" width="280" height="160" rx="20" fill="#fff" stroke="#c5d2de" stroke-width="2"/>
+<text x="85" y="977" font-size="28" fill="#273e58" font-weight="700" text-anchor="start">家中设备</text>
+<text x="85" y="1021" font-size="23" fill="#233248" font-weight="400" text-anchor="start">电脑 · 手机 · IoT</text>
+<text x="85" y="1061" font-size="20" fill="#65758a" font-weight="400" text-anchor="start">接入 AP / 局域网</text>
+<path d="M340 1010H480" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrowStart)"/>
+<text x="368" y="990" font-size="18" fill="#718397" font-weight="400" text-anchor="start">流量</text>
+<path d="M600 1090V1160" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrowStart)"/>
+<text x="615" y="1134" font-size="18" fill="#718397" font-weight="400" text-anchor="start">转发 / NAT</text>
+<rect x="480" y="1160" width="240" height="72" rx="18" fill="#e9eff6" stroke="#c3d0de" stroke-width="2"/>
+<text x="600" y="1205" font-size="21" fill="#334d67" font-weight="600" text-anchor="middle">上游网络 / Internet</text>
+<text x="470" y="1260" font-size="21" fill="#234c74" font-weight="600" text-anchor="start">网络数据由系统转发，不经过 LLM。</text>
+<rect x="60" y="520" width="280" height="220" rx="20" fill="#f6f7f9" stroke="#a8b0bd" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="85" y="563" font-size="29" fill="#637184" font-weight="700" text-anchor="start">CSI / FTM</text>
+<rect x="230" y="580" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
+<text x="242" y="600" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
+<text x="85" y="605" font-size="22" fill="#637184" font-weight="400" text-anchor="start">csiworker</text>
+<text x="85" y="650" font-size="21" fill="#7a8798" font-weight="400" text-anchor="start">AX210 尚未安装</text>
+<text x="85" y="691" font-size="20" fill="#7a8798" font-weight="400" text-anchor="start">采集与测距尚未实现</text>
+<path d="M200 930V740" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
+<text x="216" y="825" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">未来无线感知</text>
+<path d="M340 560H380V510H770V610H790" fill="none" stroke="#98a2b1" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowGray)"/>
+<text x="85" y="505" font-size="15" fill="#7a8798">观测 → 小模型（规划）</text>
+<text x="1140" y="852" font-size="16" fill="#7d725b">结果写入本地记录</text>
+<rect x="1440" y="270" width="300" height="390" rx="22" fill="#f6f7f9" stroke="#a8b0bd" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="1465" y="315" font-size="29" fill="#637184" font-weight="700" text-anchor="start">远程访问</text>
+<rect x="1650" y="286" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
+<text x="1662" y="306" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
+<rect x="1470" y="350" width="240" height="74" rx="15" fill="#fff" stroke="#cad0d8" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="1590" y="397" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">手机 WireGuard</text>
+<path d="M1590 424V475" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
+<rect x="1470" y="475" width="240" height="80" rx="15" fill="#fff" stroke="#cad0d8" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="1590" y="524" font-size="22" fill="#637184" font-weight="600" text-anchor="middle">阿里云中转</text>
+<text x="1465" y="598" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">尚未部署；内核 WG 不支持</text>
+<text x="1465" y="629" font-size="19" fill="#7a8798" font-weight="400" text-anchor="start">备选 wireguard-go · 未部署</text>
+<path d="M1440 590H1320" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
+<text x="1368" y="570" font-size="17" fill="#7a8798" font-weight="400" text-anchor="start">规划</text>
+<rect x="1440" y="730" width="300" height="160" rx="22" fill="#fff8e9" stroke="#d4b56c" stroke-width="2"/>
+<text x="1465" y="774" font-size="29" fill="#785b24" font-weight="700" text-anchor="start">DeepSeek API</text>
+<text x="1465" y="808" font-size="19" fill="#7d725b" font-weight="400" text-anchor="start">独立 SDK 曾调用成功</text>
+<text x="1465" y="836" font-size="19" fill="#926011" font-weight="400" text-anchor="start">当前云线程：网络超时</text>
+<text x="1465" y="867" font-size="19" fill="#7d725b" font-weight="400" text-anchor="start">仅返回建议，不自动执行</text>
+<path d="M1320 777H1440" fill="none" stroke="#63768b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrowStart)"/>
+<text x="1346" y="755" font-size="17" fill="#718397" font-weight="400" text-anchor="start">HTTPS</text>
+<text x="1440" y="955" font-size="23" fill="#526a82" font-weight="600" text-anchor="start">通信分工</text>
+<text x="1440" y="994" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">线程间：消息 + 持久队列</text>
+<text x="1440" y="1030" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">跨进程：本地模型 API</text>
+<text x="1440" y="1066" font-size="19" fill="#65758a" font-weight="400" text-anchor="start">跨网络：HTTPS / 规划 VPN</text>
+<rect x="60" y="1320" width="1680" height="66" rx="18" fill="#fff" stroke="#d6dee8" stroke-width="2"/>
+<text x="84" y="1362" font-size="21" fill="#526a82" font-weight="600" text-anchor="start">验证状态</text>
+<rect x="210" y="1340" width="75" height="28" rx="14" fill="#e4f2e9" stroke="#e4f2e9" stroke-width="2"/>
+<text x="222" y="1360" font-size="16" fill="#277446" font-weight="600" text-anchor="start">已验证</text>
+<text x="320" y="1361" font-size="18" fill="#65758a" font-weight="400" text-anchor="start">所述子功能通过</text>
+<rect x="555" y="1340" width="58" height="28" rx="14" fill="#fff1d6" stroke="#fff1d6" stroke-width="2"/>
+<text x="567" y="1360" font-size="16" fill="#926011" font-weight="600" text-anchor="start">部分</text>
+<text x="640" y="1361" font-size="18" fill="#65758a" font-weight="400" text-anchor="start">已实现，仍有阻碍或验收项</text>
+<rect x="1000" y="1340" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
+<text x="1012" y="1360" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
+<text x="1085" y="1361" font-size="18" fill="#65758a" font-weight="400" text-anchor="start">虚线：未部署 / 未实现</text>
+<text x="1708" y="1361" font-size="18" fill="#7b8796" font-weight="400" text-anchor="end">不等于整机验收通过</text>
+</g></svg>

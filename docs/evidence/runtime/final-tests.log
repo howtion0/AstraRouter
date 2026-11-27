@@ -1,0 +1,59 @@
+
+> astra-router@0.1.0 test
+> npm run build && node --test src/router/dist/tests/*.test.js src/agent-worker/dist/tests/*.test.js src/npu-worker/dist/tests/*.test.js src/controller/dist/tests/*.test.js src/tailscaled/dist/tests/*.test.js
+
+
+> astra-router@0.1.0 build
+> npm run build:router && npm run build:agent && npm run build:npu && npm run build:controller && npm run build:tunnel
+
+
+> astra-router@0.1.0 build:router
+> tsc -p src/router/tsconfig.json
+
+
+> astra-router@0.1.0 build:agent
+> tsc -p src/agent-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:npu
+> tsc -p src/npu-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:controller
+> tsc -p src/controller/tsconfig.json
+
+
+> astra-router@0.1.0 build:tunnel
+> tsc -p src/tailscaled/tsconfig.json
+
+✔ redaction strips the configured key and key-shaped values (3.419656ms)
+✔ missing credentials fail before network access (3.268199ms)
+✔ input and model validation cannot issue an accidental billable request (3.298305ms)
+✔ only bounded fresh requests can reach the cloud (9.649901ms)
+✔ cloud budget is bounded even if producer repeats wake messages (1.64589ms)
+✔ only schema decisions accepted (7.498176ms)
+✔ resource pressure skips (1.014316ms)
+✔ summaries bounded and redact credentials (1.62712ms)
+✔ one wrapped JSON can be used but ambiguous objects cannot (1.05508ms)
+✔ failed events retry exponentially with bounded delay (1.254504ms)
+✔ reject control characters and interface injection (6.514041ms)
+✔ no takeover of same LAN/WAN and invalid subnet (5.376444ms)
+✔ private password is retained but not exposed (3.030852ms)
+✔ subnet overlap handles broad and narrow existing networks (2.102947ms)
+✔ offline hotspot has no Internet forwarding flag (1.848742ms)
+✔ split routes and placeholder private keys only (15.948377ms)
+✔ reject overlap including remote phone LAN (4.059793ms)
+✔ reject default route, IPv6, command injection and unknown fields (1.958418ms)
+✔ reject repeated or invalid public keys (2.472431ms)
+✔ reject malformed endpoint labels and noncanonical networks (15.768329ms)
+✔ hub forwards phone to board VPN address as well as home LAN (1.819722ms)
+✔ generated firewall shell parses and refuses no-argument activation (28.603645ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (207.915266ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.835773

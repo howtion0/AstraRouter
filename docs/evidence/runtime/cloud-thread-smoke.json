@@ -1,0 +1,10 @@
+{
+  "id": "9be85616-a94b-49d1-bc16-e97a3969b82e",
+  "finishedAt": "2026-11-27T17:34:31.292Z",
+  "result": {
+    "type": "result",
+    "status": "fail",
+    "category": "network",
+    "message": "Pi provider request failed: Request timed out.: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms) (UND_ERR_CONNECT_TIMEOUT)"
+  }
+}

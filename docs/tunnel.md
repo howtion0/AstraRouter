@@ -1,6 +1,6 @@
 # AstraRouter 私有子网访问
 
-本模块沿用目录名 `src/tailscaled`，实际实现是 **内核 WireGuard 的只读检测与离线配置生成 Worker**，没有运行或复制 Tailscale。它在 controller 的同一个 Node 进程中运行一个线程，不新增 Node 守护进程；数据转发计划由 Linux 内核完成。
+本模块沿用目录名 `src/tailscaled`，实际实现是 **内核 WireGuard 的只读检测与离线配置生成 Worker**，没有运行或复制 Tailscale。它在 controller 的同一个 Node 进程中运行一个线程，不新增 Node 守护进程；默认检测路径保留内核 WireGuard，另外报告用户态 WireGuard 候选能力；当前没有运行任何隧道后端。
 
 用户已决定本阶段先完成本地代码及 Git 同步，云端部署以后进行。当前没有建立远程访问隧道，也没有修改板卡默认路由、网络接口、防火墙或 SSH。
 
@@ -32,7 +32,25 @@ RK3576 / WireGuard 子网路由端
 - 没有 `wg` 工具。
 - 因此本内核不能直接启用此方案，安装 `wireguard-tools` 本身不能补齐内核能力。当前 `ready:false` 是预期诊断结果，不是隧道通过。
 
-未来需要与厂商内核、配置及版本匹配的 WireGuard 和密码学依赖支持，经独立构建/启动验收后才可部署。此任务没有安装模块、替换内核、重启或切换用户态替代方案。不能以离线模板测试代替真实握手/流量测试。
+内核路径以后需要匹配厂商配置的 WireGuard 和密码学支持；但本项目不必为此重编内核，优先采用下面的用户态方案。本轮仅核查，未安装模块、替换内核、重启或启动用户态后端。不能以离线模板测试代替真实握手/流量测试。
+
+## 无需重编内核的首选路线
+
+2026-11-28 只读实测：板上 `/dev/net/tun` 是字符设备，`CONFIG_TUN=m`；`modprobe -n -v tun` 找到 `/lib/modules/6.1.99-rk3576/kernel/drivers/net/tun.ko`，但 `/sys/module/tun` 当前不存在，即模块尚未加载。本轮没有执行 modprobe 加载。`wireguard-go`、`wireguard-tools` 当前均未安装，Debian 12 ARM64 包可用。首选 **wireguard-go + wireguard-tools + 现有 TUN**。WireGuard 加解密在用户态原生进程运行，解密数据通过 TUN 交给 Linux IP 路由及防火墙；不依赖 `CONFIG_WIREGUARD`。存在 TUN 节点不等于接口创建和业务流量已经验收，仍需后续测试权限、实际建链与流量。
+
+| 候选 | 当前核实 | 选择理由与边界 |
+|---|---|---|
+| wireguard-go | Debian bookworm ARM64 候选 `0.0.20220316-1+b4`；tools `1.0.20210914-1+b1`；均仅依赖 libc6 ≥ 2.34 | 优先：可用 Debian 二进制包，保留现有 WireGuard 配置和三层路由设计，无需 Go 编译器或内核编译 |
+| BoringTun | 官方支持 `aarch64-unknown-linux-gnu`，用户态 Rust 实现，可由 wg 配置 | 备选；官方安装主要走 cargo，master 当前有重构提示，额外引入构建/版本固定工作。本轮未核实 Debian 12 现成包，不承诺更省内存 |
+| tailscaled | 官方支持 TUN 与 `--tun=userspace-networking` 两种路由模式 | 普通 Linux TUN 模式也无需 WireGuard 内核模块，但需要其控制面/设备授权。无 TUN netstack 模式也能做子网访问，但重建 TCP/UDP、ICMP 仅支持重构 ping，不是完整三层转发。不会自动切换现有 hub 方案 |
+
+来源：[Debian wireguard-go ARM64](https://packages.debian.org/bookworm/arm64/wireguard-go)、[Debian wireguard-tools ARM64](https://packages.debian.org/bookworm/arm64/wireguard-tools)、[WireGuard Go 官方使用说明](https://git.zx2c4.com/wireguard-go/about/)、[BoringTun 官方仓库](https://github.com/cloudflare/boringtun)、[Tailscale 子网路由模式](https://tailscale.com/docs/reference/kernel-vs-userspace-routers)、[Tailscale 无 TUN 模式](https://tailscale.com/docs/concepts/userspace-networking)。访问日期均为 2026-11-28。
+
+后续安装应显式选择这两个包并禁用 recommends：`apt-get --no-install-recommends install wireguard-go wireguard-tools`。**该命令此轮没有执行**。不要安装 `wireguard` 元包；`wireguard-tools` 的推荐项也可能引入内核模块/DKMS，所以仅避开元包不够。实际遵循本项目下载约束：在 Mac 下载 Debian 对应 ARM64 包、核查仓库签名索引/哈希，传到板后先模拟依赖事务，再离线安装，不能悄悄在板端下载。当前本机已有 apt 索引仅用于查询及 `apt-get -s --no-install-recommends` 模拟，见 `src/tailscaled/evidence/userspace-preflight.log`。
+
+官方用法是 `wireguard-go -f wg-astra` 前台创建 TUN，随后由 wg/ip 配置；这会新增一个原生 Go 进程。Node controller 仍为一个进程，不能把 Go 后端误称为 Node 内的 Worker 或承诺零额外进程。现有配置模板可复用，部署时需把启动/停止及进程清理集成到管理层；本次只增加候选状态，未实现自动选择或启动。没有私钥、握手或公网配置就不启动它。
+
+安装体积不等于 RAM。wireguard-go、BoringTun、tailscaled 在此板上的稳态 RSS/PSS、峰值 RAM、吞吐及 CPU 均未测量，不能承诺低于 50 MiB；需在真实吞吐负载下评估。
 
 ## Worker 接口
 
@@ -46,7 +64,7 @@ RK3576 / WireGuard 子网路由端
 | 请求 → 响应 | `{type:"shutdown",id}` → `{type:"shutdown",id,ok:true}` 后退出线程 |
 | 失败 | `{type:"error",id,error:不含原始输入的说明}` |
 
-`ready` 消息只表示线程可接受请求；`status.data.ready` 表示检测到了内核支持和工具；`status.data.deployed` 本版本始终为 `false`，不能据此推断已有其他 VPN 的运行状态。status 不输出 WireGuard 密钥或运行配置；最多运行一次有 3 秒超时的 `modprobe -n` 模拟查询，不加载模块。没有自动轮询。线程隔离不等于安全隔离，只有可信 controller 可以提交消息。
+`ready` 消息只表示线程可接受请求；`status.data.ready` 表示检测到了内核支持和工具；`status.data.deployed` 本版本始终为 `false`，不能据此推断已有其他 VPN 的运行状态。status 不输出 WireGuard 密钥或运行配置；最多运行一次有 3 秒超时的 `modprobe -n` 模拟查询，不加载模块。`status.data.userspaceCandidate` 额外报告 backend、TUN 节点/配置、程序/工具是否存在，`runtimeVerified:false` 与 `deployed:false` 始终明确表示未验收；它不会把内核 `ready:false` 改成通过。没有自动轮询。线程隔离不等于安全隔离，只有可信 controller 可以提交消息。
 
 ## 离线生成
 

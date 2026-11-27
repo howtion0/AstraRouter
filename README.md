@@ -8,19 +8,9 @@
 
 所有已实现的 TypeScript 模块使用 **一个 Node.js 进程 + Worker Threads**。主线程管理生命周期与持久化唤醒队列；Router、NPU 监测、隧道状态各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
 
-```mermaid
-flowchart TB
-  systemd[systemd · 统一内存/CPU限制] --> runtime[一个 Node 进程]
-  runtime --> router[Router 线程 · 本机管理网页]
-  runtime --> npu[NPU loop 线程 · skills + 事件判断]
-  runtime --> tunnel[WireGuard 状态线程]
-  npu --> queue[有界持久化唤醒队列]
-  queue --> agent[大 Agent 线程 · 按需创建]
-  agent --> cloud[Pi SDK → DeepSeek]
-  npu --> rkllm[既有原生 RKLLM 服务 → NPU]
-  router --> native[原生 lnxrouter / hostapd / dnsmasq]
-  tunnel -. 内核暂不支持 .-> wg[内核 WireGuard]
-```
+![AstraRouter 实际架构](docs/architecture.svg)
+
+[打开可缩放 HTML 图](docs/architecture.html) · [下载 SVG](docs/architecture.svg)
 
 转发报文不经过 Node、模型或线程消息；控制逻辑失败不能当作真实网络已通过。既有 RKLLM 与原生网络服务是独立进程，不重复加载模型。
 
@@ -32,7 +22,7 @@ flowchart TB
 | [src/router](src/router) | 小型管理网页、配置校验、原生网络后端适配 |
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek Pi SDK 调用与短生命周期线程 |
-| [src/tailscaled](src/tailscaled) | 低内存 WireGuard 方案的能力探测与离线配置模板 |
+| [src/tailscaled](src/tailscaled) | 内核 / 用户态 WireGuard 能力探测与离线配置模板 |
 | [src/csi-worker](src/csi-worker) | CSI / FTM 预留；AX210尚未安装 |
 | [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
 
@@ -59,6 +49,6 @@ npm test
 
 Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
 
-AX210未安装，AP吞吐、DHCP/NAT真实无线链路、CSI、FTM尚未验证。内核未启用WireGuard；只完成方案代码与离线模板，尚未云端部署或打通VPN。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
+AX210未安装，AP吞吐、DHCP/NAT真实无线链路、CSI、FTM尚未验证。内核未启用WireGuard；已找到无需重编的wireguard-go候选，当前完成能力探测与离线模板，尚未云端部署或打通VPN。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
 
 要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。

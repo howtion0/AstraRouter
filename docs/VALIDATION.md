@@ -15,7 +15,7 @@
 | Router | 板端5项测试/API通过 | 见src/router/evidence；无线链路未验证 |
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
 | NPU | 构建/策略测试通过；推理决策未通过 | 完整skills请求超时，记录兜底 |
-| 统一Node宿主 | Router/NPU线程启动通过 | 约82MiB RSS；云线程首次请求网络超时 |
+| 统一Node宿主 | Router/NPU/WireGuard状态线程启动通过 | 23项板端测试；约93MiB RSS；云线程网络超时 |
 | WireGuard | 当前内核不支持 | 仅配置模板与探测，不宣称VPN打通 |
 
 ## 新代码必须分别验收
@@ -34,3 +34,5 @@
 前序 Kali Pi 任务生成过最小 C/C++ AArch64 产物，以及官方 DTS 经独立 cpp+dtc 编译的 DTB。后者不等于完整内核 Kbuild/dtbs 或板端启动验收。hello.ko 当时未完成；此后发现板端匹配名称的 headers 与 Module.symvers，仍需单独完成构建与兼容性验证，不能自动改成“通过”。
 
 本项目没有获得自动刷机、改启动分区或加载实验无线驱动的授权；验收时不应引入这些动作。
+
+原始集成证据：[runtime](evidence/runtime/)，含板端构建测试、统一宿主HTTP测试、早期Pi调用通过和后续线程调用失败记录。不能删除失败记录来代替网络恢复。

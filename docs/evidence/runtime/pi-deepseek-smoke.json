@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "stage": "pi-agent-core-deepseek",
+  "time": "2026-11-27T16:12:13.388Z",
+  "host": "lubancat",
+  "arch": "arm64",
+  "node": "v24.22.3",
+  "sdkVersion": "1.6.1",
+  "rssMiB": 92.5,
+  "text": "ASTRA_OK",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "httpStatus": 200,
+  "turns": 1,
+  "elapsedMs": 6366,
+  "usage": {
+    "input": 42,
+    "output": 3,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 45,
+    "cost": {
+      "input": 0.0000126,
+      "output": 0.0000036,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0.0000162,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop"
+}

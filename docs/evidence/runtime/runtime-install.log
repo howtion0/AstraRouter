@@ -1,0 +1,32 @@
+✔ redaction strips the configured key and key-shaped values (3.55343ms)
+✔ missing credentials fail before network access (3.340677ms)
+✔ input and model validation cannot issue an accidental billable request (3.260571ms)
+✔ only bounded fresh requests can reach the cloud (6.528165ms)
+✔ cloud budget is bounded even if producer repeats wake messages (1.128047ms)
+✔ only schema decisions accepted (7.990554ms)
+✔ resource pressure skips (1.130749ms)
+✔ summaries bounded and redact credentials (1.836877ms)
+✔ one wrapped JSON can be used but ambiguous objects cannot (1.74973ms)
+✔ failed events retry exponentially with bounded delay (2.641789ms)
+✔ reject control characters and interface injection (6.640542ms)
+✔ no takeover of same LAN/WAN and invalid subnet (5.463321ms)
+✔ private password is retained but not exposed (2.290918ms)
+✔ subnet overlap handles broad and narrow existing networks (1.489052ms)
+✔ offline hotspot has no Internet forwarding flag (1.255044ms)
+✔ split routes and placeholder private keys only (16.822865ms)
+✔ reject overlap including remote phone LAN (3.657625ms)
+✔ reject default route, IPv6, command injection and unknown fields (2.019041ms)
+✔ reject repeated or invalid public keys (1.661612ms)
+✔ reject malformed endpoint labels and noncanonical networks (15.370599ms)
+✔ hub forwards phone to board VPN address as well as home LAN (1.738606ms)
+✔ generated firewall shell parses and refuses no-argument activation (28.04716ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (192.832557ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 533.136912
+active
