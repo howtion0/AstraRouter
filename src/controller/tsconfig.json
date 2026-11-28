@@ -1,4 +1,5 @@
 {
   "compilerOptions": { "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext", "strict": true, "skipLibCheck": true, "noUncheckedIndexedAccess": true, "outDir": "dist", "rootDir": ".", "types": ["node"] },
-  "include": ["*.ts", "tests/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["**/dist", "node_modules"]
 }

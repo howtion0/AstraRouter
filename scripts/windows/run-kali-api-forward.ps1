@@ -8,8 +8,13 @@ function Save($state){
  $s=@{state=$state;updatedAt=[DateTime]::UtcNow.ToString('o');supervisorPid=$PID}
  if($proxy){$s.proxyPid=$proxy.Id;$s.proxyStartedAt=$proxy.StartTime.ToUniversalTime().ToString('o')}
  if($session){$s.sshPid=$session.Id;$s.sshStartedAt=$session.StartTime.ToUniversalTime().ToString('o')}
- [IO.File]::WriteAllText((Join-Path $work 'status.tmp'),($s|ConvertTo-Json -Compress),[Text.Encoding]::UTF8)
- Move-Item (Join-Path $work 'status.tmp') (Join-Path $work 'status.json') -Force
+ try {
+  [IO.File]::WriteAllText((Join-Path $work 'status.tmp'),($s|ConvertTo-Json -Compress),[Text.Encoding]::UTF8)
+  Move-Item (Join-Path $work 'status.tmp') (Join-Path $work 'status.json') -Force
+ } catch {
+  # Windows reader sharing locks must not tear down an otherwise healthy tunnel.
+  # Next five-second heartbeat retries; no traffic content is recorded.
+ }
 }
 try {
  $proxy=Start-Process $python -ArgumentList @('-u',(Join-Path $work 'kali-api-connect.py')) -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $work 'proxy-output.log') -RedirectStandardError (Join-Path $work 'proxy-error.log')

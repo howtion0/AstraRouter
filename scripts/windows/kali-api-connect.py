@@ -58,8 +58,13 @@ async def main():
     async with server:
         while not (WORK/'stop.flag').exists():
             tmp=WORK/'proxy-status.tmp'
-            tmp.write_text(json.dumps({'pid':os.getpid(),'updatedEpoch':time.time(),'listen':HOST+':'+str(PORT),'active':active,**counts}),encoding='utf-8')
-            os.replace(tmp,WORK/'proxy-status.json')
+            # Windows readers/antivirus can temporarily deny delete/replace.
+            # Telemetry failure must never terminate the TLS data path.
+            try:
+                tmp.write_text(json.dumps({'pid':os.getpid(),'updatedEpoch':time.time(),'listen':HOST+':'+str(PORT),'active':active,**counts}),encoding='utf-8')
+                os.replace(tmp,WORK/'proxy-status.json')
+            except OSError:
+                pass  # Retry on the next bounded heartbeat, without logging payloads.
             await asyncio.sleep(2)
 
 if __name__ == '__main__': asyncio.run(main())

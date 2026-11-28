@@ -1,0 +1,235 @@
+{
+  "at": "2026-11-28T07:25:02.271728+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/modules",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/scheduler",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/scheduler",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/modules/cloud",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/modules/npu",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tasks",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/v1/tasks",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/tasks",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/tasks/a54e93e2-d82a-466c-9065-58484012e96a",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/modules/router",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/scheduler",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/logs?limit=10",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bus",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/memory",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/modules/npu",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/modules/cloud",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/scheduler",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "nodePid": 3259054,
+  "rssBytes": 117198848,
+  "memory": {
+    "sampledAt": "2026-11-28T07:25:02.009Z",
+    "level": "normal",
+    "availableKiB": 2469328,
+    "rssBytes": 115912704,
+    "psi": {
+      "available": false,
+      "someAvg10": null,
+      "fullAvg10": null
+    },
+    "cgroup": {
+      "available": true,
+      "path": "/sys/fs/cgroup/system.slice/astra-runtime.service",
+      "currentBytes": 82911232,
+      "maxBytes": 335544320,
+      "maxUnlimited": false,
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      }
+    },
+    "actions": [],
+    "issues": [
+      "psi_unavailable"
+    ],
+    "criticalSamples": 0,
+    "recoverySamples": 19
+  },
+  "bus": {
+    "closed": false,
+    "accepted": 90,
+    "rejected": 0,
+    "delivered": 107,
+    "failed": 0,
+    "pendingDeliveries": 1,
+    "pendingBytes": 217,
+    "limits": {
+      "maxMessages": 128,
+      "maxBytes": 262144,
+      "perConsumer": 32,
+      "maxConsumers": 16,
+      "deadLetterLimit": 32
+    },
+    "consumers": [
+      {
+        "id": "worker-state",
+        "pending": 0,
+        "running": false,
+        "active": true
+      },
+      {
+        "id": "journal",
+        "pending": 0,
+        "running": false,
+        "active": true
+      },
+      {
+        "id": "environment",
+        "pending": 0,
+        "running": false,
+        "active": true
+      },
+      {
+        "id": "cloud-results",
+        "pending": 0,
+        "running": false,
+        "active": true
+      },
+      {
+        "id": "jobs",
+        "pending": 0,
+        "running": false,
+        "active": true
+      },
+      {
+        "id": "commands",
+        "pending": 1,
+        "running": true,
+        "active": true
+      }
+    ],
+    "deadLetters": []
+  },
+  "cloudBudgetUnchanged": true,
+  "syntheticTaskCancelled": "a54e93e2-d82a-466c-9065-58484012e96a"
+}

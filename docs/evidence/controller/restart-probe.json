@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-28T07:26:58.213384+00:00",
+  "oldMainPid": 1063,
+  "newMainPid": 6257,
+  "oldRestarts": 0,
+  "newRestarts": 1,
+  "oldCgroupPids": [
+    1063,
+    1405
+  ],
+  "oldPidsStillPresent": [],
+  "httpAlive": true,
+  "watchdogBefore": "85621480",
+  "watchdogAfter": "96448114",
+  "memoryCurrentBytes": 76103680,
+  "killMode": "control-group",
+  "elapsedSeconds": 24.4,
+  "passed": true
+}

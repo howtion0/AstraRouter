@@ -1,8 +1,7 @@
 [Unit]
 Description=AstraRouter single Node process with module worker threads
 After=network.target rkllm-chat.service
-StartLimitIntervalSec=120
-StartLimitBurst=3
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -18,9 +17,13 @@ Environment=ASTRA_TUNNEL_THREAD=true
 Environment=ASTRA_TUNNEL_MANAGED=true
 Environment=ASTRA_TUNNEL_STATE=/var/lib/astra-router/tunnel
 Environment=ASTRA_CSI_THREAD=true
+Environment=ASTRA_CONTROLLER_PORT=18002
 ExecStart=/home/cat/.local/opt/node-v24.22.3-linux-arm64/bin/node --jitless /home/cat/AstraRouter/src/controller/dist/main.js
-Restart=on-failure
+Restart=always
 RestartSec=10
+NotifyAccess=all
+WatchdogSec=45
+OOMPolicy=stop
 MemoryHigh=192M
 MemoryMax=320M
 MemorySwapMax=0
@@ -28,7 +31,7 @@ CPUQuota=200%
 # Affinity bounds eligible CPUs; quota bounds their aggregate CPU time.
 CPUAffinity=0 1
 TasksMax=64
-KillMode=mixed
+KillMode=control-group
 TimeoutStopSec=20
 UMask=0077
 BindPaths=/var/lib/astra-router/shm:/dev/shm

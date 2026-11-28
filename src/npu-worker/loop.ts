@@ -9,7 +9,8 @@ import {infer} from './inference.js';
 import {parseDecision,pressure,safeSummary,failureBackoff} from './policy.js';
 const base=process.env.ASTRA_STATE_DIR||join(homedir(),'.local/state/astra-router'), stateDir=join(base,'npu'), queue=join(base,'wake/pending');
 const skillsDir=join(dirname(fileURLToPath(import.meta.url)),'../skills');
-const abort=new AbortController();parentPort?.on('message',message=>{if(message?.type==='stop'||message?.type==='shutdown')abort.abort();}); for(const sig of ['SIGTERM','SIGINT'] as const) process.on(sig,()=>abort.abort());
+let controllerBlocked=parentPort!==null;
+const abort=new AbortController();parentPort?.on('message',message=>{if(message?.type==='stop'||message?.type==='shutdown')abort.abort();if(message?.type==='pressure'&&typeof message.blocked==='boolean')controllerBlocked=message.blocked;}); for(const sig of ['SIGTERM','SIGINT'] as const) process.on(sig,()=>abort.abort());
 const log=(event:unknown)=>console.log(JSON.stringify({at:new Date().toISOString(),...event as object}));
 async function skills():Promise<string> {
   let result=''; for(const name of (await readdir(skillsDir)).sort().filter(n=>n.endsWith('.md')).slice(0,8)) {
@@ -19,6 +20,7 @@ async function skills():Promise<string> {
 }
 async function memory() {const text=await readFile('/proc/meminfo','utf8'), psi=await readFile('/proc/pressure/memory','utf8').catch(()=>'unavailable');return {memKb:Number(/MemAvailable:\s+(\d+)/.exec(text)?.[1]??0),psi:Number(/some avg10=([\d.]+)/.exec(psi)?.[1]??0),psiAvailable:psi!=='unavailable'};}
 async function tick(test=false) {
+  if(abort.signal.aborted||controllerBlocked){log({stage:'skip',reason:'controller_pressure'});return;}
   const policy=await skills(); const mem=await memory();
   if(pressure(mem.memKb,mem.psi)) {log({stage:'skip',reason:'memory_pressure',...mem});return;}
   let event={kind:'self-test',summary:'routine healthy state'};
@@ -31,6 +33,8 @@ async function tick(test=false) {
   try {state=JSON.parse(await readFile(join(stateDir,'state.json'),'utf8'));}catch{}
   if(!test&&state.digest===digest) {log({stage:'unchanged'});return;}
   if(!test&&state.failureDigest===digest&&Date.now()<(state.nextAttemptAt??0)){log({stage:'backoff',nextAttemptAt:state.nextAttemptAt});return;}
+  // Recheck after file I/O: a pressure message can arrive while loading context.
+  if(abort.signal.aborted||controllerBlocked){log({stage:'skip',reason:'controller_pressure'});return;}
   const started=Date.now(); let decision;
   try {decision=parseDecision(await infer(policy,event,abort.signal));} catch(error) {log({stage:'fallback',action:'record',reason:safeSummary((error as Error).message)});if(test)throw new Error('npu_self_test_failed');if(!test){const backoff=failureBackoff(state.failureDigest===digest?(state.failures??0):0);state.failureDigest=digest;state.failures=backoff.failures;state.nextAttemptAt=Date.now()+backoff.delayMs;await writeFile(join(stateDir,'state.tmp'),JSON.stringify(state),{mode:0o600});await rename(join(stateDir,'state.tmp'),join(stateDir,'state.json'));}return;}
   log({stage:'decision',decision,elapsedMs:Date.now()-started,rssBytes:process.memoryUsage().rss});
