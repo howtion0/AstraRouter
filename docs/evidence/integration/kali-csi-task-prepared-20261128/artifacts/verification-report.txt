@@ -1,0 +1,48 @@
+# Baseline iwlwifi verification report (no-CSI), 2026-11-28
+## Source: LubanCat/kernel iwlwifi subtree @ commit 1eb5e0460564d8092d039e1ea817a7be35900ffd
+## Target headers: linux-headers-6.1.99-rk3576-4 (board /usr/src working copy)
+## Toolchain: aarch64-none-linux-gnu-gcc 10.3.1 (arm-10.29 2021.07)
+
+## file
+iwlwifi.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=27119f9291cb298f686471709f4010824ab86965, with debug_info, not stripped
+iwldvm.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=fb19b438013e05dab01060f876b56fd892bc6931, with debug_info, not stripped
+iwlmvm.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=d08bc35e4f6edc5fd3f2c1e1c5fea94af4e1df39, with debug_info, not stripped
+
+## modinfo (name/vermagic/depends/license)
+--- iwlwifi.ko
+license:        GPL
+depends:        
+name:           iwlwifi
+vermagic:       6.1.99-rk3576 SMP mod_unload aarch64
+--- iwldvm.ko
+license:        GPL
+depends:        iwlwifi
+name:           iwldvm
+vermagic:       6.1.99-rk3576 SMP mod_unload aarch64
+--- iwlmvm.ko
+license:        GPL
+depends:        iwlwifi
+name:           iwlmvm
+vermagic:       6.1.99-rk3576 SMP mod_unload aarch64
+
+## readelf -h (machine/type/flags)
+--- iwlwifi.ko
+  Class:                             ELF64
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Flags:                             0x0
+--- iwldvm.ko
+  Class:                             ELF64
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Flags:                             0x0
+--- iwlmvm.ko
+  Class:                             ELF64
+  Type:                              REL (Relocatable file)
+  Machine:                           AArch64
+  Flags:                             0x0
+
+## undefined symbol counts (nm -u, host binutils multi-arch)
+iwlwifi.ko: 179 undefined
+iwldvm.ko: 119 undefined
+iwlmvm.ko: 249 undefined

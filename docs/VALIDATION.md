@@ -12,7 +12,7 @@
 | 既有模型服务 `/api/version` | 通过 | HTTP 元信息请求，非新增推理验收 |
 | 既有模型服务 | 已恢复运行 | 原生诊断期间曾受控停止并自动恢复；见 integration/NPU-RESULT.md，不再沿用旧 PID |
 | AX210 / AP / CSI / FTM | AX210 枚举及只读预检通过；AP 已启动；CSI/FTM 未通过 | iwlwifi + phy0；真实 CSI 帧和 FTM 测量均为 0 |
-| Router | 板端8项测试/API通过；真实手机握手与DHCP通过 | iPhone 获得10.77.0.190；出口修复后板端 DNS/HTTPS 通过；手机重新连接后的网页访问待验 |
+| Router | 板端8项测试/API通过；真实手机Wi-Fi、DHCP、DNS、NAT及HTTPS通过 | iPhone DHCP 通过；出口修复后小米 ADB 实测10.77.0.105，蜂窝关闭且绑定Wi-Fi源地址，Example/百度HTTPS200、TLS校验0，网关3次ping零丢包 |
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
 | NPU | 构建/策略测试通过；推理决策未通过 | 完整 skills 超时，原生复测出现 unknown shape；保留记录兜底 |
 | 统一Node宿主 | Router/NPU/WireGuard/CSI 状态线程启动通过 | 38项板端测试；约107MiB RSS；经 Windows TLS 转发真实云队列调用通过 |
@@ -36,3 +36,5 @@
 本阶段未刷机、改启动分区或加载实验 CSI 驱动。驱动替换前先完成匹配源码基线、产物核验与回滚准备，保持有线管理通道。
 
 原始集成证据：[runtime](evidence/runtime/)，含板端构建测试、统一宿主HTTP测试、早期Pi调用通过和后续线程调用失败记录。不能删除失败记录来代替网络恢复。
+
+2026-11-28 小米 ADB 真实联网证据：[手机结果](evidence/wifi/xiaomi-adb-network.json)、[板端转发计数](evidence/wifi/xiaomi-board-forwarding.log)。当前连接为2.4GHz legacy，54Mbps为连接速率而非实测吞吐；尚未做大流量或长时间稳定性验收。

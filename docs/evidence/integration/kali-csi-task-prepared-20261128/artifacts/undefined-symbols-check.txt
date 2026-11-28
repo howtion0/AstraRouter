@@ -1,0 +1,12 @@
+# Undefined-symbol cross-check (baseline iwlwifi, no-CSI)
+# resolvable set = target Module.symvers exports (15496) + built iwlwifi exports (88)
+
+== iwlwifi.ko: undefined=179 unresolved=0
+   (all resolved against target Module.symvers + built iwlwifi exports)
+== dvm/iwldvm.ko: undefined=119 unresolved=0
+   (all resolved against target Module.symvers + built iwlwifi exports)
+== mvm/iwlmvm.ko: undefined=249 unresolved=0
+   (all resolved against target Module.symvers + built iwlwifi exports)
+
+# Note: cfg80211/mac80211 are CONFIG_*=y (built-in); their exports appear in target Module.symvers as vmlinux.
+# iwlwifi exports 88 symbols == board's 88 iwlwifi exports.

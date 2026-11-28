@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-28",
+  "boardKernel": "6.1.99-rk3576",
+  "boardImagePackage": "6.1.99-rk3576-4",
+  "boardHeadersPackage": "6.1.99-rk3576-4",
+  "archive": {
+    "name": "linux-headers-6.1.99-rk3576-4.tar",
+    "bytes": 53688320,
+    "sha256": "fe80172d2563f5b6cb6cf207ce2a266efcc78b79e87b56dd2a161fd8f2593868",
+    "verifiedAt": [
+      "board export",
+      "Mac cache",
+      "Kali inputs"
+    ],
+    "symlinksDereferenced": false,
+    "permissionsPreservedInTar": true
+  },
+  "configSha256": "2c5e9f5cc02fcdc8333b5875290ec706ea79254caaa8b94dddd08c41b83956cf",
+  "moduleSymversSha256": "a2345fd42030de0f024a6caa4ec2148ed211e5510ac7047200206b416594b78a",
+  "fixdepHostArch": "x86-64 ELF pie, dynamically linked /lib64/ld-linux-x86-64.so.2",
+  "modpostHostArch": "x86-64 ELF pie, dynamically linked /lib64/ld-linux-x86-64.so.2",
+  "driverTargetArch": "ARM64",
+  "imageSnapshot": {
+    "sourceContainer": "lubancat-build-20261127",
+    "sourceRemainedStopped": true,
+    "writableLayerBytes": 437921938,
+    "baseImage": "sha256:86f1a8d7b38e7a014c249cf2ca573c8ff7ce3cca128c5c06dcee758813726f90",
+    "newImage": "sha256:3c48d13c630ffa42fe283d05b7a4cda5f5abbf016e421aaac8db579ebcda5885",
+    "tag": "astrarouter-csi-build:20261128",
+    "mountedTaskContentIncluded": false
+  },
+  "containerProof": {
+    "name": "astrarouter-csi-build-20261128",
+    "memoryMax": 939524096,
+    "memorySwapMax": 0,
+    "cpuMax": "200000 100000",
+    "cpusetEffective": "0-1",
+    "network": "none",
+    "privileged": false,
+    "proofWasSleepOnly": "No compilation at proof time; stopped afterwards"
+  }
+}

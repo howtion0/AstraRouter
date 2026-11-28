@@ -61,3 +61,17 @@ Kali 已有 `/home/howtion/tasks/lubancat-build-env-20261127/build/kernel-6.1`�
 Mac 直连和现有本机代理各一次完整请求均在 60 秒超时；一次 Range 续传返回“不支持 byte ranges”。不继续自动重试。两个残包仅存 Mac `/tmp/astra-csi-research/`，不可解包/构建/传作完整输入。每个残包的实际大小、SHA256 与失败状态见 [iax-download-status.json](evidence/iax-download-status.json)，这些不是官方完整包校验值。
 
 已读到的固定 SHA **23 个文件、908,804 bytes**关键源码另存 **Mac 独立持久缓存** `/Users/howtion/Library/Caches/AstraRouter/sources/iax-20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/`，逐文件 URL/大小/SHA256 见 [iax-partial-source-manifest.json](evidence/iax-partial-source-manifest.json)。这是移植研究材料，不是完整可构建源码；第三方代码没有加入 AstraRouter 普通 Git。
+
+## 厂商最小 iwlwifi 基线已备齐
+
+更新：Mac 以 4 并发、单请求 15 秒、全局 300 秒上限运行了一轮下载，耗时 201.8 秒，无重试、无失败。固定 commit `1eb5e0460564d8092d039e1ea817a7be35900ffd` 的 `drivers/net/wireless/intel/iwlwifi/` **186/186 文件，3,986,278 bytes 已完整获取**。
+
+每个源文件都同时核对 upstream Git tree 的预期大小、Git blob SHA1，并自算 SHA256；最终打包前再次验证。清单见 [kernel-iwlwifi-source-manifest.json](evidence/kernel-iwlwifi-source-manifest.json)。
+
+- Mac 独立缓存：`/Users/howtion/Library/Caches/AstraRouter/sources/kernel-iwlwifi-1eb5e0460564d8092d039e1ea817a7be35900ffd/`
+- 包：同级 `kernel-iwlwifi-1eb5e0460564d8092d039e1ea817a7be35900ffd.tar.gz`
+- 压缩包大小：973,987 bytes
+- 压缩包自算 SHA256：`f40c9f95d0b7bd66cf74f37d61ec45a326010249fb80a2b6ebc6f656728ffea0`
+- 包内为未修改源码子树、manifest.json、upstream-tree.json，无模型权重或认证数据。包哈希用于传输一致性，非厂商签名。
+
+这份输入是**完整 iwlwifi 子树，不是完整内核，更不是已成功构建或加载的模块**。已通知 Kali Pi 协调 agent 可复制为基线输入；是否传到远端以其交付记录为准。尚未安装或编译。后续外部 Kbuild 仍需 headers 的完整工作副本和现有工具链，缺失依赖按 Pi 构建日志补取，不拉完整 SDK。

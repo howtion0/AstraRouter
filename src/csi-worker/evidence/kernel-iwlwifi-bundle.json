@@ -1,0 +1,12 @@
+{
+  "path": "/Users/howtion/Library/Caches/AstraRouter/sources/kernel-iwlwifi-1eb5e0460564d8092d039e1ea817a7be35900ffd.tar.gz",
+  "bytes": 973987,
+  "sha256": "f40c9f95d0b7bd66cf74f37d61ec45a326010249fb80a2b6ebc6f656728ffea0",
+  "fileCount": 186,
+  "completeSubtree": true,
+  "completeKernel": false,
+  "sourceCommit": "1eb5e0460564d8092d039e1ea817a7be35900ffd",
+  "sourceTree": "5320192d343f9f9f018e192275fbb2cb93e3618f",
+  "sha256Meaning": "self-computed transfer integrity; every source file also verified against Git blob object",
+  "installedOrBuilt": false
+}

@@ -49,6 +49,6 @@ npm test
 
 Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
 
-AX210 已枚举并绑定 iwlwifi，CSI 预检线程已运行；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后板端 DNS/HTTPS 通过，手机网页需重新连接复验。AP 吞吐、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
+AX210 已枚举并绑定 iwlwifi，CSI 预检线程已运行；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后，小米手机在蜂窝关闭、绑定Wi-Fi源地址条件下，DNS及真实HTTPS访问通过。AP 吞吐、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
 
 要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。

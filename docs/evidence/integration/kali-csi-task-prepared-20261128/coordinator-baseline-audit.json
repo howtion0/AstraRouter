@@ -1,0 +1,31 @@
+{
+  "auditBy": "Mac coordinator read-only verification on Kali",
+  "sourceFilesChecked": 186,
+  "sourceHashMismatches": [],
+  "sourceCommit": "1eb5e0460564d8092d039e1ea817a7be35900ffd",
+  "modules": {
+    "iwldvm.ko": {
+      "strongUndefinedCount": 119,
+      "weakUndefined": [],
+      "missingFromTargetAndLocalExports": [],
+      "sha256": "26f95d88bffac1de8d1df4985381acd132bd5083e3d01eaebdd51f9fa1055fbd",
+      "bytes": 1678240
+    },
+    "iwlmvm.ko": {
+      "strongUndefinedCount": 249,
+      "weakUndefined": [],
+      "missingFromTargetAndLocalExports": [],
+      "sha256": "021970b152b953df96fb113a5ababe26ceb8d6c1e4265397f2572188d3c412c0",
+      "bytes": 3527568
+    },
+    "iwlwifi.ko": {
+      "strongUndefinedCount": 179,
+      "weakUndefined": [],
+      "missingFromTargetAndLocalExports": [],
+      "sha256": "39761a41f3a8d92fc862297b6652e6352ebe0104594a52f5db3af242345a6320",
+      "bytes": 3224824
+    }
+  },
+  "runtimeLoaded": false,
+  "runtimeABIProven": false
+}

@@ -1,0 +1,14 @@
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+14938   28M ACCEPT     0    --  eth0   wlan0   0.0.0.0/0            10.77.0.0/24        
+13952 1222K ACCEPT     0    --  wlan0  eth0    10.77.0.0/24         0.0.0.0/0           
+    0     0 DROP       0    --  !eth0  wlan0   0.0.0.0/0            0.0.0.0/0           
+    0     0 DROP       0    --  wlan0  !eth0   0.0.0.0/0            0.0.0.0/0           
+Chain POSTROUTING (policy ACCEPT 351 packets, 26029 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  398 28920 MASQUERADE  0    --  *      eth0    10.77.0.0/24        !10.77.0.0/24        
+               total        used        free      shared  buff/cache   available
+Mem:            3895        1474         336         950        3095        2420
+Swap:              0           0           0
+active
+active

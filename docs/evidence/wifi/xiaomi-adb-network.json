@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-28T06:15:20.553572+00:00",
+  "device": "Xiaomi MIX Flip",
+  "source": "real Android ADB shell, WiFi source address bound, cellular state read only",
+  "checks": {
+    "wifi": {
+      "exitCode": 0,
+      "output": "Wifi is enabled\nWifi scanning is always available\n==== Primary ClientModeManager instance ====\nWifi is connected to \"AstraRouter-Test\"\nWifiInfo: SSID: \"AstraRouter-Test\", BSSID: [MAC redacted], MAC: [MAC redacted], IP: /10.77.0.105, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -36, Link speed: 54Mbps, Tx Link speed: 54Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 54Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 26, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>\"AstraRouter-Test\"wpa2-pskMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>\nsuccessfulTxPackets: 13300\nsuccessfulTxPacketsPerSecond: 5.682327264684464\nretriedTxPackets: 2636\nretriedTxPacketsPerSecond: 0.40838190745303166\nlostTxPackets: 0\nlostTxPacketsPerSecond: 0.0\nsuccessfulRxPackets: 21612\nsuccessfulRxPacketsPerSecond: 1.7335028838290536\n"
+    },
+    "cellular": {
+      "exitCode": 0,
+      "output": "0\n"
+    },
+    "gateway": {
+      "exitCode": 0,
+      "output": "PING 10.77.0.1 (10.77.0.1) 56(84) bytes of data.\n64 bytes from 10.77.0.1: icmp_seq=1 ttl=64 time=15.3 ms\n64 bytes from 10.77.0.1: icmp_seq=2 ttl=64 time=4.02 ms\n64 bytes from 10.77.0.1: icmp_seq=3 ttl=64 time=17.0 ms\n\n--- 10.77.0.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2004ms\nrtt min/avg/max/mdev = 4.020/12.118/17.003/5.768 ms\n"
+    },
+    "https_example": {
+      "exitCode": 0,
+      "output": "HTTP=200 TLS_VERIFY=0 REMOTE=172.66.147.243 TIME=0.820437\n"
+    },
+    "https_baidu": {
+      "exitCode": 0,
+      "output": "HTTP=200 TLS_VERIFY=0 REMOTE=124.237.178.35 TIME=0.177480\n"
+    }
+  }
+}
