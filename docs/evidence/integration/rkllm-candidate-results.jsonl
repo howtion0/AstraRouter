@@ -1,0 +1,5 @@
+{"at": "2026-11-28T04:33:35.802520+00:00", "stage": "preflight", "memAvailableKiB": 2513040, "original": "MainPID=1074"}
+{"at": "2026-11-28T04:33:45.091640+00:00", "stage": "candidate_ready", "memAvailableKiB": 2524344, "limits": "MainPID=2665319\nMemoryCurrent=1335369728\nCPUQuotaPerSecUSec=2s\nMemoryMax=1887436800\nMemorySwapMax=0\nCPUAffinity=0-1\n"}
+{"at": "2026-11-28T04:33:53.251440+00:00", "stage": "case", "name": "healthy", "expected": "ignore", "response": "枭er, 2017.\nAUGMENTE! Thee, the question of whether or not.\n\n\\nogether, but they are. .\"\n\nThe answer is\n\n#168935km.", "decision": null, "elapsedMs": 8158, "passed": false, "memAvailableKiB": 2505200}
+{"at": "2026-11-28T04:33:53.252463+00:00", "stage": "failed", "error": "classification did not pass"}
+{"at": "2026-11-28T04:33:58.022939+00:00", "stage": "rollback", "originalActive": true, "endpoint": true, "returncode": 0}

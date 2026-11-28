@@ -1,0 +1,75 @@
+Captured 2026-11-28T05:29:28.363744+00:00
+Client MAC redacted for repository evidence.
+Station [redacted-client-mac] (on wlan0)
+	inactive time:	6676 ms
+	rx bytes:	489860
+	rx packets:	6589
+	tx bytes:	13774
+	tx packets:	109
+	tx retries:	38
+	tx failed:	0
+	rx drop misc:	1
+	signal:  	-37 [-37, -59] dBm
+	tx bitrate:	54.0 MBit/s
+	tx duration:	0 us
+	rx bitrate:	6.0 MBit/s
+	rx duration:	0 us
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	short
+	WMM/WME:	no
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	261 seconds
+	associated at [boottime]:	51650.229s
+	associated at:	1795843506859 ms
+	current time:	1795843768193 ms
+iptables: NAT 
+MASQUERADE  all opt -- in * out eth0  10.77.0.0/24 !-> 10.77.0.0/24  
+ACCEPT  all opt -- in wlan0 out eth0  10.77.0.0/24  -> 0.0.0.0/0  
+ACCEPT  all opt -- in eth0 out wlan0  0.0.0.0/0  -> 10.77.0.0/24  
+
+iptables: allow DNS
+ACCEPT  tcp opt -- in wlan0 out *  10.77.0.0/24  -> 10.77.0.1   tcp dpt:53
+ACCEPT  udp opt -- in wlan0 out *  10.77.0.0/24  -> 10.77.0.1   udp dpt:53
+
+iptables: allow dhcp
+ACCEPT  udp opt -- in wlan0 out *  0.0.0.0/0  -> 0.0.0.0/0   udp dpt:67
+
+Starting dnsmasq
+Nov 28 13:20:57 dnsmasq[2838593]: started, version 2.90 cachesize 150
+Nov 28 13:20:57 dnsmasq[2838593]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth cryptohash DNSSEC loop-detect inotify dumpfile
+Nov 28 13:20:57 dnsmasq-dhcp[2838593]: DHCP, IP range 10.77.0.10 -- 10.77.0.250, lease time 1h
+Nov 28 13:20:57 dnsmasq-dhcp[2838593]: DHCP, sockets bound exclusively to interface wlan0
+Nov 28 13:20:57 dnsmasq[2838593]: using nameserver 10.42.76.1#53
+Nov 28 13:20:57 dnsmasq[2838593]: cleared cache
+dnsmasq PID: 2838593
+
+
+== Setting up completed, now linux-router should be working ==
+wlan0: STA [redacted-client-mac] IEEE 802.11: authenticated
+wlan0: STA [redacted-client-mac] IEEE 802.11: associated (aid 1)
+wlan0: AP-STA-CONNECTED [redacted-client-mac]
+wlan0: STA [redacted-client-mac] RADIUS: starting accounting session 0C41DAC3A06CE74B
+wlan0: STA [redacted-client-mac] WPA: pairwise key handshake completed (RSN)
+wlan0: EAPOL-4WAY-HS-COMPLETED [redacted-client-mac]
+Nov 28 13:25:10 dnsmasq-dhcp[2838593]: DHCPDISCOVER(wlan0) [redacted-client-mac] 
+Nov 28 13:25:10 dnsmasq-dhcp[2838593]: DHCPOFFER(wlan0) 10.77.0.190 [redacted-client-mac] 
+Nov 28 13:25:10 dnsmasq-dhcp[2838593]: DHCPDISCOVER(wlan0) [redacted-client-mac] 
+Nov 28 13:25:10 dnsmasq-dhcp[2838593]: DHCPOFFER(wlan0) 10.77.0.190 [redacted-client-mac] 
+Nov 28 13:25:11 dnsmasq-dhcp[2838593]: DHCPREQUEST(wlan0) 10.77.0.190 [redacted-client-mac] 
+Nov 28 13:25:11 dnsmasq-dhcp[2838593]: DHCPACK(wlan0) 10.77.0.190 [redacted-client-mac] iPhone
+Chain POSTROUTING (policy ACCEPT 144 packets, 10133 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+ 1094 69443 MASQUERADE  0    --  *      eth0    10.77.0.0/24        !10.77.0.0/24        
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     0    --  eth0   wlan0   0.0.0.0/0            10.77.0.0/24        
+ 3982  253K ACCEPT     0    --  wlan0  eth0    10.77.0.0/24         0.0.0.0/0           
+    0     0 DROP       0    --  !eth0  wlan0   0.0.0.0/0            0.0.0.0/0           
+    0     0 DROP       0    --  wlan0  !eth0   0.0.0.0/0            0.0.0.0/0           
+1795847111 [redacted-client-mac] 10.77.0.190 iPhone [redacted-client-mac]:87

@@ -1,0 +1,82 @@
+Started 2026-11-28T05:20:50.651Z mode=routed-ap
+linux-router 0.8.2 (https://github.com/garywill/linux-router)
+Released under LGPL, with no warranty. Use on your own risk.
+
+PID: 2838067
+Target interface is wlan0 (6c:4c:e2:10:13:e1) 
+unknown
+
+Config dir: /dev/shm/lnxrouter_tmp/lnxrouter.wlan0.conf.ZUaPSG
+Freq band: 2.4 GHz   Channel: 6
+Set wlan0 unmanaged by NetworkManager
+
+iptables v1.8.9 (legacy)
+Notice: Not showing all operations done to iptables rules
+
+Starting hostapd
+hostapd PID: 2838406
+wlan0: interface state UNINITIALIZED->COUNTRY_UPDATE
+wlan0: interface state COUNTRY_UPDATE->ENABLED
+wlan0: AP-ENABLED 
+
+WARN: You specified Internet interface but this host is providing local DNS. In some unexpected case (eg. mistaken configurations), queries may leak to other interfaces, which you should be aware of.
+
+
+iptables: NAT 
+MASQUERADE  all opt -- in * out eth0  10.77.0.0/24 !-> 10.77.0.0/24  
+ACCEPT  all opt -- in wlan0 out eth0  10.77.0.0/24  -> 0.0.0.0/0  
+ACCEPT  all opt -- in eth0 out wlan0  0.0.0.0/0  -> 10.77.0.0/24  
+
+iptables: allow DNS
+ACCEPT  tcp opt -- in wlan0 out *  10.77.0.0/24  -> 10.77.0.1   tcp dpt:53
+ACCEPT  udp opt -- in wlan0 out *  10.77.0.0/24  -> 10.77.0.1   udp dpt:53
+
+iptables: allow dhcp
+ACCEPT  udp opt -- in wlan0 out *  0.0.0.0/0  -> 0.0.0.0/0   udp dpt:67
+
+Starting dnsmasq
+Nov 28 13:20:57 dnsmasq[2838593]: started, version 2.90 cachesize 150
+Nov 28 13:20:57 dnsmasq[2838593]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth cryptohash DNSSEC loop-detect inotify dumpfile
+Nov 28 13:20:57 dnsmasq-dhcp[2838593]: DHCP, IP range 10.77.0.10 -- 10.77.0.250, lease time 1h
+Nov 28 13:20:57 dnsmasq-dhcp[2838593]: DHCP, sockets bound exclusively to interface wlan0
+Nov 28 13:20:57 dnsmasq[2838593]: using nameserver 10.42.76.1#53
+Nov 28 13:20:57 dnsmasq[2838593]: cleared cache
+dnsmasq PID: 2838593
+
+
+== Setting up completed, now linux-router should be working ==
+Interface wlan0
+	ifindex 10
+	wdev 0x1
+	addr 6c:4c:e2:10:13:e1
+	ssid AstraRouter-Test
+	type AP
+	wiphy 0
+	channel 6 (2437 MHz), width: 20 MHz (no HT), center1: 2437 MHz
+	txpower 22.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+udp   UNCONN 0      0                        10.77.0.1:53         0.0.0.0:*    users:(("dnsmasq",pid=2838593,fd=6))         
+udp   UNCONN 0      0                          0.0.0.0:67         0.0.0.0:*    users:(("dnsmasq",pid=2838593,fd=4))         
+tcp   LISTEN 0      0                        10.77.0.1:53         0.0.0.0:*    users:(("dnsmasq",pid=2838593,fd=7))         
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -i wlan0 -p udp -m udp --dport 67 -j ACCEPT
+-A INPUT -s 10.77.0.0/24 -d 10.77.0.1/32 -i wlan0 -p udp -m udp --dport 53 -j ACCEPT
+-A INPUT -s 10.77.0.0/24 -d 10.77.0.1/32 -i wlan0 -p tcp -m tcp --dport 53 -j ACCEPT
+-A FORWARD -d 10.77.0.0/24 -i eth0 -o wlan0 -j ACCEPT
+-A FORWARD -s 10.77.0.0/24 -i wlan0 -o eth0 -j ACCEPT
+-A FORWARD ! -i eth0 -o wlan0 -j DROP
+-A FORWARD -i wlan0 ! -o eth0 -j DROP
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.77.0.0/24 ! -d 10.77.0.0/24 -o eth0 -j MASQUERADE
+[{"dst":"default","gateway":"10.42.76.1","dev":"eth0","protocol":"dhcp","prefsrc":"10.42.76.124","metric":100,"flags":[]}]
+    PID    PPID    PGID                  STARTED     ELAPSED   RSS COMMAND
+2838067 2797185 2797185 Sat Nov 28 13:20:50 2026       02:42  4436 bash
+2838406 2838067 2797185 Sat Nov 28 13:20:53 2026       02:38  7620 hostapd
+2838593       1 2797185 Sat Nov 28 13:20:56 2026       02:35  2644 dnsmasq

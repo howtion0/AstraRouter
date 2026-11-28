@@ -1,1 +1,30 @@
-/usr/sbin/iptables-legacy
+#!/bin/bash
+# AstraRouter-owned compatibility adapter. No upstream or global firewall changes.
+# Vendor RK3576 kernel lacks xt_REJECT: preserve deny semantics with builtin DROP.
+astra_translate_iptables() {
+  ASTRA_IPTABLES_ARGS=("$@")
+  local i scoped=0 reject=0 lan=${ASTRA_ROUTER_LAN:-}
+  for ((i=0; i<${#ASTRA_IPTABLES_ARGS[@]}-1; i++)); do
+    if [[ ${ASTRA_IPTABLES_ARGS[i]} == -i || ${ASTRA_IPTABLES_ARGS[i]} == -o ]]; then
+      [[ -n $lan && ${ASTRA_IPTABLES_ARGS[i+1]} == "$lan" ]] && scoped=1
+    fi
+    [[ ${ASTRA_IPTABLES_ARGS[i]} == -j && ${ASTRA_IPTABLES_ARGS[i+1]} == REJECT ]] && reject=1
+  done
+  if ((reject)); then
+    [[ $scoped == 1 ]] || { echo 'Refusing REJECT compatibility outside task LAN scope' >&2; return 64; }
+    # --reject-with is not supported by DROP; do not silently discard parameters.
+    for arg in "${ASTRA_IPTABLES_ARGS[@]}"; do
+      [[ $arg != --reject-with ]] || { echo 'Unsupported reject response option' >&2; return 64; }
+    done
+    for ((i=0; i<${#ASTRA_IPTABLES_ARGS[@]}-1; i++)); do
+      if [[ ${ASTRA_IPTABLES_ARGS[i]} == -j && ${ASTRA_IPTABLES_ARGS[i+1]} == REJECT ]]; then
+        ASTRA_IPTABLES_ARGS[i+1]=DROP
+      fi
+    done
+  fi
+  return 0
+}
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+  astra_translate_iptables "$@" || exit $?
+  exec /usr/sbin/iptables-legacy "${ASTRA_IPTABLES_ARGS[@]}"
+fi

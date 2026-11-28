@@ -1,0 +1,78 @@
+UTC 2026-11-28T04:52:20Z
+6.1.99-rk3576
+
+PACKAGES
+bash 5.2.15-2+b8 ii 
+coreutils 9.1-1 ii 
+dnsmasq-base 2.90-4~deb12u1 ii 
+hostapd 2:2.10-12+deb12u2 ii 
+iproute2 6.1.0-3 ii 
+iptables 1.8.9-2 ii 
+iw 5.19-1 ii 
+procps 2:4.0.2-3 ii 
+rfkill 2.38.1-5+deb12u3 ii 
+util-linux 2.38.1-5+deb12u3 ii 
+wireless-regdb  un 
+
+KERNEL_WIFI_CONFIG
+CONFIG_CFG80211=y
+CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y
+CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS=y
+CONFIG_MAC80211=y
+CONFIG_RFKILL=y
+CONFIG_PCI=y
+CONFIG_PCIEPORTBUS=y
+CONFIG_WLAN=y
+CONFIG_WLAN_VENDOR_INTEL=y
+CONFIG_IWLWIFI=m
+CONFIG_IWLMVM=m
+
+DRIVER
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+6.1.99-rk3576 SMP mod_unload aarch64
+iwlwifi
+pci:v00008086d00002725sv*sd*bc*sc*i*
+iwlwifi-ty-a0-gf-a0-72.ucode
+
+EXISTING_AX210_FIRMWARE
+7620861bcd60e5e89a2f0571b98e67f9451c52ce6c912b46c2f141b0005edd6c  /lib/firmware/iwlwifi-ty-a0-gf-a0-59.ucode
+cc3e18861bbba5f9683f4b923b5aa6b2e2b54ca53915168acdd9059f1ca1ab71  /lib/firmware/iwlwifi-ty-a0-gf-a0-66.ucode
+aab2f7dfddb0db3ecd096910e552ba53f07200179382c2725e29b6b00409cd4f  /lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode
+6ec769bb51449c1f1cbb0d528d8d5f3dc89de7546274913460e11a4b0da19e6c  /lib/firmware/iwlwifi-ty-a0-gf-a0.pnvm
+
+REGULATORY_FILES
+
+WIRELESS_PHY
+
+WIRELESS_INTERFACES
+
+RFKILL
+4: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+
+CURRENT_REGULATORY
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+	(2457 - 2482 @ 20), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(2474 - 2494 @ 20), (N/A, 20), (N/A), NO-OFDM, PASSIVE-SCAN
+	(5170 - 5250 @ 80), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(5250 - 5330 @ 80), (N/A, 20), (0 ms), DFS, AUTO-BW, PASSIVE-SCAN
+	(5490 - 5730 @ 160), (N/A, 20), (0 ms), DFS, PASSIVE-SCAN
+	(5735 - 5835 @ 80), (N/A, 20), (N/A), PASSIVE-SCAN
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+
+
+REGDB_PACKAGE_METADATA
+Package: wireless-regdb
+Version: 2026.02.04-1~deb12u1
+Installed-Size: 39
+Architecture: all
+Filename: pool/main/w/wireless-regdb/wireless-regdb_2026.02.04-1~deb12u1_all.deb
+Size: 12320
+SHA256: d607fd28eaa922c9ac8950bb5f30cd81bdd91d823fa3fb76f9a220a0add754ff
+
+MANAGEMENT_DEFAULT_ROUTE
+[{"dst":"default","gateway":"10.42.76.1","dev":"eth0","protocol":"dhcp","prefsrc":"10.42.76.124","metric":100,"flags":[]}]

@@ -1,0 +1,126 @@
+{
+  "startedAt": "2026-11-28T04:39:23.436784+00:00",
+  "mode": "queue",
+  "marker": "667517a8-6d4b-436c-81d1-fd7101ad329e",
+  "modelDecisionRequired": false,
+  "pass": true,
+  "samples": [
+    {
+      "elapsedSeconds": 0.0,
+      "memAvailableKiB": 2529992
+    },
+    {
+      "elapsedSeconds": 2.0,
+      "memAvailableKiB": 2529512
+    },
+    {
+      "elapsedSeconds": 4.0,
+      "memAvailableKiB": 2528868
+    },
+    {
+      "elapsedSeconds": 6.0,
+      "memAvailableKiB": 2528896
+    },
+    {
+      "elapsedSeconds": 8.0,
+      "memAvailableKiB": 2529232
+    },
+    {
+      "elapsedSeconds": 10.0,
+      "memAvailableKiB": 2528952
+    },
+    {
+      "elapsedSeconds": 12.0,
+      "memAvailableKiB": 2529120
+    },
+    {
+      "elapsedSeconds": 14.0,
+      "memAvailableKiB": 2528952
+    },
+    {
+      "elapsedSeconds": 16.0,
+      "memAvailableKiB": 2529300
+    },
+    {
+      "elapsedSeconds": 18.0,
+      "memAvailableKiB": 2528672
+    },
+    {
+      "elapsedSeconds": 20.0,
+      "memAvailableKiB": 2528644
+    },
+    {
+      "elapsedSeconds": 22.0,
+      "memAvailableKiB": 2529028
+    },
+    {
+      "elapsedSeconds": 24.0,
+      "memAvailableKiB": 2529196
+    },
+    {
+      "elapsedSeconds": 26.0,
+      "memAvailableKiB": 2529784
+    },
+    {
+      "elapsedSeconds": 28.0,
+      "memAvailableKiB": 2529252
+    },
+    {
+      "elapsedSeconds": 30.0,
+      "memAvailableKiB": 2529016
+    },
+    {
+      "elapsedSeconds": 32.0,
+      "memAvailableKiB": 2529044
+    },
+    {
+      "elapsedSeconds": 34.0,
+      "memAvailableKiB": 2528348
+    },
+    {
+      "elapsedSeconds": 36.0,
+      "memAvailableKiB": 2511284
+    },
+    {
+      "elapsedSeconds": 38.0,
+      "memAvailableKiB": 2503252
+    },
+    {
+      "elapsedSeconds": 40.0,
+      "memAvailableKiB": 2506448
+    }
+  ],
+  "wakeId": "667517a8-6d4b-436c-81d1-fd7101ad329e",
+  "result": {
+    "id": "667517a8-6d4b-436c-81d1-fd7101ad329e",
+    "finishedAt": "2026-11-28T04:40:03.090Z",
+    "result": {
+      "type": "result",
+      "status": "pass",
+      "text": "Recommendation: Treat as a simulated integration test only; no router action needed. If real connectivity loss recurs, advise the user to check WAN link/ISP status, router logs, and cable/modem connections, and contact the ISP if it persists.",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "httpStatus": 200,
+      "turns": 1,
+      "elapsedMs": 3454,
+      "usage": {
+        "input": 154,
+        "output": 51,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 205,
+        "cost": {
+          "input": 4.62e-05,
+          "output": 6.12e-05,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.0001074,
+          "totalFromProvider": false
+        }
+      },
+      "stopReason": "stop"
+    }
+  },
+  "finishedAt": "2026-11-28T04:40:03.465521+00:00"
+}

@@ -1,0 +1,5 @@
+{"at": "2026-11-28T04:40:24.659077+00:00", "stage": "preflight", "memAvailableKiB": 2529072, "oldPid": "MainPID=2666571"}
+{"at": "2026-11-28T04:40:25.602636+00:00", "stage": "model_start", "name": "qwen", "limits": "RuntimeMaxUSec=45s\nMainPID=2691633\nCPUQuotaPerSecUSec=2s\nMemoryMax=1887436800\nMemorySwapMax=0\nCPUAffinity=0-1\n"}
+{"at": "2026-11-28T04:40:37.178183+00:00", "stage": "model_end", "name": "qwen", "reason": "process_exit", "elapsedMs": 11671, "memAvailableMinKiB": 2680464, "statuses": "Result=success\nExecMainStatus=0\n", "containsParis": true}
+{"at": "2026-11-28T04:40:37.178980+00:00", "stage": "simple_chat_pass", "name": "qwen", "note": "Not task-classification verification"}
+{"at": "2026-11-28T04:40:37.543587+00:00", "stage": "rollback", "originalActive": true, "returncode": 0, "pid": "MainPID=2692408"}

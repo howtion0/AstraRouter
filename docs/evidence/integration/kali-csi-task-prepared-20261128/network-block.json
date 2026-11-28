@@ -1,0 +1,16 @@
+{
+  "status": "blocked_network",
+  "piMainPIDAtStart": 266058,
+  "monitorPIDAtStart": 266046,
+  "cliExit": 0,
+  "modelSuccess": false,
+  "sshReconnectPersistenceVerified": false,
+  "compiled": false,
+  "servicesStopped": true,
+  "dns": "198.18.0.4",
+  "curl": "TLS unexpected EOF",
+  "piError": "ECONNRESET before TLS established",
+  "apiHost": "api.deepseek.com",
+  "apiPort": 443,
+  "providerEndpointSource": "installed pi-ai/providers/deepseek.js"
+}

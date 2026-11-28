@@ -1,0 +1,13 @@
+✔ no PCI card is distinct from missing Wi-Fi PHY/tool (3.890972ms)
+✔ normal driver and PHY do not imply CSI/FTM or AP concurrency success (1.082987ms)
+✔ Intel non-wireless PCI devices do not count as wireless hardware (0.918895ms)
+✔ worker rejects capture commands and exits cleanly (182.61934ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424.519122
+exit_code=0

@@ -31,3 +31,11 @@ Mac：`ssh -N -L 18001:127.0.0.1:18001 astra-board`，然后打开 `http://127.0
 2026-11-28 板端本轮结果：TypeScript 编译成功、5 项测试成功；真实 HTTP 测试覆盖健康、登录、未登录拒绝、CSRF/Origin 拒绝、配置保存、无线硬件缺失拒启动和持久化停止。原始记录位于 `src/router/evidence/`。独立诊断采样 RSS 53.8–58.7 MiB、末次 PSS 51.8 MiB，末次 cgroup MemoryCurrent 18.3 MiB，Swap 0；大量 Node 可执行映射页使两种口径不同，不能拿较小值宣称进程只占18 MiB。50 MiB目标未达到；无线后台尚未启动，后续需测整套 AP 负载。服务重启及断开 SSH 后重新查询均通过，尚未测试整机重启恢复。
 
 统一宿主启动 `new Worker(router/dist/server.js)`，设置 `ASTRA_ROUTER_ROOT=/opt/astra-router`（或包含 web/deploy/vendor 的受控目录）。模块发出 `{type:"ready",worker:"router",port:18001}`，接收 `{type:"shutdown"}` 后清理后台退出线程。需 root 管理 AP 和防火墙；不要因启用 `ProtectKernelTunables` 而阻断自身 sysctl，现阶段只操作独立 LAN。
+
+### RK3576 官方内核的防火墙兼容
+
+2026-11-28 实板发现 `CONFIG_NETFILTER_XT_MATCH_COMMENT`、`CONFIG_IP_NF_TARGET_REJECT` 未启用，`iptables-nft` 返回 Protocol not supported。现使用项目自己的 `deploy/bin/iptables` 调用系统 `iptables-legacy`：仅把本任务 LAN 参数范围内的精确 `-j REJECT` 转换为 `-j DROP`，插入和删除规则对称转换；其他参数原样保留。没有接口作用域或附带 `--reject-with` 时拒绝适配。DROP 保留禁止转发的效果，但丢包时没有 REJECT 的主动错误响应，客户端可能等待超时。
+
+`deploy/run-router.sh` 通过上游原生变量 `NETFILTER_XT_MATCH_COMMENT=0` 不添加缺失的 comment match。上游 lnxrouter 文件保持原始 SHA256，不修改全局 iptables alternatives，不修改系统默认防火墙策略。相应 3 个参数与清理对称测试已在板端通过。
+
+后端输出写入 `/var/lib/astra-router/backend-diagnostic.log`，每次启动新建，限制 64 KiB 并隐藏配置中的密码。该路径属于 root 私有状态目录，不通过 API 返回。AP、DNS 和 DHCP 真实测试参见 `docs/evidence/wifi/`；不要将 API 的 `routed-ap` 状态解读为手机互联网已经通过，它仅说明 AP 后端及路由模式已启动。

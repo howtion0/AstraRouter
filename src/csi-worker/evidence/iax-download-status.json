@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-11-28",
+  "upstream": "https://codeload.github.com/fflq/iax/tar.gz/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21",
+  "commit": "20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21",
+  "status": "incomplete_network_timeout",
+  "attempts": [
+    {
+      "route": "Mac direct",
+      "timeoutSeconds": 60,
+      "curlExit": 28
+    },
+    {
+      "route": "Mac system HTTP proxy loopback",
+      "operation": "Range resume",
+      "curlExit": 56,
+      "reason": "Server does not support byte ranges"
+    },
+    {
+      "route": "Mac system HTTP proxy loopback",
+      "operation": "new full download",
+      "timeoutSeconds": 60,
+      "curlExit": 28
+    }
+  ],
+  "partialFiles": [
+    {
+      "path": "/tmp/astra-csi-research/iax.tar.gz",
+      "bytes": 1597459,
+      "sha256": "5ae5c617370a246304b5bcd5113ff287514bc929a87a093ec24f447f3e4156c4",
+      "complete": false,
+      "usable": false
+    },
+    {
+      "path": "/tmp/astra-csi-research/iax-complete.tar.gz",
+      "bytes": 841055,
+      "sha256": "63aba17bcd0f45051c4eeaa3a194dab315b991b1324dbd7c35b92551ea95620e",
+      "complete": false,
+      "usable": false
+    }
+  ],
+  "hashMeaning": "self-computed hashes of incomplete files only; NOT upstream checksums and NOT installable archives"
+}

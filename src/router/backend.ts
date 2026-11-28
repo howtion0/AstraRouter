@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { backendArgs, overlaps, type RouterConfig } from './config.js';
 import { command, defaultWan, interfaces } from './system.js';
@@ -39,13 +40,35 @@ export class Backend {
       await this.stop();
       await writeFile(resolve(this.stateDir, 'hotspot.secret'), c.passphrase, { mode: 0o600 });
       this.state = 'starting'; this.mode = desired; this.error = '';
+      const logPath = resolve(this.stateDir, 'backend-diagnostic.log');
+      writeFileSync(logPath, `Started ${new Date().toISOString()} mode=${desired}\n`, { mode: 0o600 });
       const child = spawn('/bin/bash', [resolve(this.root, 'deploy/run-router.sh'), ...backendArgs(c, online)], {
         env: { ...process.env, ASTRA_ROUTER_STATE: this.stateDir, PATH: `${this.root}/deploy/bin:/usr/sbin:/usr/bin:/sbin:/bin` }, stdio: ['ignore', 'pipe', 'pipe'],
       });
       this.child = child;
-      // Never forward backend output: third-party output may contain configuration.
-      child.stdout?.on('data', b => { if (String(b).includes('should be working')) this.state = desired; });
-      child.stderr?.on('data', () => {});
+      // Keep a bounded, credential-redacted diagnostic log; never expose raw output via HTTP.
+      let logged = 0;
+      const logLine = (line: string) => {
+        if (line.includes('should be working')) this.state = desired;
+        const clean = line.split(c.passphrase).join('[redacted]')
+          .replace(/(wpa_(?:passphrase|psk)\s*=).*$/i, '$1[redacted]')
+          .replace(/[^\x09\x20-\x7e\u0080-\uffff]/g, '').slice(0, 1024);
+        if (logged + Buffer.byteLength(clean) <= 65536) {
+          try { appendFileSync(logPath, clean + '\n'); logged += Buffer.byteLength(clean) + 1; }
+          catch { logged = 65537; } // Diagnostic I/O must not crash the router worker.
+        }
+      };
+      for (const stream of [child.stdout, child.stderr]) {
+        let pending = '';
+        stream?.on('data', chunk => {
+          pending += String(chunk);
+          let newline: number;
+          while ((newline = pending.indexOf('\n')) >= 0) { logLine(pending.slice(0, newline)); pending = pending.slice(newline + 1); }
+          // Discard pathological unterminated output rather than writing a partial secret.
+          if (pending.length > 65536) pending = '';
+        });
+        stream?.on('end', () => { if (pending) logLine(pending); });
+      }
       child.once('error', () => { this.error = '后端启动失败'; });
       child.once('exit', code => { if (this.child === child) { this.child = undefined; this.state = 'backend-exited'; this.error = `后端退出 (${code})，60 秒后重试`; this.retryAfter = Date.now() + 60000; } });
     } catch (e) { this.state = 'blocked'; this.error = (e as Error).message; this.retryAfter = Date.now() + 60000; }

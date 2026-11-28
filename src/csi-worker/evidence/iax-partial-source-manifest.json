@@ -1,0 +1,191 @@
+{
+  "commit": "20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21",
+  "cacheRoot": "/Users/howtion/Library/Caches/AstraRouter/sources/iax-20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21",
+  "scope": "partial_source_research_only_not_buildable_tree",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "cd9e97a385f65c4902a64a3636bf4fc3bacd25efd7a85ee2069a213e7930dd64",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/LICENSE"
+    },
+    {
+      "path": "csi/iaxcsi/cpp/Makefile",
+      "bytes": 223,
+      "sha256": "69d8607f1fc23d75cde28645b80d8b6cbaa306f858e6a1a65bd89dc4adff20ec",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/csi/iaxcsi/cpp/Makefile"
+    },
+    {
+      "path": "csi/iaxcsi/cpp/iaxcsi.cpp",
+      "bytes": 12042,
+      "sha256": "aba38f490b75450958b93254386e17b1a671f796c5c0e8df2a04cff3d60b6d08",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/csi/iaxcsi/cpp/iaxcsi.cpp"
+    },
+    {
+      "path": "csi/iaxcsi/cpp/iaxcsi.h",
+      "bytes": 2996,
+      "sha256": "8aebf047ff1681447185db338c3f1c74da31f60b273b1751d5a7d12555e5d1a6",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/csi/iaxcsi/cpp/iaxcsi.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/cfg/22000.c",
+      "bytes": 42558,
+      "sha256": "71cbd2a531cbc53ebd966e51ecfb46c3eca204a84ef1a652466cc432d330b94a",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/cfg/22000.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h",
+      "bytes": 21970,
+      "sha256": "2259109496989f18d5b8b826f3553e971671dfb248e59690b382f83ed5b83e32",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/debug.h",
+      "bytes": 15063,
+      "sha256": "5266771de1341ada37a035786fb3aa5989d963d0e45414e5d0f0c148209758b0",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/debug.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/location.h",
+      "bytes": 66111,
+      "sha256": "0e6acbd9cd20c7b030440c02a5dd2988b931de438170b72df7f0148c02f3da66",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/location.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/file.h",
+      "bytes": 38549,
+      "sha256": "83de62ae3f053af78c130c2589518e3f801702be5daf44f6b067ccc7aa0ea558",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/file.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/iwl-vendor-cmd.h",
+      "bytes": 42407,
+      "sha256": "c4bd9e4d02b7f44be1062fe8b0f151f55d922b40754f1e3dc8f8a81f3e1e9cc0",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/iwl-vendor-cmd.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/Makefile",
+      "bytes": 928,
+      "sha256": "16f442ee7552e471b38d2d025815a84a32ae81d4de3d10959e8f23a5b55c0833",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/Makefile"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c",
+      "bytes": 80801,
+      "sha256": "198dc1227791104b5a1365055de2f9a5ec23e483cf5e61784fd02510ed68e2df",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/flq-mvm.c",
+      "bytes": 7060,
+      "sha256": "35033699262d82f72a3700ead44bee7c983d6bade56146567118bacacb79558b",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/flq-mvm.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/flq-mvm.h",
+      "bytes": 1549,
+      "sha256": "60f7aaab6054772213ea1f3e5ecfb0d61b9fa41a102e71ccc981ceb8e83ff6a3",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/flq-mvm.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/fw.c",
+      "bytes": 54441,
+      "sha256": "f599e4cbc695f7a6c48379839f9046a31dd14cf6f5b3a576de23f15d338e296b",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/fw.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+      "bytes": 183786,
+      "sha256": "997f2eef2f72a1873ef1be011529f82a8650be72f1a649bfa3c9c7ea098a5d63",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h",
+      "bytes": 87503,
+      "sha256": "2047a28c04a80de295efd3bd6d612742d89be59c6524f2557aacc12597ae65f9",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/ops.c",
+      "bytes": 65400,
+      "sha256": "b7bda320772ab150b5a091b423c5cce278f65c6535eab4c066c16440e3c11490",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/ops.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c",
+      "bytes": 89333,
+      "sha256": "7801b2f5617570c2213af56a3a9271e0f8d6f0cfacb03eb9453de3f8ce7bc770",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/utils.c",
+      "bytes": 32768,
+      "sha256": "04d04e79bc4d3557570b7b7cc1832ae51cc8866b6b63a4354c34cd02405360a1",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/utils.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/vendor-cmd.c",
+      "bytes": 58222,
+      "sha256": "ea868afa3aa4f145ecd55f142da98fe542af184ac0a40897d732b2646d7149bd",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/vendor-cmd.c"
+    },
+    {
+      "path": "iwlwifi/iaxcsi-iwlwifi/include/linux/flq-dbg.h",
+      "bytes": 1588,
+      "sha256": "3b0ac035104ad019d2de81d2394e815be118928ab33a7ecfa8130652ab6e056c",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/iwlwifi/iaxcsi-iwlwifi/include/linux/flq-dbg.h"
+    },
+    {
+      "path": "tools/iaxcsi-activate.sh",
+      "bytes": 2438,
+      "sha256": "d65fcf8a4419f9e213b92e19ebd73b360f0aaf93559b0a18e314cad68bf83003",
+      "url": "https://raw.githubusercontent.com/fflq/iax/20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21/tools/iaxcsi-activate.sh"
+    }
+  ],
+  "fetchResults": [
+    [
+      "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/utils.c",
+      "ok"
+    ],
+    [
+      "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/flq-mvm.c",
+      "ok"
+    ],
+    [
+      "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/mvm/Makefile",
+      "ok"
+    ],
+    [
+      "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/api/location.h",
+      "ok"
+    ],
+    [
+      "iwlwifi/iaxcsi-iwlwifi/drivers/net/wireless/intel/iwlwifi/fw/file.h",
+      "ok"
+    ],
+    [
+      "LICENSE",
+      "ok"
+    ],
+    [
+      "iwlwifi/iaxcsi-iwlwifi/include/linux/flq-dbg.h",
+      "ok"
+    ],
+    [
+      "csi/iaxcsi/cpp/iaxcsi.cpp",
+      "ok"
+    ],
+    [
+      "csi/iaxcsi/cpp/iaxcsi.h",
+      "ok"
+    ],
+    [
+      "csi/iaxcsi/cpp/Makefile",
+      "ok"
+    ],
+    [
+      "tools/iaxcsi-activate.sh",
+      "ok"
+    ]
+  ]
+}

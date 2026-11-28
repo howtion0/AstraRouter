@@ -1,0 +1,124 @@
+Read-only snapshot 2026-11-28T13:03:42.658564+08:00
+1.5.2
+{"status":"ready","provider":"deepseek","authType":"api_key"}
+pi - AI coding assistant with read, bash, edit, write tools
+
+Usage:
+  pi [options] [--] [@files...] [messages...]
+
+Commands:
+  pi install <source> [-l]     Install extension source and add to settings
+  pi remove <source> [-l]      Remove extension source from settings
+  pi uninstall <source> [-l]   Alias for remove
+  pi update [source|self|pi]   Update pi, extensions, or model catalogs
+  pi list                      List installed extensions from settings
+  pi config [-l]               Open TUI to enable/disable package resources (Tab switches scope)
+  pi auth <command>            Log in or out, print credentials, or check provider readiness
+  pi mcp <command>             Manage MCP servers
+  pi <command> --help          Show help for install/remove/uninstall/update/list/config/auth/mcp
+
+Options:
+  --provider <name>              Provider to search for --model (requires --model)
+  --model <pattern>              Model pattern or ID (supports "provider/id" and optional ":<thinking>")
+  --api-key <key>                API key (defaults to env vars)
+  --system-prompt <text>         System prompt (default: coding assistant prompt)
+  --append-system-prompt <text>  Append text or file contents to the system prompt (can be used multiple times)
+  --mode <mode>                  Output mode: text (default), json, or rpc
+  --print, -p                    Non-interactive mode: process prompt and exit
+  --continue, -c                 Continue the most recent session for the current directory
+  --resume, -r                   Pick a session to resume
+  --session <path|id>            Open a session by file path or full/partial ID
+  --session-id <id>              Use the current directory's existing session with the ID, creating it otherwise
+  --fork <path|id>               Fork a session by file path or full/partial ID into the current directory
+  --session-dir <dir>            Directory for session storage and lookup
+  --no-session                   Don't save session (ephemeral)
+  --name, -n <name>              Set session display name
+  --models <patterns>            Comma-separated model patterns for Ctrl+P cycling
+                                 Supports globs (anthropic/*, *sonnet*) and fuzzy matching
+  --no-tools, -nt                Disable all tools by default (built-in and extension)
+  --no-builtin-tools, -nbt       Disable built-in tools by default but keep extension/custom tools enabled
+  --tools, -t <tools>            Comma-separated allowlist of tool names or patterns (*) to enable
+                                 Keeps MCP tools unless an entry starts with mcp__
+                                 Only +name/-name entries add to or remove from the defaults
+  --exclude-tools, -xt <tools>   Comma-separated denylist of tool names or patterns (*) to disable
+                                 Applies to all tools, MCP tools included
+  --thinking <level>             Set thinking level: off, minimal, low, medium, high, xhigh, max
+  --extension, -e <path>         Load an extension file or builtin:<name> (can be used multiple times)
+  --no-extensions, -ne           Disable extension discovery and built-in extensions (explicit -e paths still work)
+  --no-mcp                       Disable built-in MCP support: no servers connect and no MCP tools
+  --skill <path>                 Load a skill file or directory (can be used multiple times)
+  --no-skills, -ns               Disable skills discovery and loading
+  --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
+  --no-prompt-templates, -np     Disable prompt template discovery and loading
+  --theme <path>                 Load a theme file or directory (can be used multiple times)
+  --use-theme <name[/name]>      Set the initial interactive theme for this run
+  --no-themes                    Disable theme discovery and loading
+  --no-context-files, -nc        Disable AGENTS.md and CLAUDE.md discovery and loading
+  --export <file> [output]       Export session file to HTML and exit
+  --list-models [search]         List available models (with optional fuzzy search)
+  --verbose                      Force verbose startup (overrides quietStartup setting)
+  --tui-mode <mode>              TUI mode: fullscreen (default) or regular
+  --approve, -a                  Trust project-local files for this run
+  --no-approve, -na              Ignore project-local files for this run
+  --offline                      Disable startup network operations (same as PI_OFFLINE=1)
+#!/bin/bash
+set -euo pipefail
+D=/home/howtion/tasks/lubancat-build-env-20261127
+if systemctl --user is-active --quiet lubancat-env-20261127.service; then
+ echo 'Task service is already active; inspect it instead of duplicating.'
+ exit 1
+fi
+systemd-run --user --unit=lubancat-env-20261127 --collect \
+ -p WorkingDirectory="$D" -p MemoryMax=512M -p MemoryHigh=448M -p MemorySwapMax=256M \
+ -p CPUQuota=200% -p 'CPUAffinity=0 1' -p TasksMax=256 -p OOMPolicy=stop \
+ -p KillMode=control-group -p TimeoutStopSec=30 \
+ -p StandardOutput="append:$D/logs/agent.jsonl" \
+ -p StandardError="append:$D/logs/agent.stderr.log" \
+ /bin/bash "$D/scripts/launch-agent.sh" "${1:-new}"
+#!/bin/bash
+set -u
+cd /home/howtion/tasks/lubancat-build-env-20261127
+printf '%s start mode=%s\n' "$(date -Is)" "${1:-new}" >> logs/launcher.log
+args=(--offline --no-extensions --no-mcp --no-skills --no-context-files --no-prompt-templates --mode json --session-dir "$PWD/sessions" --name lubancat-env-20261127 --print)
+if [[ ${1:-new} == resume ]]; then args+=(--continue); fi
+/home/howtion/.local/bin/pi "${args[@]}" @TASK.md @EXECUTION.md @COORDINATOR_NOTE.md 'Execute the task autonomously on Kali. Implement monitoring first, then research and perform the requested real builds within the limits. Keep Chinese status and evidence files; finish with an honest handoff.'
+rc=$?
+printf '%s exit=%s\n' "$(date -Is)" "$rc" >> logs/launcher.log
+printf '%s\n' "$rc" > logs/agent.exit
+exit "$rc"
+Linger=yes
+MemTotal:        7821896 kB
+MemAvailable:    3306104 kB
+SwapTotal:       8076284 kB
+SwapFree:        8076280 kB
+Slab:            1779608 kB
+SUnreclaim:      1009876 kB
+Percpu:           384096 kB
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1401759
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1400399
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  226G  190G   24G  89% /
+Filesystem       Inodes   IUsed    IFree IUse% Mounted on
+/dev/nvme0n1p2 15065088 2876628 12188460   20% /
+Id=lubancat-env-20261127.service
+ActiveState=inactive
+SubState=dead
+ExecMainStatus=0
+
+Id=lubancat-env-20261127-monitor.service
+ActiveState=inactive
+SubState=dead
+ExecMainStatus=0
+lubancat-build-20261127 Exited (137) 18 hours ago
+qingya-qemu-build Exited (0) 4 days ago
+taishanpi-sdk Up 19 hours
+luckfox-rk3506-amp-sdk Up 19 hours
+luckfox-rk3506-env-builder Exited (255) 5 months ago
+luckfox-lyra-env-builder Exited (137) 5 months ago
+taishanpi-sdk 3.246MiB / 3GiB
+luckfox-rk3506-amp-sdk 2.359MiB / 7.46GiB
+aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621
+
+STDERR
+
+exit=0

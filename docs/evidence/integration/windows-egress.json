@@ -1,0 +1,102 @@
+{
+  "observedAt": "2026-11-28T04:39:41.884004+00:00",
+  "scope": "Windows-initiated SSH reverse raw TLS forward; fixed DeepSeek destination; no HTTP proxy or Mac transit",
+  "endpoint": "127.0.0.1:18443",
+  "destination": "api.deepseek.com:443",
+  "before": {
+    "observedAt": "2026-11-28T04:38:08.1206884Z",
+    "taskName": "AstraBoardProxyForward",
+    "taskState": "Running",
+    "logonType": "Interactive",
+    "status": {
+      "sshStartedAt": "2026-11-28T04:35:59.4741543Z",
+      "sshPid": 22024,
+      "boardLoopbackPort": 18443,
+      "endpoint": "10.88.0.2:22",
+      "attempt": 1,
+      "supervisorPid": 6884,
+      "state": "ssh-running",
+      "target": "api.deepseek.com:443",
+      "updatedAt": "2026-11-28T04:37:59.7155242Z",
+      "protocol": "raw-TLS",
+      "meaning": "Process heartbeat only; API reachability requires separate test"
+    },
+    "connections": [
+      {
+        "localAddress": "10.88.0.1",
+        "remoteAddress": "10.88.0.2",
+        "localPort": 56335,
+        "remotePort": 22
+      }
+    ],
+    "wireguard": "Running",
+    "defaultRoute": [
+      {
+        "interface": "WLAN",
+        "nextHop": "192.168.1.1"
+      }
+    ],
+    "managementSshExited": true
+  },
+  "after": {
+    "observedAt": "2026-11-28T04:38:58.6409341Z",
+    "taskName": "AstraBoardProxyForward",
+    "taskState": "Running",
+    "logonType": "Interactive",
+    "status": {
+      "sshStartedAt": "2026-11-28T04:35:59.4741543Z",
+      "sshPid": 22024,
+      "boardLoopbackPort": 18443,
+      "endpoint": "10.88.0.2:22",
+      "attempt": 1,
+      "supervisorPid": 6884,
+      "state": "ssh-running",
+      "target": "api.deepseek.com:443",
+      "updatedAt": "2026-11-28T04:38:49.7712058Z",
+      "protocol": "raw-TLS",
+      "meaning": "Process heartbeat only; API reachability requires separate test"
+    },
+    "connections": [
+      {
+        "localAddress": "10.88.0.1",
+        "remoteAddress": "10.88.0.2",
+        "localPort": 56335,
+        "remotePort": 22
+      }
+    ],
+    "wireguard": "Running",
+    "defaultRoute": [
+      {
+        "interface": "WLAN",
+        "nextHop": "192.168.1.1"
+      }
+    ],
+    "managementSshExited": true
+  },
+  "boardProbe": "LISTEN 0      0      127.0.0.1:18443 0.0.0.0:*\nHTTP=401 TLS_VERIFY=0\n",
+  "checks": {
+    "management_ssh_sessions_completed": true,
+    "same_ssh_pid": true,
+    "same_supervisor_pid": true,
+    "heartbeat_advanced": true,
+    "task_still_running": true,
+    "wireguard_transport": true,
+    "loopback_only": true,
+    "unauthenticated_api_401_tls_valid": true,
+    "default_route_unchanged": true
+  },
+  "passed": true,
+  "sourceSha256": "facd71f2fc0f08db72d54bbe7a35710f47fedee45a82c6321e840a92fec53c76",
+  "dependencies": [
+    "Windows powered on, awake, with existing HP interactive logon",
+    "Task-owned WireGuardTunnel$AstraWGTest Running",
+    "Windows direct DNS/TLS access to api.deepseek.com",
+    "Existing Windows SSH identity and verified board host key"
+  ],
+  "limitations": [
+    "No reboot/logout recovery configured or tested",
+    "Five reconnect attempts per manual start; bounded retries may require manual resume after long outage",
+    "401 proves TLS/HTTP reachability only; no API key or paid generation used by this check",
+    "Initial loopback HTTP proxy17897 was stopped; Mihomo7897 is not a dependency of the active transport"
+  ]
+}

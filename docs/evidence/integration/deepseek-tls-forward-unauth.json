@@ -1,0 +1,1 @@
+{"time":"2026-11-28T04:37:28.301Z","status":401,"elapsedMs":485,"authorizationSent":false,"target":"https://api.deepseek.com/models","connection":"loopback:18443 via Windows SSH","tlsVerification":"enabled; fixed api.deepseek.com identity","passed":true}

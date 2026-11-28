@@ -1,0 +1,40 @@
+--- a/src/ChatPromptFormatter.cs
++++ b/src/ChatPromptFormatter.cs
+@@ -37,7 +37,7 @@
+ 
+             promptBuilder.Append($"{MessageStartToken}{message.Role}\n{content}");
+ 
+-            if (isMultimodal) {
++            if (isMultimodal || Environment.GetEnvironmentVariable("ASTRA_RKLLM_RAW_CHATML") == "1") {
+                 promptBuilder.Append(MessageEndToken);
+             }
+             else {
+--- a/src/ChatInferenceService.cs
++++ b/src/ChatInferenceService.cs
+@@ -253,7 +253,7 @@
+                 );
+             }
+             else {
+-                resultCode = _runtime.Run(request.Prompt, "system", request.EnableThinking);
++                resultCode = _runtime.Run(request.Prompt, Environment.GetEnvironmentVariable("ASTRA_RKLLM_RAW_CHATML") == "1" ? "user" : "system", request.EnableThinking);
+             }
+ 
+             if (resultCode != 0 && !request.CancellationToken.IsCancellationRequested) {
+--- a/src/Infra/Rkllm/RkllmWrapper.cs
++++ b/src/Infra/Rkllm/RkllmWrapper.cs
+@@ -57,6 +57,15 @@
+         if (ret != 0) {
+             throw new InvalidOperationException($"rkllm_init failed with code {ret}.");
+         }
++        // Opt-in diagnostic: formatter supplies complete ChatML exactly once.
++        if (Environment.GetEnvironmentVariable("ASTRA_RKLLM_RAW_CHATML") == "1") {
++            var templateResult = SetChatTemplate(string.Empty, string.Empty, string.Empty);
++            if (templateResult != 0) {
++                RkllmNativeMethods.Destroy(_handle);
++                _handle = IntPtr.Zero;
++                throw new InvalidOperationException($"Empty chat template failed: {templateResult}");
++            }
++        }
+     }
+ 
+     public int Run(string prompt, string role = "user", bool enableThinking = false, bool keepHistory = false) {

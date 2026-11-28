@@ -1,0 +1,240 @@
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.512] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.512] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.512] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.532] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.532] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.532] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E RKNN: [03:18:52.532] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 03:18:52 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:18:55 lubancat rkllm-chat-server[1074]: [03:18:55.664] [ChatInferenceService] [INFO] - Chat inference completed successfully.
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: [03:19:59.686] [ChatInferenceService] [INFO] - Starting chat inference. Mode=TextOnly
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.755] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.755] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.756] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.756] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.819] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.819] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.820] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.820] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.850] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.850] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.851] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.851] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.881] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.881] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.881] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.881] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.912] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.912] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.912] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.912] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.942] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.942] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.943] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.943] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.973] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.973] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.974] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E RKNN: [03:19:59.974] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:19:59 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.004] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.004] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.005] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.005] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.036] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.036] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.036] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.036] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.067] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.067] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.068] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.068] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.098] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.098] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.098] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.099] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.129] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.129] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.130] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.130] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.160] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.160] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.161] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.161] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.192] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.192] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.192] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.192] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.222] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.222] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.223] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.223] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.253] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.253] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.254] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.254] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.285] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.285] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.285] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.285] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.316] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.316] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.316] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.317] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.347] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.347] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.347] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.347] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.378] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.378] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.378] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.378] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.409] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.409] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.410] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.410] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.440] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.440] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.441] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.441] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.471] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.471] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.472] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.472] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.502] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.502] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.503] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.503] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.533] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.533] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.534] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.534] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.564] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.564] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.565] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.565] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.595] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.595] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.596] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.596] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.626] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.626] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.627] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E RKNN: [03:20:00.627] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 256, 128, 128
+Nov 28 03:20:00 lubancat rkllm-chat-server[1074]: E rkllm: 2features matmul run failed
+Nov 28 03:20:06 lubancat rkllm-chat-server[1074]: [03:20:06.187] [ChatInferenceService] [INFO] - Chat inference completed successfully.

@@ -1,0 +1,42 @@
+Package: linux-image-6.1.99-rk3576
+Status: hold ok installed
+Priority: optional
+Section: kernel
+Installed-Size: 66550
+Maintainer: jiawen <jiawen@dev120.embedfire.local>
+Architecture: arm64
+Source: linux-upstream
+Version: 6.1.99-rk3576-4
+Description: Linux kernel, version 6.1.99-rk3576
+ This package contains the Linux kernel, modules and corresponding other
+ files, version: 6.1.99-rk3576.
+Homepage: https://www.kernel.org/
+
+Package: linux-headers-6.1.99-rk3576
+Status: hold ok installed
+Priority: optional
+Section: kernel
+Installed-Size: 50666
+Maintainer: jiawen <jiawen@dev120.embedfire.local>
+Architecture: arm64
+Source: linux-upstream
+Version: 6.1.99-rk3576-4
+Description: Linux kernel headers for 6.1.99-rk3576 on arm64
+ This package provides kernel header files for 6.1.99-rk3576 on arm64
+ .
+ This is useful for people who need to build external modules
+Homepage: https://www.kernel.org/
+linux-upstream (6.1.99-rk3576-4) focal; urgency=low
+
+  * Custom built Linux kernel.
+
+ -- jiawen <jiawen@dev120.embedfire.local>  Tue, 12 Aug 2025 16:45:00 +0800
+Linux version 6.1.99-rk3576 (jiawen@dev120.embedfire.local) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #4 SMP Wed Aug 13 11:04:35 CST 2025
+#define UTS_VERSION "#4 SMP Tue Aug 12 16:47:48 CST 2025"
+2c5e9f5cc02fcdc8333b5875290ec706ea79254caaa8b94dddd08c41b83956cf  /usr/src/linux-headers-6.1.99-rk3576/.config
+a2345fd42030de0f024a6caa4ec2148ed211e5510ac7047200206b416594b78a  /usr/src/linux-headers-6.1.99-rk3576/Module.symvers
+6c5ed4a877cd046cc7bddf02a726cfa52887aa78d42df07b6691be4c2a415423  /usr/src/linux-headers-6.1.99-rk3576/include/net/cfg80211.h
+79c4674c3e49af3da7d2280dc247d14771e12dc8c68e0bc41a4bd9dbed8f1ca4  /usr/src/linux-headers-6.1.99-rk3576/include/net/mac80211.h
+0d46b06a6f612cdb769bbcf45bbbfeffc0bec83994d2bab75b16de9b8a1aa624  /usr/src/linux-headers-6.1.99-rk3576/include/uapi/linux/nl80211.h
+/usr/src/linux-headers-6.1.99-rk3576/scripts/basic/fixdep: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=45df49c121eb98625f344758404b2384ac1e09a2, for GNU/Linux 3.2.0, not stripped
+/usr/src/linux-headers-6.1.99-rk3576/scripts/mod/modpost:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=b0027e1460c40580f3d62e05c879f66396f39fc1, for GNU/Linux 3.2.0, not stripped

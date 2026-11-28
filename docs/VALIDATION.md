@@ -10,12 +10,12 @@
 | Windows → Kali → RK3576 SSH | 前序通过 | 同一开发会话已有真实结果 |
 | 板卡系统与内存核查 | 通过 | 见 BOARD.md |
 | 既有模型服务 `/api/version` | 通过 | HTTP 元信息请求，非新增推理验收 |
-| 既有模型服务 PID | 保持运行 | PID 1074，本任务没有停止 |
-| AX210 / AP / CSI / FTM | 尚未验证 | AX210 尚未安装 |
-| Router | 板端5项测试/API通过 | 见src/router/evidence；无线链路未验证 |
+| 既有模型服务 | 已恢复运行 | 原生诊断期间曾受控停止并自动恢复；见 integration/NPU-RESULT.md，不再沿用旧 PID |
+| AX210 / AP / CSI / FTM | AX210 枚举及只读预检通过；AP 已启动；CSI/FTM 未通过 | iwlwifi + phy0；真实 CSI 帧和 FTM 测量均为 0 |
+| Router | 板端8项测试/API通过；真实手机握手与DHCP通过 | iPhone 获得10.77.0.190；出口修复后板端 DNS/HTTPS 通过；手机重新连接后的网页访问待验 |
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
-| NPU | 构建/策略测试通过；推理决策未通过 | 完整skills请求超时，记录兜底 |
-| 统一Node宿主 | Router/NPU/WireGuard状态线程启动通过 | 23项板端测试；约93MiB RSS；云线程网络超时 |
+| NPU | 构建/策略测试通过；推理决策未通过 | 完整 skills 超时，原生复测出现 unknown shape；保留记录兜底 |
+| 统一Node宿主 | Router/NPU/WireGuard/CSI 状态线程启动通过 | 38项板端测试；约107MiB RSS；经 Windows TLS 转发真实云队列调用通过 |
 | WireGuard | 用户态后端实测通过 | 隔离握手/传输；Windows模拟hub握手、Mac经Win访问SSH/UI；公网及家庭转发未验 |
 
 ## 新代码必须分别验收
@@ -33,6 +33,6 @@
 
 前序 Kali Pi 任务生成过最小 C/C++ AArch64 产物，以及官方 DTS 经独立 cpp+dtc 编译的 DTB。后者不等于完整内核 Kbuild/dtbs 或板端启动验收。hello.ko 当时未完成；此后发现板端匹配名称的 headers 与 Module.symvers，仍需单独完成构建与兼容性验证，不能自动改成“通过”。
 
-本项目没有获得自动刷机、改启动分区或加载实验无线驱动的授权；验收时不应引入这些动作。
+本阶段未刷机、改启动分区或加载实验 CSI 驱动。驱动替换前先完成匹配源码基线、产物核验与回滚准备，保持有线管理通道。
 
 原始集成证据：[runtime](evidence/runtime/)，含板端构建测试、统一宿主HTTP测试、早期Pi调用通过和后续线程调用失败记录。不能删除失败记录来代替网络恢复。

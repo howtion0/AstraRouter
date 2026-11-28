@@ -17,6 +17,7 @@ Environment=ASTRA_NPU_WAKE=true
 Environment=ASTRA_TUNNEL_THREAD=true
 Environment=ASTRA_TUNNEL_MANAGED=true
 Environment=ASTRA_TUNNEL_STATE=/var/lib/astra-router/tunnel
+Environment=ASTRA_CSI_THREAD=true
 ExecStart=/home/cat/.local/opt/node-v24.22.3-linux-arm64/bin/node --jitless /home/cat/AstraRouter/src/controller/dist/main.js
 Restart=on-failure
 RestartSec=10

@@ -1,0 +1,242 @@
+Nov 28 12:33:38 lubancat dotnet[2665319]: ____   _  __ _      _      __  __      ____  _   _     _     _____
+Nov 28 12:33:38 lubancat dotnet[2665319]: |  _ \ | |/ /| |    | |    |  \/  |    / ___|| | | |   / \   |_   _|
+Nov 28 12:33:38 lubancat dotnet[2665319]: | |_) || ' / | |    | |    | |\/| |   | |    | |_| |  / _ \    | |
+Nov 28 12:33:38 lubancat dotnet[2665319]: |  _ < | . \ | |___ | |___ | |  | |   | |___ |  _  | / ___ \   | |
+Nov 28 12:33:38 lubancat dotnet[2665319]: |_| \_\|_|\_\|_____||_____||_|  |_|    \____||_| |_|/_/   \_\  |_|
+Nov 28 12:33:38 lubancat dotnet[2665319]: --- By Husky
+Nov 28 12:33:38 lubancat dotnet[2665319]: [12:33:38.579] [Program] [INFO] - RKLLM server configured on 127.0.0.1:8080 with model /root/rkllm-chat/publish/models/Qwen2.5-1.5B-rk3576-w4a16.rkllm
+Nov 28 12:33:38 lubancat dotnet[2665319]: [12:33:38.659] [Program] [INFO] - Initializing RKLLM runtime at startup...
+Nov 28 12:33:38 lubancat dotnet[2665319]: I rkllm: rkllm-runtime version: 1.2.3, rknpu driver version: 0.9.8, platform: RK3576
+Nov 28 12:33:38 lubancat dotnet[2665319]: I rkllm: loading rkllm model from /root/rkllm-chat/publish/models/Qwen2.5-1.5B-rk3576-w4a16.rkllm
+Nov 28 12:33:40 lubancat dotnet[2665319]: I rkllm: rkllm-toolkit version: unknown, max_context_limit: 4096, npu_core_num: 2, target_platform: RK3576, model_dtype: W4A16
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: Enabled cpus: [4, 5, 6, 7]
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: Enabled cpus num: 4
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: reset chat template:
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: system_prompt:
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: prompt_prefix:
+Nov 28 12:33:43 lubancat dotnet[2665319]: I rkllm: prompt_postfix:
+Nov 28 12:33:43 lubancat dotnet[2665319]: W rkllm: Calling rkllm_set_chat_template will disable the internal automatic chat template parsing, including enable_thinking. Make sure your custom prompt is complete and valid.
+Nov 28 12:33:43 lubancat dotnet[2665319]: [12:33:43.224] [Program] [INFO] - RKLLM runtime initialized.
+Nov 28 12:33:43 lubancat dotnet[2665319]: [12:33:43.245] [Program] [INFO] - RKLLM server is starting.
+Nov 28 12:33:45 lubancat dotnet[2665319]: [12:33:45.304] [ChatInferenceService] [INFO] - Starting chat inference. Mode=TextOnly
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.378] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.378] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.380] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.380] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.411] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.411] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.412] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.412] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.442] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.442] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.443] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.443] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.466] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.466] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.467] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.467] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.490] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.490] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.491] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.491] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.538] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.538] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.539] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.539] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.563] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.563] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.564] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.564] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.588] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.588] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.589] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.589] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.649] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.649] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.650] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.650] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.672] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.672] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.673] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.673] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.745] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.745] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.746] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.746] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.774] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.774] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.775] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.775] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.846] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.846] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.847] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.847] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.870] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.870] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.871] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.871] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.935] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.935] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.937] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.937] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.961] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.961] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.962] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.962] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.986] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.986] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.987] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:45 lubancat dotnet[2665319]: E RKNN: [12:33:45.987] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:45 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.058] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.058] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.059] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.059] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.087] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.087] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.088] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.088] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.154] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.154] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failedE rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.155] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.155] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.181] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.181] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.182] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.183] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.253] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.253] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.254] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.254] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.278] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.278] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.279] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.279] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.355] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.355] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.356] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.356] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.379] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.379] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.379] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.380] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.460] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.460] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.461] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.461] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.489] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.489] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.490] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.490] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.563] meet unkown shape, op name: matmul_qk_rkllm_spilt_1, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.563] meet unkown shape, op name: matmul_qk_rkllm_spilt_0, shape: 192, 128, 96
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.564] meet unkown shape, op name: matmul_qkv_rkllm_spilt_1, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:46 lubancat dotnet[2665319]: E RKNN: [12:33:46.564] meet unkown shape, op name: matmul_qkv_rkllm_spilt_0, shape: 192, 96, 128
+Nov 28 12:33:46 lubancat dotnet[2665319]: E rkllm: 2features matmul run failed
+Nov 28 12:33:53 lubancat dotnet[2665319]: [12:33:53.244] [ChatInferenceService] [INFO] - Chat inference completed successfully.

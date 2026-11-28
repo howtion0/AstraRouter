@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-28T13:46:07.581181+08:00",
+  "windowsTask": "AstraKaliApiForward",
+  "windowsLoopback": "127.0.0.1:27898",
+  "kaliLoopback": "127.0.0.1:17898",
+  "upstream": "api.deepseek.com:443",
+  "tls": "end-to-end CONNECT; curl certificate validation enabled",
+  "allowedApiHttpStatus": 401,
+  "otherHostExampleHttpStatus": 403,
+  "windowsSupervisorPID": 6352,
+  "windowsProxyPID": 14600,
+  "windowsSshPID": 26288,
+  "originalBoardTask": "AstraBoardProxyForward remained Running; no modification",
+  "piWrapperPID": 270514,
+  "piPID": 270526,
+  "sshReconnectSnapshots": [
+    {
+      "time": "2026-11-28T13:43:00+08:00",
+      "agentLogBytes": 776064
+    },
+    {
+      "time": "2026-11-28T13:43:33+08:00",
+      "agentLogBytes": 1485077
+    }
+  ],
+  "samePiPidAfterDisconnect": true,
+  "realToolCallsAtSecondSnapshot": 19,
+  "modelResponded": true,
+  "compilationStarted": false,
+  "rebootRecoveryVerified": false
+}

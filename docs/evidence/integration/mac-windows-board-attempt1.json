@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-27T19:16:56.674148+00:00",
+  "path": "Mac -> Windows SSH relay -> WireGuard -> RK3576",
+  "scope": "LAN simulated hub; not public Internet or phone VPN",
+  "checks": {
+    "ssh_vpn_endpoints": {
+      "source": "10.88.0.1",
+      "destination": "10.88.0.2",
+      "pass": true
+    },
+    "transfer": {
+      "bytes": 262144,
+      "sha256": "0ea87173701658ced68ec3fa6bf03e0130b832d6873ff2e575625c99b2e4a8b2",
+      "pass": true
+    }
+  },
+  "temporary_forward_cleaned": true,
+  "pass": false,
+  "failure_type": "UnboundLocalError"
+}

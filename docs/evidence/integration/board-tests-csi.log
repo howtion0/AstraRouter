@@ -1,0 +1,75 @@
+
+> astra-router@0.1.0 test
+> npm run build && node --test src/router/dist/tests/*.test.js src/agent-worker/dist/tests/*.test.js src/npu-worker/dist/tests/*.test.js src/controller/dist/tests/*.test.js src/tailscaled/dist/tests/*.test.js src/csi-worker/dist/tests/*.test.js
+
+
+> astra-router@0.1.0 build
+> npm run build:router && npm run build:agent && npm run build:npu && npm run build:controller && npm run build:tunnel && npm run build:csi
+
+
+> astra-router@0.1.0 build:router
+> tsc -p src/router/tsconfig.json
+
+
+> astra-router@0.1.0 build:agent
+> tsc -p src/agent-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:npu
+> tsc -p src/npu-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:controller
+> tsc -p src/controller/tsconfig.json
+
+
+> astra-router@0.1.0 build:tunnel
+> tsc -p src/tailscaled/tsconfig.json
+
+
+> astra-router@0.1.0 build:csi
+> tsc -p src/csi-worker/tsconfig.json
+
+✔ redaction strips the configured key and key-shaped values (4.838422ms)
+✔ missing credentials fail before network access (4.346039ms)
+✔ input and model validation cannot issue an accidental billable request (4.234807ms)
+✔ raw TLS forward fixes SNI and rejects an untrusted certificate before HTTP credentials (251.737302ms)
+✔ proxy configuration is loopback-only and cannot contain credentials (8.599673ms)
+✔ provider transport refuses other origins before sending a request (18.63958ms)
+✔ CONNECT does not expose provider authorization to local proxy (150.001248ms)
+✔ TLS forward and CONNECT proxy are mutually exclusive (3.406175ms)
+✔ only bounded fresh requests can reach the cloud (7.628561ms)
+✔ cloud budget is bounded even if producer repeats wake messages (1.124702ms)
+✔ no PCI card is distinct from missing Wi-Fi PHY/tool (6.948772ms)
+✔ normal driver and PHY do not imply CSI/FTM or AP concurrency success (1.367191ms)
+✔ Intel non-wireless PCI devices do not count as wireless hardware (1.298019ms)
+✔ worker rejects capture commands and exits cleanly (230.44096ms)
+✔ Pi adapter avoids /nothink injection and cancels after validated bounded decision (146.030769ms)
+✔ only schema decisions accepted (7.545087ms)
+✔ resource pressure skips (1.037672ms)
+✔ summaries bounded and redact credentials (2.346855ms)
+✔ one wrapped JSON can be used but ambiguous objects cannot (1.119833ms)
+✔ failed events retry exponentially with bounded delay (1.226849ms)
+✔ reject control characters and interface injection (6.742161ms)
+✔ no takeover of same LAN/WAN and invalid subnet (4.936173ms)
+✔ private password is retained but not exposed (1.921027ms)
+✔ subnet overlap handles broad and narrow existing networks (1.634047ms)
+✔ offline hotspot has no Internet forwarding flag (1.155494ms)
+✔ backend cannot activate from an empty, injected or unrelated interface config (9.01146ms)
+✔ backend derives only three fixed VPN hosts, not a default route (4.881658ms)
+✔ split routes and placeholder private keys only (12.074126ms)
+✔ reject overlap including remote phone LAN (2.607847ms)
+✔ reject default route, IPv6, command injection and unknown fields (1.54887ms)
+✔ reject repeated or invalid public keys (1.433181ms)
+✔ reject malformed endpoint labels and noncanonical networks (13.307657ms)
+✔ hub forwards phone to board VPN address as well as home LAN (1.631683ms)
+✔ generated firewall shell parses and refuses no-argument activation (19.11278ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (185.994113ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1033.704746

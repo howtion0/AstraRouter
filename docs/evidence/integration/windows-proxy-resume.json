@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-28T04:28:09.233340+00:00",
+  "windowsLanSsh": "reachable",
+  "windowsTailscaleSsh": "timeout",
+  "boardRuntime": {
+    "active": true,
+    "pid": 830479,
+    "restarts": 0
+  },
+  "boardProxyPort17897": "not-listening",
+  "lastBoardWireGuardHandshake": 1795809931,
+  "singleWakePacketSent": true,
+  "wakeSuccessVerified": false,
+  "blocked": false,
+  "limits": [
+    "No Windows state or SSH logs could be retrieved this turn",
+    "Task registration previously returned Running but does not prove forward progress",
+    "No global network or power settings changed; no restart issued",
+    "No end-to-end proxy HTTP401 verification yet"
+  ],
+  "wakeAttribution": "Not established: user independently reported powering on Windows",
+  "currentResult": "Restored; see windows-egress.json for active fixed-destination TLS forward"
+}

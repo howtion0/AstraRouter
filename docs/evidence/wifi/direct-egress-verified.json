@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-28T05:42:36.338266+00:00",
+  "hotspotDNS": {
+    "queryServer": "10.77.0.1",
+    "upstream": "223.5.5.5",
+    "rcode": 0,
+    "answers": 2,
+    "lastA": "104.20.23.154"
+  },
+  "httpsResolvedViaHotspotDNS": {
+    "url": "https://example.com/",
+    "exitCode": 0,
+    "httpAndTls": "200 0",
+    "error": ""
+  },
+  "phoneInternetPendingUserRetest": true
+}

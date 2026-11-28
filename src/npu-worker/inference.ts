@@ -1,9 +1,11 @@
+import { parseDecision } from './policy.js';
 import { Agent } from '@earendil-works/pi-agent-core';
 import { createAssistantMessageEventStream, type AssistantMessage, type Model } from '@earendil-works/pi-ai';
-// Existing local RKLLM service is SSE-only and does not implement tool calls.
+// Existing service is SSE-only. think:true avoids its nonstandard /nothink injection
+// into every message; Qwen2.5 is not a thinking model. Pi still uses thinkingLevel off.
 async function transport(skills:string,event:unknown,signal?:AbortSignal):Promise<string> {
   const stop = AbortSignal.any([AbortSignal.timeout(15000), ...(signal ? [signal] : [])]);
-  const response = await fetch('http://127.0.0.1:8080/v1/chat/completions', {method:'POST', signal:stop,headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true,think:false,messages:[{role:'system',content:skills},{role:'user',content:JSON.stringify(event)}]})});
+  const response = await fetch('http://127.0.0.1:8080/v1/chat/completions', {method:'POST', signal:stop,headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true,think:true,messages:[{role:'system',content:skills},{role:'user',content:JSON.stringify(event)}]})});
   if (!response.ok || !response.body) throw new Error(`local_http_${response.status}`);
   const reader=response.body.getReader(); const decoder=new TextDecoder(); let buffer='', result='', total=0;
   try {
@@ -18,6 +20,8 @@ async function transport(skills:string,event:unknown,signal?:AbortSignal):Promis
         const payload=line.slice(5).trim(); if(payload==='[DONE]') return result;
         const value=JSON.parse(payload); result+=value.choices?.[0]?.delta?.content ?? '';
         if(result.length>1200) throw new Error('output_limit');
+        // This server ignores max_tokens: terminate after a complete validated decision.
+        if(result.includes('}')) {try {return JSON.stringify(parseDecision(result));}catch{/* incomplete or invalid: bounded stream continues */}}
       }
     }
     return result;

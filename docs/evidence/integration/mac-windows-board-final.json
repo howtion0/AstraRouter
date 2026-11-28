@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-28T04:40:44.202349+00:00",
+  "path": "Mac -> Windows SSH relay -> WireGuard -> RK3576",
+  "scope": "LAN simulated hub; not public Internet or phone VPN",
+  "checks": {
+    "ssh_vpn_endpoints": {
+      "source": "10.88.0.1",
+      "destination": "10.88.0.2",
+      "pass": true
+    },
+    "transfer": {
+      "bytes": 262144,
+      "sha256": "1b82a5d210732ca13ee90346f7e73e89744936735efacc599123e56dce1f4cfa",
+      "pass": true
+    },
+    "unauthenticated_status": {
+      "http": 401,
+      "pass": true
+    },
+    "web_assets": [
+      {
+        "path": "/",
+        "http": 200,
+        "bytes": 2623,
+        "pass": true
+      },
+      {
+        "path": "/app.js",
+        "http": 200,
+        "bytes": 2497,
+        "pass": true
+      },
+      {
+        "path": "/style.css",
+        "http": 200,
+        "bytes": 1680,
+        "pass": true
+      },
+      {
+        "path": "/health",
+        "http": 200,
+        "bytes": 39,
+        "pass": true
+      }
+    ],
+    "login": {
+      "http": 200,
+      "pass": true
+    },
+    "authenticated_status": {
+      "http": 200,
+      "pass": true,
+      "router_state": "disabled",
+      "memory": {
+        "totalMiB": 3895,
+        "availableMiB": 2473,
+        "processRssMiB": 99.9
+      },
+      "transparentProxy": "not-configured"
+    }
+  },
+  "temporary_forward_cleaned": true,
+  "pass": true
+}

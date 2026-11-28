@@ -1,0 +1,3 @@
+{"time": 1795841066.6425734, "stage": "model_result", "name": "qwen", "passed": false, "error": "native_error"}
+{"time": 1795841069.9510758, "stage": "model_result", "name": "tiny", "passed": false, "error": "native_error"}
+{"time": 1795841070.177771, "stage": "rollback", "restored": true, "returncode": 0, "pid": "MainPID=2707063"}

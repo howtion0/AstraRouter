@@ -1,0 +1,16 @@
+✔ reject control characters and interface injection (5.001661ms)
+✔ no takeover of same LAN/WAN and invalid subnet (4.15125ms)
+✔ private password is retained but not exposed (1.487218ms)
+✔ subnet overlap handles broad and narrow existing networks (1.158934ms)
+✔ offline hotspot has no Internet forwarding flag (0.884395ms)
+✔ scoped deny insertion and deletion translate symmetrically (27.802133ms)
+✔ unrelated names and comments are unchanged (10.977975ms)
+✔ unscoped REJECT and reject response options fail closed (25.358639ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.136333

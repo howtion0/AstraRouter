@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-28T05:32:55.297416+00:00",
+  "scope": "board HTTPS/HTTP plus actual phone firewall counters, not phone browser confirmation",
+  "checks": [
+    {
+      "url": "https://www.baidu.com/",
+      "exitCode": 35,
+      "httpAndTls": "000 1",
+      "error": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to www.baidu.com:443"
+    },
+    {
+      "url": "https://www.qq.com/",
+      "exitCode": 35,
+      "httpAndTls": "000 1",
+      "error": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to www.qq.com:443"
+    },
+    {
+      "url": "https://example.com/",
+      "exitCode": 35,
+      "httpAndTls": "000 1",
+      "error": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to example.com:443"
+    },
+    {
+      "url": "http://captive.apple.com/hotspot-detect.html",
+      "exitCode": 52,
+      "httpAndTls": "000 0",
+      "error": "curl: (52) Empty reply from server"
+    }
+  ],
+  "forward": "Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source               destination         \n   31  1660 ACCEPT     0    --  eth0   wlan0   0.0.0.0/0            10.77.0.0/24        \n 4064  268K ACCEPT     0    --  wlan0  eth0    10.77.0.0/24         0.0.0.0/0           \n    0     0 DROP       0    --  !eth0  wlan0   0.0.0.0/0            0.0.0.0/0           \n    0     0 DROP       0    --  wlan0  !eth0   0.0.0.0/0            0.0.0.0/0           \n",
+  "nat": "Chain POSTROUTING (policy ACCEPT 190 packets, 13293 bytes)\n pkts bytes target     prot opt in     out     source               destination         \n 1103 70019 MASQUERADE  0    --  *      eth0    10.77.0.0/24        !10.77.0.0/24        \n",
+  "stationDump": "Station [client-mac-redacted] (on wlan0)\n\tinactive time:\t12548 ms\n\trx bytes:\t515113\n\trx packets:\t6904\n\ttx bytes:\t17886\n\ttx packets:\t156\n\ttx retries:\t41\n\ttx failed:\t0\n\trx drop misc:\t1\n\tsignal:  \t-36 [-36, -50] dBm\n\ttx bitrate:\t54.0 MBit/s\n\ttx duration:\t0 us\n\trx bitrate:\t6.0 MBit/s\n\trx duration:\t0 us\n\tauthorized:\tyes\n\tauthenticated:\tyes\n\tassociated:\tyes\n\tpreamble:\tshort\n\tWMM/WME:\tno\n\tMFP:\t\tno\n\tTDLS peer:\tno\n\tDTIM period:\t2\n\tbeacon interval:100\n\tshort slot time:yes\n\tconnected time:\t469 seconds\n\tassociated at [boottime]:\t51650.229s\n\tassociated at:\t1795843506859 ms\n\tcurrent time:\t1795843975737 ms\n"
+}

@@ -23,7 +23,7 @@
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](src/csi-worker) | CSI / FTM 预留；AX210尚未安装 |
+| [src/csi-worker](src/csi-worker) | CSI / FTM 只读硬件预检；AX210 已枚举，采集驱动待适配 |
 | [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
 
 第三方源码不复制进仓库：见 [上游导读](docs/UPSTREAM.md)。本项目自己的适配与控制代码仍可直接阅读。
@@ -49,6 +49,6 @@ npm test
 
 Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
 
-AX210未安装，AP吞吐、DHCP/NAT真实无线链路、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
+AX210 已枚举并绑定 iwlwifi，CSI 预检线程已运行；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后板端 DNS/HTTPS 通过，手机网页需重新连接复验。AP 吞吐、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
 
 要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。

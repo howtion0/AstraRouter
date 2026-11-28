@@ -1,0 +1,16 @@
+✔ redaction strips the configured key and key-shaped values (4.494003ms)
+✔ missing credentials fail before network access (3.826575ms)
+✔ input and model validation cannot issue an accidental billable request (3.330599ms)
+✔ raw TLS forward fixes SNI and rejects an untrusted certificate before HTTP credentials (158.901961ms)
+✔ proxy configuration is loopback-only and cannot contain credentials (4.595891ms)
+✔ provider transport refuses other origins before sending a request (9.436301ms)
+✔ CONNECT does not expose provider authorization to local proxy (102.568766ms)
+✔ TLS forward and CONNECT proxy are mutually exclusive (2.054023ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 568.657207

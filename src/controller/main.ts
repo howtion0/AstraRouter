@@ -19,8 +19,8 @@ function start(name: string, entry: URL, heap: number, attempt = 0) {
   workers.set(name,worker);
   worker.on('message', (message: {type?:string; data?:unknown}) => {
     if (message.type === 'ready') { ready.add(name); log({event:'thread_ready',name,threadId:worker.threadId}); }
-    if (name === 'tunnel' && message.type === 'ready') worker.postMessage({type:'status',id:'initial'});
-    if (name === 'tunnel' && message.type === 'status') moduleStatus.set(name,message.data);
+    if (['tunnel','csi'].includes(name) && message.type === 'ready') worker.postMessage({type:'status',id:'initial'});
+    if (['tunnel','csi'].includes(name) && message.type === 'status') moduleStatus.set(name,message.data);
     if (name === 'npu' && message.type === 'wake') void consume(); // Only read durable, validated queue files.
   });
   worker.on('error', () => log({event:'thread_error',name}));
@@ -111,7 +111,8 @@ for(const file of (await readdir(processing)).filter(n=>/^[a-f0-9-]{36}\.json$/.
 start('router',new URL('../../router/dist/server.js',import.meta.url),24);
 start('npu',new URL('../../npu-worker/dist/loop.js',import.meta.url),64);
 if(process.env.ASTRA_TUNNEL_THREAD==='true') start('tunnel',new URL('../../tailscaled/dist/worker.js',import.meta.url),24);
-timer=setInterval(()=>{void consume();void snapshot().catch(()=>log({event:'snapshot_error'}));},60000);
+if(process.env.ASTRA_CSI_THREAD==='true') start('csi',new URL('../../csi-worker/dist/worker.js',import.meta.url),16);
+timer=setInterval(()=>{workers.get('csi')?.postMessage({type:'status',id:'periodic'});void consume();void snapshot().catch(()=>log({event:'snapshot_error'}));},60000);
 void consume(); await snapshot();
 for(const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{void shutdown(0);});
 log({event:'runtime_started',cloudEnabled:process.env.ASTRA_ALLOW_CLOUD==='true'});

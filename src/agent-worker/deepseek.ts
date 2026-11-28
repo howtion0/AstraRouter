@@ -1,5 +1,6 @@
 import { Agent } from '@earendil-works/pi-agent-core';
 import { createModels, type AssistantMessage } from '@earendil-works/pi-ai';
+import { createTransport } from './transport.js';
 import { deepseekProvider } from '@earendil-works/pi-ai/providers/deepseek';
 
 export class AgentFailure extends Error {
@@ -19,19 +20,22 @@ function key(): string {
 
 export async function availableModels(): Promise<string[]> {
   let response: Response;
+  let responseText = '';
+  const transport = createTransport();
   try {
-    response = await fetch('https://api.deepseek.com/models', {
+    response = await transport.fetch('https://api.deepseek.com/models', {
       headers: { Authorization: `Bearer ${key()}` }, signal: AbortSignal.timeout(20_000),
     });
+    responseText = await response.text();
   } catch (error) {
     if (error instanceof AgentFailure) throw error;
     throw new AgentFailure('network', 'DeepSeek models request failed or timed out.');
-  }
+  } finally { transport.close(); }
   if (!response.ok) {
     const category = response.status === 401 || response.status === 403 ? 'authentication' : response.status === 402 ? 'billing' : response.status === 429 ? 'rate_limit' : 'provider';
     throw new AgentFailure(category, `DeepSeek models HTTP ${response.status}`);
   }
-  const body = await response.json() as { data?: { id: string }[] };
+  const body = JSON.parse(responseText) as { data?: { id: string }[] };
   if (!Array.isArray(body.data)) throw new AgentFailure('provider', 'Invalid models response');
   return body.data.map(m => m.id).filter(id => typeof id === 'string');
 }
@@ -50,20 +54,21 @@ export async function askDeepSeek(prompt: string, options: { model?: string; tim
   let httpStatus: number | undefined;
   let turns = 0;
   let timedOut = false;
+  const transport = createTransport();
   const agent = new Agent({
     initialState: {
       systemPrompt: 'You are Astra, the concise assistant of AstraRouter. Answer the user directly. Never claim to have executed actions or inspected hardware.',
       model, tools: [], thinkingLevel: 'off',
     },
     streamFn: (selected, context, streamOptions) => models.streamSimple(selected, context, {
-      ...streamOptions, apiKey: key(), maxTokens, temperature: 0, timeoutMs,
+      ...streamOptions, fetch:transport.fetch, apiKey: key(), maxTokens, temperature: 0, timeoutMs,
       maxRetries: 0, onResponse: response => { httpStatus = response.status; },
     }),
     finishTurn: () => ({ action: 'end' }),
   });
   agent.subscribe(event => { if (event.type === 'turn_start') turns++; });
   const abort = () => agent.abort();
-  if (options.signal?.aborted) throw new AgentFailure('timeout', 'Cancelled before request');
+  if (options.signal?.aborted) { transport.close(); throw new AgentFailure('timeout', 'Cancelled before request'); }
   options.signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => { timedOut = true; agent.abort(); }, timeoutMs);
   const start = performance.now();
@@ -81,6 +86,7 @@ export async function askDeepSeek(prompt: string, options: { model?: string; tim
     return { text, model: model.id, provider: 'deepseek', httpStatus, turns, elapsedMs: Math.round(performance.now() - start), usage: message.usage, stopReason: message.stopReason };
   } finally {
     clearTimeout(timer);
+    transport.close();
     options.signal?.removeEventListener('abort', abort);
   }
 }

@@ -1,0 +1,236 @@
+{
+  "createdAt": "2026-11-27T19:18:16.376180+00:00",
+  "scope": "Read-only Router HTTP/authentication + Windows WireGuard inventory; Mac SSH-relay/browser path tested separately by coordinator",
+  "board": {
+    "time": "2026-11-27T19:17:04.628051+00:00",
+    "checks": [
+      {
+        "check": "management_html",
+        "http": 200,
+        "pass": true
+      },
+      {
+        "check": "health",
+        "http": 200,
+        "pass": true
+      },
+      {
+        "check": "unauthenticated_status_rejected",
+        "http": 401,
+        "pass": true
+      },
+      {
+        "check": "invalid_login_rejected",
+        "http": 401,
+        "pass": true
+      },
+      {
+        "check": "valid_login",
+        "http": 200,
+        "pass": true
+      },
+      {
+        "check": "authenticated_status",
+        "http": 200,
+        "pass": true
+      },
+      {
+        "check": "cross_origin_status_rejected",
+        "http": 403,
+        "pass": true
+      },
+      {
+        "check": "client_inventory",
+        "http": 200,
+        "pass": true
+      },
+      {
+        "check": "no_wireless_hardware_reported",
+        "pass": true
+      },
+      {
+        "check": "AP_not_started",
+        "pass": true
+      },
+      {
+        "check": "management_document_names_product",
+        "pass": true
+      },
+      {
+        "check": "default_route_unchanged_during_readonly_probe",
+        "pass": true
+      }
+    ],
+    "router": {
+      "state": "disabled",
+      "mode": "",
+      "error": "",
+      "pid": null,
+      "interfaces": [
+        {
+          "name": "lo",
+          "up": true,
+          "wireless": false,
+          "ipv4": [
+            {
+              "local": "127.0.0.1",
+              "prefixlen": 8
+            }
+          ]
+        },
+        {
+          "name": "dummy0",
+          "up": false,
+          "wireless": false,
+          "ipv4": []
+        },
+        {
+          "name": "eth0",
+          "up": true,
+          "wireless": false,
+          "ipv4": [
+            {
+              "local": "10.42.76.124",
+              "prefixlen": 24
+            }
+          ]
+        },
+        {
+          "name": "usb0",
+          "up": false,
+          "wireless": false,
+          "ipv4": []
+        },
+        {
+          "name": "wg-astra",
+          "up": true,
+          "wireless": false,
+          "ipv4": [
+            {
+              "local": "10.88.0.2",
+              "prefixlen": 32
+            }
+          ]
+        }
+      ],
+      "memory": {
+        "totalMiB": 3895,
+        "availableMiB": 2463,
+        "processRssMiB": 92.6
+      },
+      "notes": "上游状态按网卡与默认路由判断，不保证互联网可达；当前仅支持有线上游＋独立无线 AP。",
+      "transparentProxy": "not-configured",
+      "config": {
+        "enabled": false,
+        "lan": "wlan0",
+        "wan": "eth0",
+        "gateway": "10.77.0.1"
+      }
+    },
+    "clientInventory": {
+      "neighbors": [],
+      "note": "邻居表不等于 DHCP 租约或人员识别"
+    },
+    "defaultRoute": [
+      {
+        "dst": "default",
+        "gateway": "10.42.76.1",
+        "dev": "eth0",
+        "protocol": "dhcp",
+        "prefsrc": "10.42.76.124",
+        "metric": 100,
+        "flags": []
+      }
+    ],
+    "runtime": {
+      "MainPID": "830479",
+      "NRestarts": "0",
+      "MemoryCurrent": "58134528",
+      "ActiveState": "active"
+    },
+    "scope": "read-only HTTP/status; no config PUT/apply/stop; credentials remain on board",
+    "passed": true
+  },
+  "windows": {
+    "observed": {
+      "time": "2026-11-27T19:17:35.1526085Z",
+      "service": {
+        "status": "Running",
+        "name": "WireGuardTunnel$AstraWGTest",
+        "startType": "Manual"
+      },
+      "address": "10.88.0.1",
+      "peers": [
+        {
+          "sentBytes": 322764,
+          "ageSeconds": 17,
+          "latestHandshake": 1795807035,
+          "receivedBytes": 44004
+        }
+      ],
+      "forwarding": [
+        {
+          "mtu": 1280,
+          "forwarding": "Disabled",
+          "interface": "AstraWGTest"
+        },
+        {
+          "mtu": 1500,
+          "forwarding": "Disabled",
+          "interface": "WLAN"
+        }
+      ],
+      "defaultRoute": [
+        {
+          "interface": "WLAN",
+          "nextHop": "192.168.1.1"
+        }
+      ],
+      "firewall": {
+        "localAddress": "192.168.1.193",
+        "protocol": "UDP",
+        "remoteAddress": "192.168.1.192",
+        "localPort": "51876",
+        "enabled": "True"
+      },
+      "tailscale": "Running"
+    },
+    "checks": [
+      {
+        "check": "isolated_tunnel_running_manual",
+        "pass": true
+      },
+      {
+        "check": "recent_wireguard_handshake",
+        "pass": true
+      },
+      {
+        "check": "bidirectional_transfer_observed",
+        "pass": true
+      },
+      {
+        "check": "no_windows_ip_forwarding_enabled",
+        "pass": true
+      },
+      {
+        "check": "original_windows_default_route",
+        "pass": true
+      },
+      {
+        "check": "original_tailscale_running",
+        "pass": true
+      },
+      {
+        "check": "firewall_limited_to_test_transport",
+        "pass": true
+      }
+    ]
+  },
+  "passed": true,
+  "limits": [
+    "AX210 absent: AP, CSI, FTM and wireless forwarding not exercised",
+    "No AP configuration changes or service restart performed",
+    "Windows is a local SSH relay + WireGuard endpoint; this does not establish a full Mac VPN or public-cloud NAT traversal",
+    "Router processRssMiB measures the shared Node process, not isolated router-thread memory"
+  ]
+}

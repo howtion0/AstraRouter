@@ -1,0 +1,6 @@
+# Optional lab only: Windows owns the SSH -R loopback TLS forward.
+# Install as /etc/systemd/system/astra-runtime.service.d/lab-tls-forward.conf
+# after independently verifying the forward; ordinary deployments use direct HTTPS.
+[Service]
+Environment=ASTRA_DEEPSEEK_TLS_FORWARD_PORT=18443
+UnsetEnvironment=ASTRA_DEEPSEEK_PROXY_URL

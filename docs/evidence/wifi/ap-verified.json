@@ -1,0 +1,112 @@
+{
+  "time": "2026-11-28T05:24:46.050949+00:00",
+  "status": {
+    "state": "routed-ap",
+    "mode": "routed-ap",
+    "error": "",
+    "pid": 2838067,
+    "config": {
+      "enabled": true,
+      "lan": "wlan0",
+      "wan": "eth0",
+      "ssid": "AstraRouter-Test",
+      "gateway": "10.77.0.1",
+      "country": "CN",
+      "channel": 6,
+      "dns": "10.42.76.1",
+      "passwordConfigured": true,
+      "dhcpRange": "10.77.0.10–250",
+      "prefix": 24
+    },
+    "interfaces": [
+      {
+        "name": "lo",
+        "up": true,
+        "wireless": false,
+        "ipv4": [
+          {
+            "local": "127.0.0.1",
+            "prefixlen": 8
+          }
+        ]
+      },
+      {
+        "name": "dummy0",
+        "up": false,
+        "wireless": false,
+        "ipv4": []
+      },
+      {
+        "name": "eth0",
+        "up": true,
+        "wireless": false,
+        "ipv4": [
+          {
+            "local": "10.42.76.124",
+            "prefixlen": 24
+          }
+        ]
+      },
+      {
+        "name": "usb0",
+        "up": false,
+        "wireless": false,
+        "ipv4": []
+      },
+      {
+        "name": "wlan0",
+        "up": true,
+        "wireless": true,
+        "ipv4": [
+          {
+            "local": "10.77.0.1",
+            "prefixlen": 24
+          }
+        ]
+      },
+      {
+        "name": "wg-astra",
+        "up": true,
+        "wireless": false,
+        "ipv4": [
+          {
+            "local": "10.88.0.2",
+            "prefixlen": 32
+          }
+        ]
+      }
+    ],
+    "memory": {
+      "totalMiB": 3895,
+      "availableMiB": 2422,
+      "processRssMiB": 111.8
+    },
+    "transparentProxy": "not-configured",
+    "notes": "上游状态按网卡与默认路由判断，不保证互联网可达；当前仅支持有线上游＋独立无线 AP。"
+  },
+  "dnsQuery": {
+    "server": "10.77.0.1",
+    "query": "example.com A",
+    "idMatch": true,
+    "rcode": 0,
+    "answers": 1,
+    "scope": "board-local through task dnsmasq"
+  },
+  "defaultRoute": [
+    {
+      "dst": "default",
+      "gateway": "10.42.76.1",
+      "dev": "eth0",
+      "protocol": "dhcp",
+      "prefsrc": "10.42.76.124",
+      "metric": 100,
+      "flags": []
+    }
+  ],
+  "processes": "    PID    PPID    PGID                  STARTED     ELAPSED   RSS COMMAND\n2838067 2797185 2797185 Sat Nov 28 13:20:50 2026       03:55  4436 bash\n2838406 2838067 2797185 Sat Nov 28 13:20:53 2026       03:51  7620 hostapd\n2838593       1 2797185 Sat Nov 28 13:20:56 2026       03:48  2644 dnsmasq\n",
+  "stationDump": "",
+  "phoneDhcpNatVerified": false,
+  "beaconExternalScanVerified": false,
+  "kernelOrDriverReplaced": false,
+  "restartWholeBoard": false
+}

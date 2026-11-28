@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@earendil-works/pi-agent-core": "1.6.1",
-    "@earendil-works/pi-ai": "1.6.1"
+    "@earendil-works/pi-ai": "1.6.1",
+    "node-fetch": "3.3.2",
+    "https-proxy-agent": "9.1.0"
   }
 }

@@ -1,0 +1,213 @@
+{
+  "at": "2026-11-28T05:11:58.853037+00:00",
+  "kernel": "6.1.99-rk3576",
+  "runtime": {
+    "time": "2026-11-28T05:11:38.700Z",
+    "pid": 2797185,
+    "node": "v24.22.3",
+    "rssBytes": 110358528,
+    "threads": [
+      {
+        "name": "router",
+        "id": 1,
+        "ready": true
+      },
+      {
+        "name": "npu",
+        "id": 2,
+        "ready": true
+      },
+      {
+        "name": "tunnel",
+        "id": 3,
+        "ready": true,
+        "status": {
+          "runtime": {
+            "backend": "wireguard-go",
+            "state": "running",
+            "error": "",
+            "pid": 2797358,
+            "interface": "wg-astra",
+            "lastHandshake": 1795842580,
+            "handshakeRecent": true,
+            "receivedBytes": 1548,
+            "sentBytes": 1188,
+            "rssBytes": 4055040,
+            "homeForwarding": false
+          },
+          "configurationError": "",
+          "userspaceCandidate": {
+            "backend": "wireguard-go",
+            "tunDevicePresent": true,
+            "tunConfigured": true,
+            "installed": true,
+            "toolsInstalled": true,
+            "requiresKernelRebuild": false,
+            "runtimeVerified": true,
+            "deployed": true
+          },
+          "backend": "wireguard-go",
+          "kernel": "6.1.99-rk3576",
+          "kernelSupport": "disabled",
+          "toolsInstalled": true,
+          "ready": true,
+          "deployed": true,
+          "ipv6Supported": false
+        }
+      },
+      {
+        "name": "csi",
+        "id": 4,
+        "ready": true,
+        "status": {
+          "time": "2026-11-28T05:10:38.743Z",
+          "kernel": "6.1.99-rk3576",
+          "architecture": "arm64",
+          "readOnly": true,
+          "state": "backend_not_validated",
+          "intelWireless": [
+            {
+              "address": "0000:01:00.0",
+              "vendor": "0x8086",
+              "device": "0x2725",
+              "classCode": "0x028000",
+              "driver": "iwlwifi"
+            }
+          ],
+          "phyNames": [
+            "phy0"
+          ],
+          "csi": {
+            "captureImplemented": false,
+            "collecting": false,
+            "framesReceived": 0,
+            "dataKind": "none",
+            "driverValidated": false
+          },
+          "ftm": {
+            "measurementImplemented": false,
+            "measuring": false,
+            "measurementsReceived": 0,
+            "peerCapabilityVerified": false
+          },
+          "apConcurrentCsiVerified": false,
+          "pci": [
+            {
+              "address": "0000:00:00.0",
+              "vendor": "0x1d87",
+              "device": "0x3576",
+              "classCode": "0x060400",
+              "driver": "pcieport"
+            },
+            {
+              "address": "0000:01:00.0",
+              "vendor": "0x8086",
+              "device": "0x2725",
+              "classCode": "0x028000",
+              "driver": "iwlwifi"
+            }
+          ],
+          "config": {
+            "CONFIG_PCI": "y",
+            "CONFIG_IWLWIFI": "m",
+            "CONFIG_IWLMVM": "m",
+            "CONFIG_MAC80211": "y",
+            "CONFIG_CFG80211": "y",
+            "CONFIG_DEBUG_FS": "y"
+          },
+          "tools": {
+            "iw": "/usr/sbin/iw",
+            "feitcsiPresent": false
+          },
+          "advertised": {
+            "ap": true,
+            "monitor": true,
+            "ftmResponder": true
+          },
+          "iwError": null,
+          "notes": [
+            "iw capability advertisements are not CSI samples or successful FTM measurements",
+            "Frontend binary presence does not prove a compatible patched driver",
+            "No interface mode, channel, firmware, module, or network configuration was changed"
+          ]
+        }
+      }
+    ],
+    "cloudEnabled": true
+  },
+  "tunnel": {
+    "runtime": {
+      "backend": "wireguard-go",
+      "state": "running",
+      "error": "",
+      "pid": 2797358,
+      "interface": "wg-astra",
+      "lastHandshake": 1795842703,
+      "handshakeRecent": true,
+      "receivedBytes": 2056,
+      "sentBytes": 1624,
+      "rssBytes": 4313088,
+      "homeForwarding": false
+    },
+    "configurationError": "",
+    "userspaceCandidate": {
+      "backend": "wireguard-go",
+      "tunDevicePresent": true,
+      "tunConfigured": true,
+      "installed": true,
+      "toolsInstalled": true,
+      "requiresKernelRebuild": false,
+      "runtimeVerified": true,
+      "deployed": true
+    },
+    "backend": "wireguard-go",
+    "kernel": "6.1.99-rk3576",
+    "kernelSupport": "disabled",
+    "toolsInstalled": true,
+    "ready": true,
+    "deployed": true,
+    "ipv6Supported": false
+  },
+  "node": {
+    "pid": 2797185,
+    "name": "MainThread",
+    "rssKiB": 108500,
+    "threads": 15,
+    "cpusAllowed": "0-1",
+    "cgroup": "0::/system.slice/astra-runtime.service"
+  },
+  "wireguardGo": {
+    "pid": 2797358,
+    "name": "wireguard-go",
+    "rssKiB": 4212,
+    "threads": 12,
+    "cpusAllowed": "0-1",
+    "cgroup": "0::/system.slice/astra-runtime.service"
+  },
+  "originalModelService": "active",
+  "limits": {
+    "memory.max": "335544320",
+    "memory.high": "201326592",
+    "memory.swap.max": "0",
+    "memory.current": "71634944",
+    "memory.peak": "79044608",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.max": "200000 100000"
+  },
+  "memoryKiB": {
+    "MemTotal": 3988672,
+    "MemAvailable": 2495364,
+    "SwapTotal": 0,
+    "SwapFree": 0,
+    "Slab": 154596,
+    "SUnreclaim": 53716,
+    "Percpu": 2848
+  },
+  "cpu": {
+    "sampleSeconds": 5,
+    "logicalCpus": 8,
+    "busyPercent": 4.79
+  },
+  "memoryPSI": null,
+  "defaultRoute": "default via 10.42.76.1 dev eth0 proto dhcp src 10.42.76.124 metric 100"
+}
