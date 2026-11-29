@@ -103,4 +103,4 @@ bash scripts/runtime-install.sh
 
 ## 许可证
 
-仓库暂无覆盖 AstraRouter 自有代码的统一 LICENSE 文件；第三方源码、Debian packaging、固件和模型分别沿用各自目录中的许可证、版权与再分发条件，不能把某一个组件的许可推广到全仓库。使用或再分发前先读对应目录的 `LICENSE`/`COPYING`/`SOURCES.json`。
+Apache-2.0 license
