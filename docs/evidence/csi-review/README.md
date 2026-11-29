@@ -7,6 +7,7 @@
 - [连续采集状态](CONTINUITY-STATUS.md)：当前结论、有效对照、已排除项和恢复边界。
 - [单帧真实样本](real-sample-decode.md)：272 B header + 416 B payload 的独立解码与限制。
 - [三次独立窗口](three-window-comparison.md)：三个窗口各一帧，不能合并成连续流。
+- [板端原始样本归档](RAW-ARCHIVE.md)：26 个试验窗口、18 个 `.csiraw` 和 11 个历史模块构建的私有缓存清单。
 
 ## 实验与对照
 

@@ -4,6 +4,8 @@
 
 候选已经应用 [raw-chatml-opt-in.patch](../../diagnostics/raw-chatml-opt-in.patch)：只有显式设置 `ASTRA_RKLLM_RAW_CHATML=1` 才使用实验模板方式。原来的 `/root/rkllm-chat` 服务没有被覆盖。这里的源码与候选 DLL 对应，不代表原 AOT 可执行文件可由此逐字节重建。
 
+板端 `/root/rkllm-chat` 的原始生产工程另存于 [original/](original/)，未打 patch，包含 C# 后端、Angular UI、Dockerfile、packaging 和 `config.json`；用于审计 `source/` 的差异，不由此构建候选。原始工程同样没有可核对的 Git URL/commit。
+
 ## 构建
 
 板端已用 .NET SDK 10.0.300 构建成功，日志和退出码在本目录；`global.json` 固定这个 SDK。源码要求 ARM64 Linux 与可用的 NuGet 包缓存或网络。

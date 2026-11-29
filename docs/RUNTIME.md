@@ -48,6 +48,8 @@ Router、NPU、WireGuard状态三线程共用一个PID，23项板端测试通过
 
 板原DNS8.8.8.8和114.114.114.114在本次测试超时。独立service drop-in `lab-dns.conf`将runtime/resolv.conf只读挂入该unit的/etc/resolv.conf，使用Kali10.42.76.1；没有改板全局resolv.conf。解析已恢复但HTTPS连接仍超时，不能称云端已修复。此drop-in仅适合当前Kali直连实验环境，换网络请移除它并daemon-reload/restart。源码示例在src/controller/deploy/lab-dns.conf.example。
 
+同一实验环境还有可选的 Windows SSH 反向 TLS 转发 drop-in `lab-tls-forward.conf`，只设置 `ASTRA_DEEPSEEK_TLS_FORWARD_PORT=18443` 并清除代理变量。示例在 [lab-tls-forward.conf.example](../src/controller/deploy/lab-tls-forward.conf.example)；必须先独立验证 `127.0.0.1:18443` 的 SNI/证书/HTTP 链路，普通部署不要安装。
+
 原始证据位于docs/evidence/runtime。失联后服务继续存在、日志更新已检查；无机器重启测试、无24小时持续性结论。
 
 WireGuard更新：同一Node内的tunnel线程管理一个wireguard-go原生子进程，也在统一cgroup/CPU亲和性范围内；读取私有backend.json并将状态推回主线程。Windows模拟云端握手、Mac经WindowsSSH中继访问板UI已通过，参见docs/tunnel.md及docs/windows-hub.md。

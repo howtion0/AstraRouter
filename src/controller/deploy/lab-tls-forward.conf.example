@@ -1,0 +1,7 @@
+# Optional lab-only drop-in for the Windows SSH reverse TLS forward.
+# Install as /etc/systemd/system/astra-runtime.service.d/lab-tls-forward.conf
+# only after the forward at 127.0.0.1:18443 has been independently verified.
+# Ordinary deployments should use direct HTTPS and leave this file out.
+[Service]
+Environment=ASTRA_DEEPSEEK_TLS_FORWARD_PORT=18443
+UnsetEnvironment=ASTRA_DEEPSEEK_PROXY_URL

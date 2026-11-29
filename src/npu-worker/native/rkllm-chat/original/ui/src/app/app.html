@@ -1,0 +1,343 @@
+<div class="h-screen overflow-hidden bg-[#1e1e1e] text-[#cccccc]">
+  <div class="flex h-full flex-col">
+    <header class="border-b border-[#2d2d30] bg-[#181818] shadow-sm">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 max-md:flex-col max-md:items-stretch">
+        <div class="min-w-0 flex-1">
+          <h1 class="text-lg font-semibold text-[#f3f3f3]">{{ title }}</h1>
+        </div>
+
+        <div class="flex items-center gap-2 max-md:flex-wrap max-sm:grid max-sm:grid-cols-2">
+          <label class="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-[#3c3c3c] bg-[#252526] px-3 py-2 text-sm text-[#d4d4d4] max-sm:col-span-2">
+            <span class="shrink-0 text-[#9da1a6]">Model</span>
+            <select
+              class="min-w-0 flex-1 bg-transparent text-sm text-[#d4d4d4] outline-none"
+              [ngModel]="model()"
+              (ngModelChange)="model.set($event)"
+            >
+              <option value="" class="bg-[#252526] text-[#d4d4d4]" disabled>Select a model</option>
+              @for (item of models(); track item) {
+                <option class="bg-[#252526] text-[#d4d4d4]" [value]="item">{{ item }}</option>
+              }
+            </select>
+          </label>
+
+          <button
+            type="button"
+            class="rounded-md border border-[#3c3c3c] bg-[#2d2d30] px-3 py-2 text-sm text-[#d4d4d4] transition hover:bg-[#37373d] disabled:cursor-not-allowed disabled:opacity-60"
+            (click)="refreshModels()"
+            [disabled]="refreshingModels()"
+          >
+            {{ refreshingModels() ? 'Refreshing...' : 'Refresh' }}
+          </button>
+
+          <button
+            type="button"
+            class="rounded-md border border-[#3c3c3c] bg-[#2d2d30] px-3 py-2 text-sm text-[#d4d4d4] transition hover:bg-[#37373d]"
+            (click)="openProfilerDialog()"
+          >
+            Stats
+          </button>
+
+          <button
+            type="button"
+            class="rounded-md border border-[#007acc] bg-[#0e639c] px-3 py-2 text-sm font-medium text-white transition hover:bg-[#1177bb]"
+            (click)="clearChat()"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="min-h-0 flex-1 overflow-y-auto bg-[#1e1e1e] px-3 py-4 sm:px-4 sm:py-6">
+      <div class="mx-auto flex max-w-4xl flex-col gap-5">
+        @if (errorMessage()) {
+          <div class="rounded-md border border-[#5a1d1d] bg-[#2d1616] px-4 py-3 text-sm text-[#f48771]">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        @for (message of messages(); track message.id) {
+          <article class="flex gap-3" [class.justify-end]="message.role === 'user'">
+            @if (message.role !== 'user') {
+              <div class="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#3c3c3c] bg-[#252526] text-[10px] font-semibold text-[#cccccc] shadow-sm">
+                AI
+              </div>
+            }
+
+            <div class="max-w-[88%] sm:max-w-[84%] max-sm:max-w-full">
+              <div
+                class="mb-1 flex items-center gap-2 px-1 text-[11px]"
+                [class.justify-end]="message.role === 'user'"
+                [class.text-[#858585]]="message.role !== 'user'"
+                [class.text-[#9da1a6]]="message.role === 'user'"
+              >
+                <strong>{{ message.role === 'user' ? 'You' : 'Assistant' }}</strong>
+                <span>•</span>
+                <span>{{ message.streaming ? 'Generating...' : message.time }}</span>
+              </div>
+
+              <div
+                class="rounded-xl px-4 py-3 text-sm leading-6 shadow-sm"
+                [class.border]="message.role === 'user' || message.streaming"
+                [class.border-[#3c3c3c]]="message.role !== 'user'"
+                [class.bg-[#252526]]="message.role !== 'user'"
+                [class.text-[#d4d4d4]]="message.role !== 'user'"
+                [class.bg-[#094771]]="message.role === 'user'"
+                [class.text-white]="message.role === 'user'"
+                [class.border-[#0e639c]]="message.role === 'user'"
+                [class.ring-1]="message.streaming && message.role !== 'user'"
+                [class.ring-[#007acc]/40]="message.streaming && message.role !== 'user'"
+              >
+                @if (message.attachments.length) {
+                  <div class="mb-3 flex flex-wrap gap-2">
+                    @for (image of message.attachments; track image.dataUrl) {
+                      <a
+                        class="block overflow-hidden rounded-lg border border-white/15 bg-black/10"
+                        [href]="image.dataUrl"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <img
+                          class="h-28 w-28 object-cover"
+                          [src]="image.dataUrl"
+                          [alt]="image.name"
+                        />
+                      </a>
+                    }
+                  </div>
+                }
+
+                @if (message.content) {
+                  <p class="whitespace-pre-wrap break-words">{{ message.content }}</p>
+                }
+
+                @if (message.streaming && !message.content) {
+                  <div class="flex items-center gap-1.5 py-1">
+                    <span class="h-2 w-2 rounded-full bg-[#75beff] animate-pulse"></span>
+                    <span class="h-2 w-2 rounded-full bg-[#75beff] animate-pulse [animation-delay:120ms]"></span>
+                    <span class="h-2 w-2 rounded-full bg-[#75beff] animate-pulse [animation-delay:240ms]"></span>
+                  </div>
+                }
+
+                @if (message.streaming) {
+                  <div class="mt-3 inline-flex items-center gap-2 text-xs text-[#9cdcfe]">
+                    <span class="h-4 w-1 rounded-full bg-[#75beff] animate-pulse"></span>
+                    <span>Generating...</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <footer class="border-t border-[#2d2d30] bg-[#181818] px-3 py-3 sm:px-4 sm:py-4">
+      <div
+        class="mx-auto max-w-5xl rounded-xl border border-[#3c3c3c] bg-[#252526] p-3 shadow-lg shadow-black/20 transition sm:p-4"
+        [class.border-[#1177bb]]="isDragOver()"
+        [class.ring-2]="isDragOver()"
+        [class.ring-[#1177bb]/40]="isDragOver()"
+        [class.bg-[#1f2a33]]="isDragOver()"
+        (dragenter)="handleDragOver($event)"
+        (dragover)="handleDragOver($event)"
+        (dragleave)="handleDragLeave($event)"
+        (drop)="handleDrop($event)"
+      >
+        <textarea
+          rows="3"
+          class="min-h-20 w-full resize-none bg-transparent px-1 py-1 text-sm text-[#d4d4d4] outline-none placeholder:text-[#858585] sm:min-h-24"
+          [ngModel]="composer()"
+          (ngModelChange)="composer.set($event)"
+          (keydown)="handleKeydown($event)"
+          placeholder="Message... Press Ctrl/Cmd + Enter to send"
+        ></textarea>
+
+        <div class="mt-2 px-1 text-xs" [class.text-[#75beff]]="isDragOver()" [class.text-[#858585]]="!isDragOver()">
+          {{ isDragOver() ? 'Drop images to attach them.' : 'Drop images here or click Image.' }}
+        </div>
+
+        @if (pendingImages().length) {
+          <div class="mt-3 flex flex-wrap gap-2 border-t border-[#3c3c3c] pt-3">
+            @for (image of pendingImages(); track image.dataUrl; let i = $index) {
+              <div class="relative overflow-hidden rounded-lg border border-[#3c3c3c] bg-[#1e1e1e]">
+                <img class="h-20 w-20 object-cover" [src]="image.dataUrl" [alt]="image.name" />
+                <button
+                  type="button"
+                  class="absolute right-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-white"
+                  (click)="removePendingImage(i)"
+                >
+                  ×
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="mt-3 flex items-center justify-between gap-3 border-t border-[#3c3c3c] pt-3 text-sm text-[#858585] max-sm:flex-col max-sm:items-stretch">
+          <div class="flex items-center gap-2">
+            <input
+              #imagePicker
+              type="file"
+              accept="image/*"
+              multiple
+              class="hidden"
+              (change)="handleImageSelection($event)"
+            />
+            <button
+              type="button"
+              class="rounded-md border border-[#3c3c3c] bg-[#2d2d30] px-3 py-2 text-sm text-[#d4d4d4] transition hover:bg-[#37373d]"
+              (click)="imagePicker.click()"
+            >
+              Image
+            </button>
+            <span>AI can make mistakes.</span>
+          </div>
+
+          <button
+            type="button"
+            class="rounded-md bg-[#0e639c] px-5 py-2.5 font-semibold text-white transition hover:bg-[#1177bb] disabled:cursor-not-allowed disabled:opacity-60"
+            (click)="sendMessage()"
+            [disabled]="!canSend()"
+          >
+            {{ loading() ? 'Generating...' : 'Send' }}
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  @if (profilerDialogOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      (click)="closeProfilerDialog()"
+    >
+      <div
+        class="max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-[#3c3c3c] bg-[#181818] shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-start justify-between gap-3 border-b border-[#2d2d30] px-4 py-3 sm:px-5">
+          <div>
+            <h2 class="text-base font-semibold text-[#f3f3f3]">Runtime Profiler</h2>
+            <p class="mt-1 text-xs text-[#9da1a6]">
+              Auto refresh every 2s · Updated {{ formatDateTime(profiler()?.timestamp) }}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="rounded-md border border-[#3c3c3c] bg-[#2d2d30] px-3 py-2 text-sm text-[#d4d4d4] transition hover:bg-[#37373d] disabled:cursor-not-allowed disabled:opacity-60"
+              (click)="refreshProfiler()"
+              [disabled]="profilerLoading()"
+            >
+              {{ profilerLoading() ? 'Loading...' : 'Refresh' }}
+            </button>
+            <button
+              type="button"
+              class="rounded-md border border-[#3c3c3c] bg-[#252526] px-3 py-2 text-sm text-[#d4d4d4] transition hover:bg-[#37373d]"
+              (click)="closeProfilerDialog()"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div class="max-h-[calc(90vh-72px)] overflow-y-auto p-4 sm:p-5">
+          @if (profilerError()) {
+            <div class="mb-4 rounded-md border border-[#5a1d1d] bg-[#2d1616] px-4 py-3 text-sm text-[#f48771]">
+              {{ profilerError() }}
+            </div>
+          }
+
+          @if (profiler(); as stats) {
+            <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">Overview</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Model</dt><dd class="text-right">{{ stats.model || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Platform</dt><dd class="text-right">{{ stats.platform || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Endpoint</dt><dd class="text-right">{{ stats.host || '—' }}:{{ stats.port ?? '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Uptime</dt><dd class="text-right">{{ formatNumber(stats.uptimeSeconds) }} s</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">VL model</dt><dd class="text-right">{{ stats.hasVlModel ? 'Enabled' : 'Disabled' }}</dd></div>
+                </dl>
+              </section>
+
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">Requests</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Status</dt><dd class="text-right">{{ stats.requests?.isBusy ? 'Busy' : 'Idle' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Current mode</dt><dd class="text-right">{{ stats.requests?.currentMode || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Current age</dt><dd class="text-right">{{ formatNumber(stats.requests?.currentRequestAgeMs) }} ms</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Total</dt><dd class="text-right">{{ stats.requests?.total ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Completed / Failed</dt><dd class="text-right">{{ stats.requests?.completed ?? 0 }} / {{ stats.requests?.failed ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Cancelled / Rejected</dt><dd class="text-right">{{ stats.requests?.cancelled ?? 0 }} / {{ stats.requests?.rejected ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Last duration</dt><dd class="text-right">{{ formatNumber(stats.requests?.lastRequestDurationMs) }} ms</dd></div>
+                </dl>
+              </section>
+
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">Tokens</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Current in / out</dt><dd class="text-right">{{ stats.tokens?.currentRequestInputTokens ?? 0 }} / {{ stats.tokens?.currentRequestOutputTokens ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Current TPS</dt><dd class="text-right">{{ formatNumber(stats.tokens?.currentTokensPerSecond) }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Last TPS</dt><dd class="text-right">{{ formatNumber(stats.tokens?.lastRequestTokensPerSecond) }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Average TPS</dt><dd class="text-right">{{ formatNumber(stats.tokens?.averageTokensPerSecond) }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Total in / out</dt><dd class="text-right">{{ stats.tokens?.totalInputTokens ?? 0 }} / {{ stats.tokens?.totalOutputTokens ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Chunks / chars</dt><dd class="text-right">{{ stats.tokens?.currentChunkCount ?? 0 }} / {{ stats.tokens?.currentOutputChars ?? 0 }}</dd></div>
+                </dl>
+              </section>
+
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">Runtime</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">State</dt><dd class="text-right">{{ stats.runtime?.state || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Prefill</dt><dd class="text-right">{{ stats.runtime?.prefillTokens ?? 0 }} tk / {{ formatNumber(stats.runtime?.prefillTimeMs) }} ms</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Generate</dt><dd class="text-right">{{ stats.runtime?.generateTokens ?? 0 }} tk / {{ formatNumber(stats.runtime?.generateTimeMs) }} ms</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Runtime TPS</dt><dd class="text-right">{{ formatNumber(stats.runtime?.tokensPerSecond) }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Runtime mem</dt><dd class="text-right">{{ formatNumber(stats.runtime?.memoryUsageMb) }} MB</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Updated</dt><dd class="text-right">{{ formatDateTime(stats.runtime?.lastUpdatedAt) }}</dd></div>
+                </dl>
+              </section>
+
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">CPU & Memory</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">CPU usage</dt><dd class="text-right">{{ formatNumber(stats.cpu?.processUsagePercent) }} %</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">CPU time</dt><dd class="text-right">{{ formatNumber(stats.cpu?.totalProcessorTimeMs) }} ms</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Threads</dt><dd class="text-right">{{ stats.cpu?.threadCount ?? 0 }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Working set</dt><dd class="text-right">{{ formatNumber(stats.memory?.workingSetMb) }} MB</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Private / Heap</dt><dd class="text-right">{{ formatNumber(stats.memory?.privateMemoryMb) }} / {{ formatNumber(stats.memory?.managedHeapMb) }} MB</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">System free</dt><dd class="text-right">{{ formatNumber(stats.memory?.systemAvailableMb) }} / {{ formatNumber(stats.memory?.systemTotalMb) }} MB</dd></div>
+                </dl>
+              </section>
+
+              <section class="rounded-xl border border-[#3c3c3c] bg-[#252526] p-4">
+                <h3 class="text-sm font-semibold text-[#f3f3f3]">System & Vision</h3>
+                <dl class="mt-3 space-y-2 text-sm text-[#d4d4d4]">
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">PID</dt><dd class="text-right">{{ stats.system?.processId ?? '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Machine</dt><dd class="text-right">{{ stats.system?.machineName || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">OS</dt><dd class="text-right">{{ stats.system?.osDescription || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Framework</dt><dd class="text-right">{{ stats.system?.frameworkDescription || '—' }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Vision</dt><dd class="text-right">{{ stats.vision?.loaded ? 'Loaded' : (stats.vision?.enabled ? 'Configured' : 'Disabled') }}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-[#858585]">Vision size</dt><dd class="text-right">{{ stats.vision?.width ?? '—' }} × {{ stats.vision?.height ?? '—' }}</dd></div>
+                </dl>
+              </section>
+            </div>
+
+            @if (stats.requests?.lastError) {
+              <div class="mt-4 rounded-md border border-[#5a1d1d] bg-[#2d1616] px-4 py-3 text-sm text-[#f48771]">
+                <strong>Last error:</strong> {{ stats.requests?.lastError }}
+              </div>
+            }
+          } @else {
+            <div class="rounded-xl border border-[#3c3c3c] bg-[#252526] px-4 py-10 text-center text-sm text-[#9da1a6]">
+              {{ profilerLoading() ? 'Loading profiler data...' : 'No profiler data yet.' }}
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

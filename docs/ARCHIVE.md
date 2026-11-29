@@ -22,9 +22,10 @@
 - **Pi SDK 1.6.1**：[upstream/pi-sdk](../src/agent-worker/upstream/pi-sdk/)，从实际 npm source map 还原的 220 个文件；运行仍用根目录锁定的依赖，不另装一份 SDK。
 - **WireGuard**：[tailscaled/native](../src/tailscaled/native/)，Debian 精确源包、展开源码、packaging、许可证和 ARM64 `.deb`。
 - **AX210 CSI**：[csi-worker/native](../src/csi-worker/native/)，厂商 6.1.99-rk3576 iwlwifi 子树、独立补丁、C 测试、构建脚本、ARM64 `.ko`、generic-netlink collector。
-- **RKLLM 候选**：[npu-worker/native/rkllm-chat](../src/npu-worker/native/rkllm-chat/)，板端回传 C# 源码、补丁、受限构建产物和 MIT 许可；原工程 commit 未知，已如实标注。
+- **RKLLM 候选**：[npu-worker/native/rkllm-chat](../src/npu-worker/native/rkllm-chat/)，板端回传 C# 源码、补丁、受限构建产物和 MIT 许可；原工程 commit 未知，已如实标注。2026-11-29 又从板端补回未打补丁的完整原工程（含 Angular UI、Dockerfile、packaging）到 `original/`。
 - **linux-router**：[router/upstream/linux-router](../src/router/upstream/linux-router/)，固定原文件、哈希和许可证。
 - **板端证据**：[docs/evidence](../docs/evidence/)，包含构建/测试日志、无线实验、PCIe 失联、控制器和网络验收记录。
+- **板端私有缓存**：`~/Library/Caches/AstraRouter/board-20261129/`，26 个 CSI 试验窗口、18 个原始 `.csiraw`、11 个历史模块构建、固件和 Wi-Fi 配置。权限 `0700`，不进入 Git；清单见 [RAW-ARCHIVE](evidence/csi-review/RAW-ARCHIVE.md)。
 
 第三方快照是只读参考或受记录补丁约束的构建输入，不能用文件数量夸大自研代码量。许可证和署名保留在各目录；自算 SHA256 只证明本地文件一致，不等于发布者签名或运行正确。
 
@@ -40,7 +41,7 @@ cc -O2 -Wall -Wextra -o /tmp/csi-reassembly-test \
 /tmp/csi-reassembly-test
 ```
 
-结果：六个 TypeScript 模块构建通过，93 项测试全过；6 个源码/产物清单共 573 个条目通过 SHA256 和大小核对；CSI 重组/边界 C 测试 `PASS`。这些结果只覆盖对应代码和静态输入，不代表板端连续 CSI、AP 吞吐、FTM 或 24 小时稳定性通过。
+结果：六个 TypeScript 模块构建通过，93 项测试全过；7 个源码/产物清单共 687 个条目通过 SHA256 和大小核对；CSI 重组/边界 C 测试 `PASS`。这些结果只覆盖对应代码和静态输入，不代表板端连续 CSI、AP 吞吐、FTM 或 24 小时稳定性通过。
 
 ## 当前无线状态
 
