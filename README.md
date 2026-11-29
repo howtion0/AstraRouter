@@ -1,56 +1,100 @@
 # AstraRouter
 
-连接远方，照料身边。基于 LubanCat-3 / RK3576 的家庭软路由与边缘管家原型，灵感来自《银河铁道之夜》和《小王子》。
+> 连接远方，照料身边。
 
-**当前是开发原型，不是开箱即用路由固件。板卡实测为 4GB RAM、Debian 12、Linux 6.1.99-rk3576。**
+AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭软路由与边缘管家原型：网络数据面保持独立、尽量简单；本地小模型与云端大模型按需参与状态判断，但不接管转发报文。
 
-## 运行结构
+**当前是开发原型，不是 OpenWrt/LuCI 的替代品，也不是开箱即用路由固件。** 板卡实测 4 GB RAM、Debian 12、Linux `6.1.99-rk3576`。
 
-所有已实现的 TypeScript 模块使用 **一个 Node.js 进程 + Worker Threads**。主线程管理生命周期与持久化唤醒队列；Router、NPU 监测、隧道状态各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
+## 现在能做什么
+
+| 方面 | 当前结果 | 边界 |
+| --- | --- | --- |
+| Router 数据面 | 手机 WPA2 握手、DHCP、DNS、NAT、HTTPS 实测通过 | AP 吞吐、长期稳定性和重启恢复未测 |
+| 统一宿主 | 一个 Node 进程 + Worker Threads；Mac 当前 93 项、板端此前 93 项测试通过 | 不是 24 小时稳定性认证 |
+| 本地小模型 | 既有 RKLLM 服务可返回文本；Pi SDK 适配已接通 | 完整 skills 决策 15 秒超时，回退为 `record` |
+| 云端 Agent | DeepSeek 文本调用通过；Controller 的预算、鉴权、崩溃拉起已实测 | 没有自动工具执行，未验证完整云端链路 |
+| WireGuard | 用户态 `wireguard-go` 已安装；与 Windows 模拟云端真实握手 | 公网云端、手机完整 VPN、家庭子网转发未验证 |
+| AX210 / AP | AX210 已枚举；AP 与真实手机接入通过 | PCIe 曾接触松动；不能据此宣称自动恢复 |
+| AX210 / CSI | 候选驱动取得真实单帧并完成独立解码 | **同一次驱动加载没有第二帧，连续采集未通过** |
+| FTM | 未实现 | 没有距离或对端角色验收 |
+
+## 整体架构
 
 ![AstraRouter 实际架构](docs/architecture.svg)
 
 [打开可缩放 HTML 图](docs/architecture.html) · [下载 SVG](docs/architecture.svg)
 
-转发报文不经过 Node、模型或线程消息；控制逻辑失败不能当作真实网络已通过。既有 RKLLM 与原生网络服务是独立进程，不重复加载模型。
+所有已实现的 TypeScript 模块运行在 **一个 Node.js 进程 + Worker Threads** 中。主线程管理生命周期、持久化唤醒队列、API 和内存预算；Router、NPU 监测、隧道状态各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
 
-## 目录入口
+转发报文不经过 Node、模型或线程消息；控制逻辑失败不能当作真实网络已通过。既有 RKLLM 和原生网络服务是独立进程，不重复加载模型。
+
+## AX210 CSI：现在停在哪
+
+![AX210 CSI 实验链路与当前停点](docs/csi-pipeline.svg)
+
+这张图是 **2026-11-29 的实测状态**，不是目标架构：
+
+- 候选驱动能在一次加载内取到 1 个 CSI header + 4 个 chunk，重组为 704 B 样本（272 B header + 416 B data），解码为 2 RX × 1 TX × 52 tone。
+- 同一次加载内没有第二帧；三次 `0→1` rearm 只有第一轮出帧。纯 monitor 对照也只有 1 帧，所以不是“AP 角色特有”。
+- 单队列 MSI 在 PNVM/INIT ucode 阶段 `-110`，未进入采集；完整 Intel backport 与内建 `cfg80211`/`mac80211` 存在同名注册冲突。
+- 已排除逐帧固件 ACK 缺失、page/async 生命周期、PHY 初始化顺序和用户态绘图等候选原因；transport/固件侧仍未排除。
+
+**验收门槛**：必须在同一次驱动加载中得到持续、可解码的多帧，并同时记录 AP 共存、真实流量和驱动计数。多个重载窗口各取一帧不能合并成“连续流”。详见 [CSI 连续采集状态](docs/evidence/csi-review/CONTINUITY-STATUS.md) 和 [板端原始样本归档](docs/evidence/csi-review/RAW-ARCHIVE.md)。
+
+## 目录
 
 | 目录 | 责任 |
 | --- | --- |
 | [src/controller](src/controller) | 单进程宿主、监督、日志、API、调度、队列、内存监控、消息总线与网关 |
-| [src/router](src/router) | 小型管理网页、配置校验、原生网络后端适配 |
+| [src/router](src/router) | 管理网页、配置校验、linux-router 适配、Wi-Fi/DHCP/NAT |
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
-| [src/agent-worker](src/agent-worker) | DeepSeek Pi SDK 调用与短生命周期线程 |
+| [src/agent-worker](src/agent-worker) | DeepSeek / Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](src/csi-worker) | CSI / FTM 预检、候选驱动完整源码、ARM64 模块与采集验证 |
-| [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
+| [src/csi-worker](src/csi-worker) | CSI/FTM 只读预检；AX210 候选驱动、collector、单帧可视化和证据 |
+| [src/setup](src/setup) | 统一构建/部署入口说明；实际安装脚本在 `scripts/` |
+| [docs](docs/) | 架构、运行、网络、复现、上游来源和板端证据 |
 
-源码、构建入口与产物按模块归档：见 [归档索引](docs/ARCHIVE.md)、[复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载。
+源码、构建入口与产物按模块归档。先读 [归档索引](docs/ARCHIVE.md)、[复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载，不塞进 Git。
 
-## 开发与部署
+## 开发与测试
 
-Node 24+，TypeScript；SDK 固定 Pi 1.6.1。Mac 保存源码、下载依赖并推 Git；RK3576 的构建和测试才标为板端通过。
+需要 Node 24+ 和锁定的 npm 依赖：
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-板端从 Mac 接收 npm cache 后离线安装，再执行 `bash scripts/runtime-install.sh`。具体安装路径、原生后端和环境依赖见 [运行说明](docs/RUNTIME.md) 与 [Router](docs/router.md)。不要直接照搬开发机绝对路径部署到别人的设备。
+这会构建六个 TypeScript 模块并运行 93 项测试，不会启动热点、模型或 VPN。生成文件在各模块 `dist/`，是可再生产物，不进 Git。
 
-- 管理界面默认仅 `127.0.0.1:18001`，通过 SSH 转发访问。
-- 密钥只在板外部私有配置文件，不进入源码、Git 或日志。
-- 新服务 RAM 高水位192MiB、上限320MiB、Swap上限0；CPU亲和性限制为两个逻辑核，CPUQuota=200%限制总CPU时间。这不包含既有 RKLLM 服务，整个板的剩余内存还要单独检查。
-- 云升级最多每天6次、间隔至少10分钟；NPU生产端至少15分钟。输入有大小/过期检查，无自动 Shell 或网络配置工具。
-- **模型只选一个下载，切勿全部下载。** 七个权重合计约11GB，文件大小不是推理内存。详见 [模型目录](src/npu-worker/models)。
+板端是实际运行环境，Mac 只做编辑、下载和 Git 中转。板端安装入口：
 
-## 验证边界
+```sh
+bash scripts/runtime-install.sh
+```
 
-Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
+执行前先读 [运行说明](docs/RUNTIME.md)、[Router](docs/router.md) 和 `src/setup/README.md`。安装会改变本机服务；不要直接照搬开发机的绝对路径、接口名或网段到另一台设备。
 
-AX210 已枚举并绑定 iwlwifi；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后，小米手机在蜂窝关闭、绑定 Wi-Fi 源地址条件下，DNS 及真实 HTTPS 访问通过。CSI 已用候选驱动取得真实单帧（2 RX × 1 TX × 52 tone，已独立解码），但**同一驱动加载内连续采集未通过**：纯 monitor 同样只出 1 帧，单队列 MSI 初始化失败，完整 Intel backport 与内建无线栈冲突，原因尚未定位。AP 吞吐、连续 CSI、FTM 仍未验证。无需重编内核的 wireguard-go 已安装；板端与 Windows 模拟云端真实握手，Mac 经 Windows 访问板 SSH 和网页通过。公网云端、手机完整 VPN 和家庭子网转发尚未验证。不宣称 24 小时稳定性、重启后恢复或完整家庭自动化已验证。
+## 运行边界
 
-要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。当前失败对照与已排除项见 [CSI 连续采集状态](docs/evidence/csi-review/CONTINUITY-STATUS.md)，驱动、collector 和单帧证据在 [csi-worker/native](src/csi-worker/native/)。
+- 管理界面默认只监听 `127.0.0.1:18001`，通过 SSH 转发访问。
+- 密钥、Wi-Fi 密码、VPN 私钥和云 API key 只放在板外私有配置，不进入源码、Git 或日志。
+- 新服务 `MemoryHigh=192MiB`、`MemoryMax=320MiB`、`Swap=0`，CPU 限制为两个逻辑核、`CPUQuota=200%`；不含既有 RKLLM 服务，整板余量要单独看。
+- **模型只选一个下载，切勿全部下载。** 七个权重合计约 11 GB；文件大小不是推理内存。见 [模型目录](src/npu-worker/models)。
+- CSI/FTM 仍是实验功能。不要在没有维护窗口、自动回滚和有线上网通道的情况下加载候选模块。
 
-最新 Controller：Mac 和板端测试各 93 项通过；本地鉴权 API 与服务崩溃自动拉起已实测。证据见 [controller](docs/evidence/controller/)。2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 已重新枚举并恢复热点。不能将这次人工重探测当作自动开机恢复通过。
+## 证据与继续研究
+
+- 验收规则、历史基线和“什么不算通过”：[VALIDATION](docs/VALIDATION.md)
+- 板端原始日志和失败记录：[docs/evidence](docs/evidence/)
+- CSI 交接 Prompt（范围、约束、验收标准）：[CSI-FTM-HANDOFF](docs/CSI-FTM-HANDOFF.md)
+- 源码快照与可复现性：[ARCHIVE](docs/ARCHIVE.md) · [REPRODUCING](docs/REPRODUCING.md) · [UPSTREAM](docs/UPSTREAM.md)
+
+当前最明确的缺口是 **CSI 连续采集**：单帧已经证明用户态链路可用，但同一次加载内的后续帧、transport/固件行为和 AP 共存仍未闭环。其次是 FTM、AP 吞吐/时延、24 小时稳定性和公网 WireGuard。
+
+2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 重新枚举并恢复热点。这次人工重探测不能算自动开机恢复通过。
+
+## 许可证
+
+仓库暂无覆盖 AstraRouter 自有代码的统一 LICENSE 文件；第三方源码、Debian packaging、固件和模型分别沿用各自目录中的许可证、版权与再分发条件，不能把某一个组件的许可推广到全仓库。使用或再分发前先读对应目录的 `LICENSE`/`COPYING`/`SOURCES.json`。

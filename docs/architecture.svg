@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420" role="img" aria-labelledby="title desc">
 <title id="title">AstraRouter：软路由与本地 AI 管家的实际架构</title>
-<desc id="desc">一个 Node 进程包含 controller 主线程与 router、npu-worker、tailscaled 状态线程，agent-worker 按需运行。路由数据走独立原生组件，不经过大语言模型。板端已有单份 RKLLM NPU 模型；CSI、FTM 与云端 WireGuard 尚未部署。</desc>
+<desc id="desc">一个 Node 进程包含 controller 主线程与 router、npu-worker、tailscaled 状态线程，agent-worker 按需运行。路由数据走独立原生组件，不经过大语言模型。板端已有单份 RKLLM NPU 模型；CSI 候选仅取得单帧、连续采集未通过，FTM 与云端 WireGuard 尚未验证。</desc>
 <defs>
 <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e8edf3" stroke-width="1"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#63768b" stroke-width="1.5"/></marker>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1130" viewBox="0 0 1800 1130" role="img" aria-labelledby="title desc">
+<title id="title">AX210 CSI 实验链路与当前停点</title>
+<desc id="desc">从手机或 Kali 的受控流量，经 AX210、iwlwifi/iwlmvm 候选驱动、CSI header/chunk 通知、重组和 collector，最终只得到一帧可解码 CSI。同一次驱动加载没有第二帧，连续采集未通过。</desc>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e9eef4" stroke-width="1"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6"/></marker>
+<style>
+text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17324d}
+.title{font-size:46px;font-weight:700}
+.sub{font-size:21px;fill:#5b7085}
+.section{font-size:24px;font-weight:700;fill:#245b8a}
+.box{fill:#fff;stroke:#cfd9e4;stroke-width:2}
+.box-blue{fill:#f2f7fc;stroke:#b9cee2;stroke-width:2}
+.box-red{fill:#fdf1ef;stroke:#d92d20;stroke-width:2}
+.box-green{fill:#edf8f1;stroke:#9ccfae;stroke-width:2}
+.box-amber{fill:#fff7e8;stroke:#e2bd6b;stroke-width:2}
+.h{font-size:24px;font-weight:700}
+.h2{font-size:21px;font-weight:700}
+.body{font-size:18px;fill:#3c556d}
+.small{font-size:16px;fill:#62788d}
+.mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:16px;fill:#3c556d}
+.green{fill:#1f7a4d}
+.red{fill:#b42318}
+.amber{fill:#9a5b00}
+.pill{font-size:18px;font-weight:700}
+.arrow{fill:none;stroke:#64748b;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.dash{fill:none;stroke:#e07a70;stroke-width:2;stroke-dasharray:8 6}
+</style>
+</defs>
+<rect width="1800" height="1130" fill="#f8fafc"/>
+<rect width="1800" height="1130" fill="url(#grid)"/>
+
+<text x="64" y="82" class="title">AX210 CSI：从空口到一帧，再停在哪里</text>
+<text x="64" y="122" class="sub">2026-11-29 板端实测 · 同一次驱动加载只有 1 个 CSI header + 4 个 chunk</text>
+<rect x="1428" y="46" width="308" height="58" rx="29" fill="#fdecea" stroke="#d92d20" stroke-width="2"/>
+<text x="1582" y="83" text-anchor="middle" class="pill red">连续采集：未通过</text>
+<line x1="64" y1="158" x2="1736" y2="158" stroke="#d9e2ec" stroke-width="2"/>
+
+<text x="64" y="202" class="section">01 · 设备与接收路径</text>
+<rect x="64" y="228" width="260" height="124" rx="18" class="box-blue"/>
+<text x="88" y="266" class="h">手机 / Kali</text>
+<text x="88" y="300" class="body">受控 1200 B ping</text>
+<text x="88" y="330" class="small">300/300 成功</text>
+
+<rect x="360" y="228" width="300" height="124" rx="18" class="box-blue"/>
+<text x="384" y="266" class="h">AX210 · AP / monitor</text>
+<text x="384" y="300" class="body">ch6 · 20 MHz · 2.4 GHz</text>
+<text x="384" y="330" class="small">两个角色都试过</text>
+
+<rect x="696" y="228" width="360" height="124" rx="18" class="box-blue"/>
+<text x="720" y="266" class="h">iwlwifi + iwlmvm 候选</text>
+<text x="720" y="300" class="body">厂商 6.1.99 子树 + 局部 CSI 补丁</text>
+<text x="720" y="330" class="small">试验后恢复原厂模块</text>
+
+<rect x="1092" y="228" width="300" height="124" rx="18" class="box-blue"/>
+<text x="1116" y="266" class="h">CSI 通知</text>
+<text x="1116" y="300" class="body">header 0xfa · chunk 0xfb</text>
+<text x="1116" y="330" class="small">LOCATION_GROUP · ASYNC_LOCKED</text>
+
+<rect x="1428" y="228" width="308" height="124" rx="18" class="box-blue"/>
+<text x="1452" y="266" class="h">collector</text>
+<text x="1452" y="300" class="body">generic netlink → .csiraw</text>
+<text x="1452" y="330" class="small">只保存不透明 header/data</text>
+
+<path d="M324 290H356" class="arrow" marker-end="url(#arrow)"/>
+<path d="M660 290H692" class="arrow" marker-end="url(#arrow)"/>
+<path d="M1056 290H1088" class="arrow" marker-end="url(#arrow)"/>
+<path d="M1392 290H1424" class="arrow" marker-end="url(#arrow)"/>
+
+<text x="64" y="414" class="section">02 · 停点：一帧之后没有第二帧</text>
+<rect x="64" y="440" width="1672" height="326" rx="22" fill="#fff" stroke="#d9e2ec" stroke-width="2"/>
+<text x="92" y="478" class="h2">单次驱动加载的实际计数 · 首个 704 B 样本</text>
+<text x="1680" y="478" text-anchor="end" class="small">不是多次重载拼出来的“多帧”</text>
+
+<rect x="92" y="500" width="350" height="128" rx="16" class="box"/>
+<text x="116" y="538" class="h">① 重组</text>
+<text x="116" y="570" class="mono">1 header + 4 chunks</text>
+<text x="116" y="600" class="small">5 entries；token/seq/长度通过</text>
+
+<rect x="480" y="500" width="350" height="128" rx="16" class="box"/>
+<text x="504" y="538" class="h">② vendor event</text>
+<text x="504" y="570" class="mono">1 个样本 · 704 B</text>
+<text x="504" y="600" class="small">272 B header + 416 B data</text>
+
+<rect x="868" y="500" width="350" height="128" rx="16" class="box"/>
+<text x="892" y="538" class="h">③ 解码 / 可视化</text>
+<text x="892" y="570" class="mono">2 RX × 1 TX × 52 tone</text>
+<text x="892" y="600" class="small">104 个复数点；已独立解码</text>
+
+<rect x="1256" y="500" width="448" height="128" rx="16" class="box-red"/>
+<text x="1280" y="538" class="h red">验收门槛（未满足）</text>
+<text x="1280" y="570" class="body">同一次加载持续多帧</text>
+<text x="1280" y="600" class="small">可解码 + AP 共存 + 计数可复核</text>
+
+<path d="M442 564H476" class="arrow" marker-end="url(#arrow)"/>
+<path d="M830 564H864" class="arrow" marker-end="url(#arrow)"/>
+<path d="M1218 564H1252" class="arrow" marker-end="url(#arrow)"/>
+
+<rect x="92" y="654" width="1592" height="86" rx="14" fill="#fdecea" stroke="#e07a70" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="116" y="686" class="body"><tspan class="red" font-weight="700">停点：</tspan>rx_common_headers=1，rx_common_chunks=4，enqueued/dispatched=5；之后 0 个 CSI 通知。</text>
+<text x="116" y="716" class="small">三次 0→1 rearm 只有第一轮出帧；单帧只能证明用户态链路通，不能算连续采集通过。</text>
+
+<text x="64" y="820" class="section">03 · 已排除与仍未排除</text>
+<rect x="64" y="846" width="392" height="150" rx="16" class="box-green"/>
+<text x="88" y="883" class="h">AP 角色特有</text>
+<text x="88" y="914" class="small green" font-weight="700">已排除</text>
+<text x="88" y="946" class="small">纯 monitor 也只有 1 帧；Kali ping 300/300 成功。</text>
+<text x="88" y="972" class="small">问题不在“AX210 同时当热点”。</text>
+
+<rect x="480" y="846" width="392" height="150" rx="16" class="box-green"/>
+<text x="504" y="883" class="h">逐帧固件 ACK</text>
+<text x="504" y="914" class="small green" font-weight="700">未发现该机制</text>
+<text x="504" y="946" class="small">IAX complete 只发用户态事件并释放本地页。</text>
+<text x="504" y="972" class="small">没有逐帧 ACK/credit/rearm 命令。</text>
+
+<rect x="896" y="846" width="392" height="150" rx="16" class="box-green"/>
+<text x="920" y="883" class="h">page / async 生命周期</text>
+<text x="920" y="914" class="small green" font-weight="700">未发现缺陷</text>
+<text x="920" y="946" class="small">同一组 steal/get/free 原语。</text>
+<text x="920" y="972" class="small">一帧路径无泄漏或提前释放。</text>
+
+<rect x="1312" y="846" width="424" height="150" rx="16" class="box-green"/>
+<text x="1336" y="883" class="h">PHY 初始化顺序</text>
+<text x="1336" y="914" class="small green" font-weight="700">对本目标为 no-op</text>
+<text x="1336" y="946" class="small">该 AX210 配置 SISO=false。</text>
+<text x="1336" y="972" class="small">函数直接返回 0，移动它无效。</text>
+
+<rect x="64" y="1020" width="1672" height="66" rx="14" class="box-amber"/>
+<text x="88" y="1049" class="body"><tspan class="amber" font-weight="700">仍未排除：</tspan>transport/PCIe 接收路径、固件是否只生成一帧、其他通知 ID。</text>
+<text x="88" y="1073" class="small">单队列 MSI 在 PNVM/INIT ucode 阶段 -110，未进入采集；完整 Intel backport 与内建栈存在同名注册冲突。</text>
+
+<text x="64" y="1116" class="small">证据：docs/evidence/csi-review/CONTINUITY-STATUS.md · 原始样本与 26 个窗口在私有归档 · 更新 2026-11-29</text>
+</svg>
