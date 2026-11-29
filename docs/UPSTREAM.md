@@ -25,5 +25,5 @@
 
 - [Pi SDK](../src/agent-worker/upstream/README.md)：从实际 npm 1.6.1 source maps 无修改还原的 TypeScript，NPU 共用。
 - [WireGuard](../src/tailscaled/native/README.md)：精确 Debian 源包、源码与预编译 ARM64 包。
-- [CSI 驱动](../src/csi-worker/native/reviewed-20261128/)：厂商 iwlwifi 子树、独立补丁、测试、受限构建与 ARM64 产物，不是整套内核源码。
+- [CSI 驱动](../src/csi-worker/native/reviewed-20261128/)：厂商 iwlwifi 子树、独立补丁、测试、受限构建与 ARM64 产物，不是整套内核源码。已取得真实单帧，连续采集未通过。
 - [RKLLM 候选](../src/npu-worker/native/rkllm-chat/README.md)：板端回传 C# 源码与已编译候选 DLL，原工程 URL/commit 未知，如实保留边界。

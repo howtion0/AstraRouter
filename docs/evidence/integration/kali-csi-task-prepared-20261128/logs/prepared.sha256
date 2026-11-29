@@ -1,0 +1,11 @@
+c7df86284ed21e7b536a421c5d412f904cf3221729d6b496947e19d1054578e6  /home/howtion/tasks/astrarouter-csi-20261128/TASK.md
+fa3cbb7beee8e56ba7625f4edf043121b11acd93b5e82afeed5acde9c374c0db  /home/howtion/tasks/astrarouter-csi-20261128/reference/PORTING.md
+b257050a5c434eb49a9071de30bdd2d64823b7d58cd0a9caab21ba82e3c4cb17  /home/howtion/tasks/astrarouter-csi-20261128/scripts/cleanup.sh
+4d04433f81f72024238242a748938ccaac4cfab1447190d8ed0257492175c008  /home/howtion/tasks/astrarouter-csi-20261128/scripts/common.sh
+b69fd4c00c4c369142d6a14a78b71526b8260ff3859ba92cdef0f2748d638c5f  /home/howtion/tasks/astrarouter-csi-20261128/scripts/compile.sh
+0204bdaa104703b2f49b45087917804580c8eb5266b98430045bd51f852337e7  /home/howtion/tasks/astrarouter-csi-20261128/scripts/launch-agent.sh
+0a746d160424b3e796c0df4726bc98bef9f2509f0d7366865ed5392c2249409a  /home/howtion/tasks/astrarouter-csi-20261128/scripts/monitor.sh
+10cf7d59a66067d1b79e773a332d1b65f907832b3b399f1e300db49dee9b675e  /home/howtion/tasks/astrarouter-csi-20261128/scripts/preflight.sh
+8cb7c1d1b1e380d57623134582c355dac757fac35850e8a4c480138f01a747de  /home/howtion/tasks/astrarouter-csi-20261128/scripts/start.sh
+92c4f61ba88adcb1293d42f71cc78cc977d24a3ee6b6ffcd966819cd528a870a  /home/howtion/tasks/astrarouter-csi-20261128/scripts/status.sh
+0fd823e67f16786d168211f8aa9a97db2a6f8da43dac37ded98fcc72d42afc0a  /home/howtion/tasks/astrarouter-csi-20261128/scripts/stop.sh

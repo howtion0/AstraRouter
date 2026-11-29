@@ -1,0 +1,1 @@
+authorized phone MAC matched current association; filter readback matched

@@ -1,0 +1,6 @@
+2026-11-28T20:12:00+08:00
+/opt/astra-router/deploy/run-router.sh: OK
+Owned monitor removed or already absent
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Verified original wrapper and stock MVM restored; original runtime restarted.

@@ -1,0 +1,19 @@
+phase=loading date=2026-11-28T19:45:52+08:00
+Candidate MVM with temporary HT20-only wrapper loaded; rollback armed.
+phase=ap_ready date=2026-11-28T19:46:00+08:00
+phase=associated state=/var/lib/astra-csi-trial.rxdiag-20261128 date=2026-11-28T19:46:14+08:00
+phase=capturing date=2026-11-28T19:46:26+08:00
+capture_rc=0
+headers=0 chunks=0 invalid=0 identity_mismatch=0 expired=0 sent=0 no_subscriber=0 raw_headers=0 raw_chunks=0 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=0 last_rc=0 last_flags=0x0 requested_enabled=0 host_stops=0 rx_common_headers=0 rx_common_chunks=0 rx_short=0 rx_alloc_fail=0 rx_enqueued=0 rx_dispatched=0 rx_purged=0 session_start_ns=0 host_stop_ns=0
+headers=1 chunks=4 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=4 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=2 last_rc=0 last_flags=0x0 requested_enabled=0 host_stops=1 rx_common_headers=1 rx_common_chunks=4 rx_short=0 rx_alloc_fail=0 rx_enqueued=5 rx_dispatched=5 rx_purged=0 session_start_ns=15668238094375 host_stop_ns=15678428232968
+{"subscribed":true}
+{"sample":1,"headerBytes":272,"dataBytes":896,"format":"opaque-csiraw-v1"}
+capture ended samples=1; zero samples is NOT CSI success; opaque data needs decoder validation
+phase=capture_done date=2026-11-28T19:46:56+08:00
+board_https_rc=0
+phase=rollback date=2026-11-28T19:47:02+08:00
+2026-11-28T19:47:02+08:00
+/opt/astra-router/deploy/run-router.sh: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Verified original wrapper and stock MVM restored; original runtime restarted.

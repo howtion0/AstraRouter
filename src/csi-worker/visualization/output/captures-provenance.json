@@ -1,0 +1,30 @@
+{
+  "frames": 3,
+  "windows": [
+    "GzEZrB",
+    "coexist-20261128",
+    "rearm-20261128"
+  ],
+  "continuousTimeSeries": false,
+  "sourceFiles": [
+    {
+      "csv": "sample-001-matrix.csv",
+      "csvSha256": "57b69d95945e838f5955b6b25baf1b8546c507a9b7bcb056b8d453725166a11c",
+      "captureSha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76"
+    },
+    {
+      "csv": "coexist-sample-001-matrix.csv",
+      "csvSha256": "d10c04e52faa3205e440447135bf8589fb105fed6ea4d399215c1a411ad27ea9",
+      "captureSha256": "07d1dc2dfc945c95228bbb6a3af42b1387f0eb8681714ac96ca7fefd5e173027"
+    },
+    {
+      "csv": "rearm-sample-001-matrix.csv",
+      "csvSha256": "c1b4e744c5af48e58ac8444c6206103ba3dd25e513823f401e0ee2e820f716b4",
+      "captureSha256": "e45fb640c585ce5fb0e51c63383d86dc2266f3945a621c9b76f19425f21744c2"
+    }
+  ],
+  "lastDeltaInputIndices": [
+    1,
+    2
+  ]
+}

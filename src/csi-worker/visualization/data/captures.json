@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "ordering": "separate capture windows; display index is not elapsed time",
+  "captures": [
+    {
+      "label": "A · first / 001",
+      "window": "GzEZrB",
+      "csv": "sample-001-matrix.csv",
+      "summary": "sample-001-decode.json"
+    },
+    {
+      "label": "B · coexist / 001",
+      "window": "coexist-20261128",
+      "csv": "coexist-sample-001-matrix.csv",
+      "summary": "coexist-sample-001-decode.json"
+    },
+    {
+      "label": "C · rearm / 001",
+      "window": "rearm-20261128",
+      "csv": "rearm-sample-001-matrix.csv",
+      "summary": "rearm-sample-001-decode.json"
+    }
+  ]
+}

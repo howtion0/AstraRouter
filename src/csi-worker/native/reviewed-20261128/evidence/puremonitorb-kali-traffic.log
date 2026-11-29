@@ -1,0 +1,2 @@
+TRAFFIC_STARTED
+{"exit": 0, "summary": ["300 packets transmitted, 300 received, 0% packet loss, time 15178ms", "rtt min/avg/max/mdev = 1.650/7.343/137.184/12.898 ms, pipe 3"]}

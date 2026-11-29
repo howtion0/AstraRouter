@@ -1,0 +1,46 @@
+{
+  "iwlwifi": {
+    "addedImports": [],
+    "removedImports": [],
+    "addedExports": [],
+    "removedExports": [],
+    "stockVermagic": "6.1.99-rk3576 SMP mod_unload aarch64",
+    "candidateVermagic": "6.1.99-rk3576 SMP mod_unload aarch64"
+  },
+  "iwlmvm": {
+    "addedImports": [
+      "__arch_copy_from_user",
+      "__cfg80211_alloc_event_skb",
+      "__cfg80211_send_event_skb",
+      "cfg80211_vendor_cmd_get_sender",
+      "debugfs_create_dir",
+      "debugfs_create_file",
+      "debugfs_remove",
+      "default_llseek",
+      "init_net",
+      "kstrtobool",
+      "kstrtoull",
+      "ktime_get",
+      "mac_pton",
+      "memchr",
+      "netlink_register_notifier",
+      "netlink_unregister_notifier",
+      "nla_put",
+      "nla_reserve",
+      "ns_capable",
+      "simple_open",
+      "simple_read_from_buffer",
+      "strcmp",
+      "strim",
+      "strlen",
+      "strsep"
+    ],
+    "removedImports": [],
+    "addedExports": [],
+    "removedExports": [],
+    "stockVermagic": "6.1.99-rk3576 SMP mod_unload aarch64",
+    "candidateVermagic": "6.1.99-rk3576 SMP mod_unload aarch64"
+  },
+  "candidateMvmIwlImportsNotProvidedByCandidateCore": [],
+  "limits": "No CONFIG_MODVERSIONS: symbol equality does not prove structural ABI. This is not a load test. Runtime briefly initializes stock MVM on candidate core before replacing MVM with the same-build candidate; this controlled mixed window is explicit."
+}

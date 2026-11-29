@@ -1,0 +1,2 @@
+	type monitor
+	channel 11 (2462 MHz), width: 20 MHz, center1: 2462 MHz

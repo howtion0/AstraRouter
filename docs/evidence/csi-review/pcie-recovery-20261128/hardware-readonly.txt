@@ -1,0 +1,176 @@
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 004: ID 8087:0032 Intel Corp. AX210 Bluetooth
+Bus 001 Device 002: ID 1a40:0201 Terminus Technology Inc. FE 2.1 7-port Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+total 0
+drwxr-xr-x   2 root root    0 Nov 28 15:25 .
+drwxr-xr-x 218 root root    0 Nov 28 15:25 ..
+--w-------   1 root root 4096 Nov 28 15:35 bind
+--w-------   1 root root 4096 Nov 28 15:25 uevent
+--w-------   1 root root 4096 Nov 28 15:40 unbind
+gpiochip0: GPIOs 0-31, parent: platform/27320000.gpio, gpio0:
+ gpio-8   (                    |vcc5v0-usb30-host   ) out hi 
+ gpio-9   (                    |vcc5v0-usb20-host   ) out hi 
+ gpio-13  (                    |vbus5v0-typec       ) out lo 
+ gpio-14  (                    |mipi-dsi-power      ) out hi 
+ gpio-27  (                    |vcc3v3-pcie0        ) out hi 
+
+gpiochip1: GPIOs 32-63, parent: platform/2ae10000.gpio, gpio1:
+
+gpiochip2: GPIOs 64-95, parent: platform/2ae20000.gpio, gpio2:
+
+gpiochip3: GPIOs 96-127, parent: platform/2ae30000.gpio, gpio3:
+ gpio-117 (                    |sys_led             ) out hi ACTIVE LOW
+
+gpiochip4: GPIOs 128-159, parent: platform/2ae40000.gpio, gpio4:
+ gpio-136 (                    |hp-det              ) in  lo IRQ 
+ gpio-138 (                    |hp-con              ) out lo 
+ gpio-148 (                    |sbu1-dc             ) out lo 
+ gpio-149 (                    |sbu2-dc             ) out lo 
+ gpio-150 (                    |enable              ) out lo 
+
+gpiochip5: GPIOs 509-511, parent: platform/rk806-pinctrl.1.auto, rk806-gpio, can sleep:
+ regulator                      use open bypass  opmode voltage current     min     max
+---------------------------------------------------------------------------------------
+ regulator-dummy                  2    2      0 unknown     0mV     0mA     0mV     0mV 
+    2a220000.ethernet-phy         1                                 0mA     0mV     0mV
+    regulator-dummy               0                                 0mA     0mV     0mV
+ vdd_cam0_5v                      4    4      0 unknown  3300mV     0mA  3300mV  3300mV 
+    vdd_cam0_5v                   0                                 0mA     0mV     0mV
+    cam0_dovdd                    1    1      0 unknown  1800mV     0mA  1800mV  1800mV 
+       cam0_dovdd                 0                                 0mA     0mV     0mV
+    cam0_avdd                     1    1      0 unknown  2800mV     0mA  2800mV  2800mV 
+       cam0_avdd                  0                                 0mA     0mV     0mV
+    cam0_dvdd                     1    1      0 unknown  1200mV     0mA  1200mV  1200mV 
+       cam0_dvdd                  0                                 0mA     0mV     0mV
+ vdd_cam_5v                       4    4      0 unknown  3300mV     0mA  3300mV  3300mV 
+    vdd_cam_5v                    0                                 0mA     0mV     0mV
+    cam_dovdd                     1    1      0 unknown  1800mV     0mA  1800mV  1800mV 
+       cam_dovdd                  0                                 0mA     0mV     0mV
+    cam_avdd                      1    1      0 unknown  2800mV     0mA  2800mV  2800mV 
+       cam_avdd                   0                                 0mA     0mV     0mV
+    cam_dvdd                      1    1      0 unknown  1200mV     0mA  1200mV  1200mV 
+       cam_dvdd                   0                                 0mA     0mV     0mV
+ vcc5v_dcin                       2    2      0 unknown  5000mV     0mA  5000mV  5000mV 
+    vcc5v_dcin                    0                                 0mA     0mV     0mV
+    vcc_sys                      18   21      0 unknown  5000mV     0mA  5000mV  5000mV 
+       vcc_sys                    0                                 0mA     0mV     0mV
+       vcc_2v0_pldo_s3            4    4      0 unknown  2000mV     0mA  2000mV  2000mV 
+          vcc_2v0_pldo_s3         0                                 0mA     0mV     0mV
+          vcca_1v8_s0             2    2      0 unknown  1800mV   500mA  1800mV  1800mV 
+             2ae00000.adc-vref    1                                 0mA     0mV     0mV
+             vcca_1v8_s0          0                                 0mA     0mV     0mV
+          vcca1v8_pldo2_s0        1    1      0 unknown  1800mV   300mA  1800mV  1800mV 
+             vcca1v8_pldo2_s0     0                                 0mA     0mV     0mV
+          vdda_1v2_s0             1    1      0 unknown  1200mV   300mA  1200mV  1200mV 
+             vdda_1v2_s0          0                                 0mA     0mV     0mV
+       vcc_1v1_nldo_s3            6    6      0 unknown  1100mV     0mA  1100mV  1100mV 
+          vcc_1v1_nldo_s3         0                                 0mA     0mV     0mV
+          vdd_0v75_s3             1    1      0 unknown   750mV   300mA   750mV   750mV 
+             vdd_0v75_s3          0                                 0mA     0mV     0mV
+          vdda_ddr_pll_s0         1    1      0 unknown   850mV   300mA   850mV   850mV 
+             vdda_ddr_pll_s0      0                                 0mA     0mV     0mV
+          vdda0v75_hdmi_s0        1    1      0 unknown   837mV   500mA   837mV   837mV 
+             vdda0v75_hdmi_s0     0                                 0mA     0mV     0mV
+          vdda_0v85_s0            1    1      0 unknown   850mV   500mA   850mV   850mV 
+             vdda_0v85_s0         0                                 0mA     0mV     0mV
+          vdda_0v75_s0            1    1      0 unknown   750mV   300mA   750mV   750mV 
+             vdda_0v75_s0         0                                 0mA     0mV     0mV
+       vcc3v3_pcie0               1    1      0 unknown  3300mV     0mA  3300mV  3300mV 
+          vcc3v3_pcie0            0                                 0mA     0mV     0mV
+       vbus5v0_typec              0    2      0 unknown  5000mV     0mA  5000mV  5000mV 
+          2-0022-vbus             0                                 0mA     0mV     0mV
+          vbus5v0_typec           0                                 0mA     0mV     0mV
+       vcc5v0_usb30_host          1    1      0 unknown  5000mV     0mA  5000mV  5000mV 
+          vcc5v0_usb30_host       0                                 0mA     0mV     0mV
+       vcc5v0_usb20_host          2    2      0 unknown  5000mV     0mA  5000mV  5000mV 
+          phy-2602e000.syscon:usb2-phy@2000.1-phy   2                                 0mA     0mV     0mV
+          vcc5v0_usb20_host       0                                 0mA     0mV     0mV
+       mipi_dsi_power             1    1      0 unknown  5000mV     0mA  5000mV  5000mV 
+          mipi_dsi_power          0                                 0mA     0mV     0mV
+       vdd_cpu_big_s0             1    2      0  normal   712mV  6500mA   550mV   950mV 
+          cpu4-cpu                0                                 0mA   712mV   950mV
+          vdd_cpu_big_s0          0                                 0mA     0mV     0mV
+       vdd_npu_s0                 0    4      0  normal   812mV  5000mA   550mV   950mV 
+          rockchip-suspend-vdd_npu_s0   0                                 0mA     0mV     0mV
+          27700000.npu-rknpu      0                                 0mA   812mV   950mV
+          27700000.npu-rknpu      0                                 0mA     0mV     0mV
+          vdd_npu_s0              0                                 0mA     0mV     0mV
+       vdd_cpu_lit_s0             1    2      0  normal   712mV  5000mA   550mV   950mV 
+          cpu0-cpu                0                                 0mA   712mV   950mV
+          vdd_cpu_lit_s0          0                                 0mA     0mV     0mV
+       vcc_3v3_s3                 2    2      0  normal  3300mV  5000mA  3300mV  3300mV 
+          vcc_3v3_s3              0                                 0mA     0mV     0mV
+          vcc_3v3_sd_s3           1    2      0 unknown  3300mV     0mA  3300mV  3300mV 
+             2a310000.mmc-vmmc    0                                 0mA  3300mV  3400mV
+             vcc_3v3_sd_s3        0                                 0mA     0mV     0mV
+       vdd_gpu_s0                 0    3      0  normal   712mV  3000mA   550mV   900mV 
+          27800000.gpu-mali       0                                 0mA   712mV   900mV
+          27800000.gpu-mali       0                                 0mA     0mV     0mV
+          vdd_gpu_s0              0                                 0mA     0mV     0mV
+       vddq_ddr_s0                1    1      0  normal   750mV  3000mA     0mV     0mV 
+          vddq_ddr_s0             0                                 0mA     0mV     0mV
+       vdd_logic_s0               1    3      0  normal   750mV  3000mA   550mV   800mV 
+          dmc-mem                 0                                 0mA   725mV   800mV
+          27d00000.vop-vop        0                                 0mA   750mV   800mV
+          vdd_logic_s0            0                                 0mA     0mV     0mV
+       vcc_1v8_s3                 1    1      0  normal  1800mV  3000mA  1800mV  1800mV 
+          vcc_1v8_s3              0                                 0mA     0mV     0mV
+       vdd2_ddr_s3                1    1      0  normal   750mV  3000mA     0mV     0mV 
+          vdd2_ddr_s3             0                                 0mA     0mV     0mV
+       vdd_ddr_s0                 1    2      0  normal   725mV  3000mA   550mV  1200mV 
+          dmc-center              0                                 0mA   725mV  1200mV
+          vdd_ddr_s0              0                                 0mA     0mV     0mV
+       vcca_3v3_s0                1    1      0 unknown  3300mV   500mA  3300mV  3300mV 
+          vcca_3v3_s0             0                                 0mA     0mV     0mV
+       vccio_sd_s0                1    2      0 unknown  3300mV   300mA  1800mV  3300mV 
+          2a310000.mmc-vqmmc      0                                 0mA     0mV     0mV
+          vccio_sd_s0             0                                 0mA     0mV     0mV
+       vcca1v8_pldo6_s3           1    1      0 unknown  1800mV   300mA  1800mV  1800mV 
+          vcca1v8_pldo6_s3        0                                 0mA     0mV     0mV
+1
+total 0
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.0 -> ../../devices/platform/reg-dummy/regulator/regulator.0
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.1 -> ../../devices/platform/vdd-cam0-5v-regulator/regulator/regulator.1
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.10 -> ../../devices/platform/vcc5v0-sys/regulator/regulator.10
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.11 -> ../../devices/platform/vcc-2v0-pldo-s3/regulator/regulator.11
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.12 -> ../../devices/platform/vcc-1v1-nldo-s3/regulator/regulator.12
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.13 -> ../../devices/platform/vcc3v3-pcie0/regulator/regulator.13
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.14 -> ../../devices/platform/vbus5v0-typec/regulator/regulator.14
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.15 -> ../../devices/platform/vcc5v0-usb30-host/regulator/regulator.15
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.16 -> ../../devices/platform/vcc5v0-usb20-host/regulator/regulator.16
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.17 -> ../../devices/platform/mipi-dsi-power/regulator/regulator.17
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.18 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.18
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.19 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.19
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.2 -> ../../devices/platform/cam0-dovdd/regulator/regulator.2
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.20 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.20
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.21 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.21
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.22 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.22
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.23 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.23
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.24 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.24
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.25 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.25
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.26 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.26
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.27 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.27
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.28 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.28
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.29 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.29
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.3 -> ../../devices/platform/cam0-avdd/regulator/regulator.3
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.30 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.30
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.31 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.31
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.32 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.32
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.33 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.33
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.34 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.34
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.35 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.35
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.36 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.36
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.37 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.37
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.38 -> ../../devices/platform/2ac40000.i2c/i2c-1/1-0023/rk806-regulator.3.auto/regulator/regulator.38
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.39 -> ../../devices/platform/vcc-3v3-sd-s3/regulator/regulator.39
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.4 -> ../../devices/platform/cam0-dvdd/regulator/regulator.4
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.5 -> ../../devices/platform/vdd-cam-5v-regulator/regulator/regulator.5
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.6 -> ../../devices/platform/cam-dovdd/regulator/regulator.6
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.7 -> ../../devices/platform/cam-avdd/regulator/regulator.7
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.8 -> ../../devices/platform/cam-dvdd/regulator/regulator.8
+lrwxrwxrwx 1 root root 0 Nov 28 15:25 regulator.9 -> ../../devices/platform/vcc5v-dcin/regulator/regulator.9
+
+STDERR
+
+EXIT 0

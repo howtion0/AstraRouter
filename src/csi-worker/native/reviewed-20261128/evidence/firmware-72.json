@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-11-28T07:11:12.344852+00:00",
+  "file": "/lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode",
+  "bytes": 1499284,
+  "sha256": "aab2f7dfddb0db3ecd096910e552ba53f07200179382c2725e29b6b00409cd4f",
+  "layoutSourceCommit": "1eb5e0460564d8092d039e1ea817a7be35900ffd",
+  "headerBytesDerivedFromStruct": 88,
+  "versionHeader": 72,
+  "buildHeader": 2808396460,
+  "fwVersionTLV36": [
+    {
+      "length": 12,
+      "u32": [
+        72,
+        2808396460,
+        0
+      ]
+    }
+  ],
+  "capability90": false,
+  "capability91": true,
+  "csiApiVersionsTLV48": [
+    {
+      "group": 8,
+      "cmd": 251,
+      "cmdVersion": 99,
+      "notificationVersion": 2
+    }
+  ],
+  "capabilityWords": {
+    "0": "0x9def037f",
+    "2": "0xdb91eedb",
+    "3": "0x3bc",
+    "1": "0xbf7ffaee"
+  },
+  "tlvCount": 177,
+  "fileFullyParsed": true,
+  "driverReloaded": false,
+  "rawCSICaptured": false
+}

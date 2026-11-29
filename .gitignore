@@ -6,7 +6,13 @@ dist/
 .runtime/
 .npm-cache/
 data/
+# De-identified CSI matrices/JSON are source data for the archived visualization.
+!src/csi-worker/visualization/data/
+!src/csi-worker/visualization/data/**
 logs/
+# Board evidence logs are archived; runtime/install logs above stay ignored.
+!docs/evidence/**/logs/
+!docs/evidence/**/logs/**
 /vendor/
 *.tar.gz
 *.tar.xz

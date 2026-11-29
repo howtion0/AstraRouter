@@ -1,0 +1,332 @@
+{
+  "inputFiles": 3,
+  "uniqueFileHashes": 3,
+  "uniquePayloadHashes": 3,
+  "ordering": "argument order only; independent windows, not a time axis",
+  "deviceAttribution": "unverified; no source MAC published",
+  "records": [
+    {
+      "inputIndex": 0,
+      "decoded": {
+        "format": "ASTRCSI1/IAX-20d21a7-uncalibrated",
+        "bytes": 704,
+        "sha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76",
+        "sampleCount": 1,
+        "headerBytes": 272,
+        "dataBytes": 416,
+        "shapeRxTxTone": [
+          2,
+          1,
+          52
+        ],
+        "complexPoints": 104,
+        "nonzeroDataBytes": 305,
+        "rateFlagsHex": "0xc100",
+        "rateType": "NOHT",
+        "bandwidthMHz": 20,
+        "rssiFromIaxHeader": [
+          -15,
+          -34
+        ],
+        "rawFields": {
+          "ftm": 2428079832,
+          "seqByte": 0,
+          "us": 48147383,
+          "customTimestamp": 0,
+          "customChannel": 0
+        },
+        "streams": [
+          {
+            "rxIndex": 0,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -137,
+            "realMax": 211,
+            "imagMin": -149,
+            "imagMax": 210,
+            "magnitudeMin": 99.72462083156798,
+            "magnitudeMax": 215.61539833694624,
+            "firstFourRealImag": [
+              [
+                45,
+                -149
+              ],
+              [
+                177,
+                -79
+              ],
+              [
+                158,
+                144
+              ],
+              [
+                14,
+                210
+              ]
+            ]
+          },
+          {
+            "rxIndex": 1,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -173,
+            "realMax": 178,
+            "imagMin": -202,
+            "imagMax": 131,
+            "magnitudeMin": 123.43419299367577,
+            "magnitudeMax": 202.12125073826354,
+            "firstFourRealImag": [
+              [
+                -173,
+                -29
+              ],
+              [
+                -101,
+                -167
+              ],
+              [
+                123,
+                -155
+              ],
+              [
+                178,
+                -2
+              ]
+            ]
+          }
+        ],
+        "limitations": [
+          "No antenna/phase/amplitude calibration or pilot interpolation",
+          "No wall-clock, frame continuity, FTM range or source-device attribution proven",
+          "One structurally valid event does not validate long-term capture quality"
+        ]
+      },
+      "payloadSha256": "c190b9582b28368c629fce8ea692ebe49e31e64615f641c4cc019cb5d453bc47",
+      "headerSha256": "c7a65a6a45da1996df3e0e3e345e57a9de3d3c4d9390bee83ad73dda6c54e4d8",
+      "sourceAddressAllZero": false,
+      "sourceAddressIaxInvalidSentinel": false
+    },
+    {
+      "inputIndex": 1,
+      "decoded": {
+        "format": "ASTRCSI1/IAX-20d21a7-uncalibrated",
+        "bytes": 704,
+        "sha256": "07d1dc2dfc945c95228bbb6a3af42b1387f0eb8681714ac96ca7fefd5e173027",
+        "sampleCount": 1,
+        "headerBytes": 272,
+        "dataBytes": 416,
+        "shapeRxTxTone": [
+          2,
+          1,
+          52
+        ],
+        "complexPoints": 104,
+        "nonzeroDataBytes": 318,
+        "rateFlagsHex": "0xc100",
+        "rateType": "NOHT",
+        "bandwidthMHz": 20,
+        "rssiFromIaxHeader": [
+          -11,
+          -36
+        ],
+        "rawFields": {
+          "ftm": 13291296,
+          "seqByte": 0,
+          "us": 27178630,
+          "customTimestamp": 0,
+          "customChannel": 0
+        },
+        "streams": [
+          {
+            "rxIndex": 0,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -127,
+            "realMax": 86,
+            "imagMin": -134,
+            "imagMax": 129,
+            "magnitudeMin": 20.615528128088304,
+            "magnitudeMax": 142.63590010933433,
+            "firstFourRealImag": [
+              [
+                70,
+                56
+              ],
+              [
+                -71,
+                108
+              ],
+              [
+                -98,
+                -102
+              ],
+              [
+                75,
+                -105
+              ]
+            ]
+          },
+          {
+            "rxIndex": 1,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -102,
+            "realMax": 120,
+            "imagMin": -118,
+            "imagMax": 115,
+            "magnitudeMin": 64.66065264130883,
+            "magnitudeMax": 125.54282137979854,
+            "firstFourRealImag": [
+              [
+                -102,
+                -38
+              ],
+              [
+                49,
+                -114
+              ],
+              [
+                89,
+                83
+              ],
+              [
+                -70,
+                68
+              ]
+            ]
+          }
+        ],
+        "limitations": [
+          "No antenna/phase/amplitude calibration or pilot interpolation",
+          "No wall-clock, frame continuity, FTM range or source-device attribution proven",
+          "One structurally valid event does not validate long-term capture quality"
+        ]
+      },
+      "payloadSha256": "929d03c150859a25d48ca6d95069f1621b9c6affbb08dabf83df4b75b0bd3f41",
+      "headerSha256": "1eec479118d97af1ef0f9a4664707a5af39c35b6fdfd0fc05bbcfbf41ff6946a",
+      "sourceAddressAllZero": false,
+      "sourceAddressIaxInvalidSentinel": false,
+      "comparisonToPreviousInput": {
+        "fileEqual": false,
+        "payloadEqual": false,
+        "sourceAddressEqual": true,
+        "equalComplexPointsAtSameIndex": 0,
+        "samePointCount": true
+      }
+    },
+    {
+      "inputIndex": 2,
+      "decoded": {
+        "format": "ASTRCSI1/IAX-20d21a7-uncalibrated",
+        "bytes": 704,
+        "sha256": "e45fb640c585ce5fb0e51c63383d86dc2266f3945a621c9b76f19425f21744c2",
+        "sampleCount": 1,
+        "headerBytes": 272,
+        "dataBytes": 416,
+        "shapeRxTxTone": [
+          2,
+          1,
+          52
+        ],
+        "complexPoints": 104,
+        "nonzeroDataBytes": 301,
+        "rateFlagsHex": "0xc100",
+        "rateType": "NOHT",
+        "bandwidthMHz": 20,
+        "rssiFromIaxHeader": [
+          -11,
+          -36
+        ],
+        "rawFields": {
+          "ftm": 752080796,
+          "seqByte": 0,
+          "us": 29483763,
+          "customTimestamp": 0,
+          "customChannel": 0
+        },
+        "streams": [
+          {
+            "rxIndex": 0,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -23,
+            "realMax": 146,
+            "imagMin": -75,
+            "imagMax": 105,
+            "magnitudeMin": 17.08800749063506,
+            "magnitudeMax": 146.05478424207814,
+            "firstFourRealImag": [
+              [
+                50,
+                -75
+              ],
+              [
+                118,
+                -57
+              ],
+              [
+                134,
+                54
+              ],
+              [
+                88,
+                97
+              ]
+            ]
+          },
+          {
+            "rxIndex": 1,
+            "txIndex": 0,
+            "nonzeroComplex": 52,
+            "zeroToneIndices": [],
+            "realMin": -126,
+            "realMax": 66,
+            "imagMin": -87,
+            "imagMax": 104,
+            "magnitudeMin": 59.033888572581766,
+            "magnitudeMax": 126.47924730958832,
+            "firstFourRealImag": [
+              [
+                -26,
+                104
+              ],
+              [
+                -100,
+                73
+              ],
+              [
+                -114,
+                -42
+              ],
+              [
+                -50,
+                -84
+              ]
+            ]
+          }
+        ],
+        "limitations": [
+          "No antenna/phase/amplitude calibration or pilot interpolation",
+          "No wall-clock, frame continuity, FTM range or source-device attribution proven",
+          "One structurally valid event does not validate long-term capture quality"
+        ]
+      },
+      "payloadSha256": "2233c8953439909c04235d3804e39a316d1da498d9c04b5a1d45fe0220cf4866",
+      "headerSha256": "4eb07f3cc20e87821b5b5deca817fee408509d3c0dffa5916e5c8e73710429d1",
+      "sourceAddressAllZero": false,
+      "sourceAddressIaxInvalidSentinel": false,
+      "comparisonToPreviousInput": {
+        "fileEqual": false,
+        "payloadEqual": false,
+        "sourceAddressEqual": true,
+        "equalComplexPointsAtSameIndex": 0,
+        "samePointCount": true
+      }
+    }
+  ]
+}

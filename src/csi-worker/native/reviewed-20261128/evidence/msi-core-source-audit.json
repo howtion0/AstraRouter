@@ -1,0 +1,14 @@
+{
+  "vendorCommit": "1eb5e0460564d8092d039e1ea817a7be35900ffd",
+  "nonMvmChangedCHeaders": [
+    "fw/file.h",
+    "fw/api/datapath.h",
+    "pcie/trans.c"
+  ],
+  "sharedAbiHeaders": {
+    "iwl-trans.h": "884387baa01176f43c073cb76b5529680b952ce4d9e3f99aa9fe6c1d221c1081",
+    "iwl-op-mode.h": "be5931b9c22b79bd20146840ce2cab3b484819e6740185eb29ef3ce754bcb636",
+    "iwl-modparams.h": "9ba8d3a6fd309702114ef2307825da2b3ac87d90b32ceb9f584c27aba759c996",
+    "fw/img.h": "f0e4e74db0c0d7a5e3b1f0bf91a3f121bb3c0db8df2bcc40ce7ca658ef5be13d"
+  }
+}

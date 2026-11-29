@@ -1,14 +1,39 @@
-# 预备交接：尚未启动
+# 交接：无CSI iwlwifi 基线已通过（编译通过、运行未验证）
 
-目录 /home/howtion/tasks/astrarouter-csi-20261128
-Pi unit astrarouter-csi-20261128.service；监控 astrarouter-csi-20261128-monitor.service；隔离构建容器 astrarouter-csi-build-20261128（第一次实际compile才创建）。
+## 一句话状态
 
-启动 `bash scripts/start.sh new`；恢复 `bash scripts/start.sh resume`（读取独立会话）；查看 `bash scripts/status.sh` 和 `tail -f logs/agent.jsonl logs/monitor.log`；停止 `bash scripts/stop.sh`。命令先cd任务目录。
+目标 headers + 厂商 iwlwifi 子树已就位并校验，`make` 基线 exit 0，产出 `iwlwifi.ko`/`iwldvm.ko`/`iwlmvm.ko`，vermagic 与目标一致，符号 0 未解析。按“最新范围优先”本轮结束退出；未做 CSI 移植、未加载、未改 AP。
 
-启动脚本使用systemd用户瞬态服务，Linger=yes已只读验证。执行中SSH断开可继续；本轮只准备，尚未做启动或断线推进验证，不承诺重启恢复。真正启动后须检查同MainPID、日志增长/新产物，不能仅看unit存在。
+## 已验证的工作构建入口（重要：用相对 M 路径）
 
-RAM上限分别Pi384MiB、监控32MiB、编译896MiB；Swap均0。构建docker memory-swap=896m代表RAM+swap总上限同RAM值，即swap0，需运行后查询memory.swap.max确认。Pi+监控CPUQuota及CPUAffinity；user cgroup未委派cpuset，不能称这两者拥有硬cpuset限制。重型编译Docker cpuset0,1+cpus2必须查询cpuset.cpus.effective，make -j1。
+在 `scripts/compile.sh` 容器内（工作目录 /task，headers 与源码已解包到 build/）：
 
-Pi BindsTo监控，监控退出时Pi停止，ExecStopPost清理编译容器。所有服务/容器都只影响本任务固定名。preflight要求启动前至少2848MiB可用（1536+1312），编译前至少2432MiB可用（1536+896），磁盘至少5GiB。监控每2秒采样，低于1.5GiB即终止本任务编译并设置阻碍；恢复连续30秒后解除；严重条件停止Pi。采样有延迟，不能宣称可数学保证其他进程突发内存下绝不越阈值。
+```sh
+make -C /task/build/headers/linux-headers-6.1.99-rk3576 \
+  M=../../src/drivers/net/wireless/intel/iwlwifi \
+  ARCH=arm64 CROSS_COMPILE=/opt/toolchain/bin/aarch64-none-linux-gnu- -j1 modules
+```
 
-日志 logs/agent.jsonl、agent.stderr.log、launcher.log、agent.exit、monitor.log、monitor.stderr.log、build.log、build-commands.log、build-exit.log、resource-limits.log。未包含凭据。
+绝对 M 路径会失败（iwlwifi 子 Makefile 用 `-I $(srctree)/$(src)/../`），详见 STATUS.md 与 logs/baseline-build-summary.log。
+
+## 目录布局
+
+- `inputs/`：三个原始包（headers tar、iwlwifi tar.gz、iax partial）+ manifest。
+- `build/headers/linux-headers-6.1.99-rk3576/`：目标 headers 工作副本（含 .config、Module.symvers、scripts、include、arch/arm64）。
+- `build/src/drivers/net/wireless/intel/iwlwifi/`：厂商 iwlwifi 子树工作副本（含编译产物 .ko）。
+- `artifacts/`：三个 .ko + SHA256SUMS.txt + verification-report.txt + undefined-symbols-check.txt。
+
+## 恢复/继续（CSI 阶段，需 Mac 先补 R1 完整 IAX）
+
+1. Mac 把完整 IAX tar.gz（commit `20d21a7f...`）放入 inputs/ 并给 SHA256。
+2. `bash scripts/start.sh resume` 恢复。
+3. 在 build/src 子树副本上逐组移植 CSI 数据路径（参照 reference/PORTING.md 表），生成独立 patch 放 patches/。
+4. 注意：stock `mvm/Makefile` 把 `vendor-cmd.o` 门控在 `CONFIG_IWLMEI`（目标未置位），IAX CSI vendor subcmd 在 `mvm/vendor-cmd.c`，移植需改此门控；同时需核实 `cfg80211_vendor_event_alloc_ucast`/`cfg80211_vendor_cmd_get_sender` 目标 API（已确认符号在 vmlinux 导出）。
+
+## 约束不变
+
+不装/卸/加载驱动、不 make install/modules_install/depmod、不改板网络/监管/固件/DT/启动、不重启、不跑 IAX setup/remake-csi-iwlwifi/update-firmware、不替换内置 cfg80211/mac80211、不监控注入/切 AP、不碰 NPU 与密钥。编译只经 `scripts/compile.sh`（-j1、896MiB/Swap0、只读挂 /opt/toolchain）。产物只标“编译通过、运行未验证”。
+
+## 停止方式
+
+`bash scripts/status.sh` 查状态；`bash scripts/stop.sh` 停止本任务服务并清理本任务编译容器与监控。退出时 ExecStopPost 会自动清理。

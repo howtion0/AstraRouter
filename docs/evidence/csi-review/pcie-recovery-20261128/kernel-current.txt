@@ -1,0 +1,91 @@
+2026-11-28T15:42:36+08:00
+ 15:42:36 up 17 min,  0 user,  load average: 0.35, 0.42, 0.29
+Linux lubancat 6.1.99-rk3576 #4 SMP Wed Aug 13 11:04:35 CST 2025 aarch64 GNU/Linux
+[    1.777900] ramoops: dmesg-0	0x18000@0x0000000040110000
+[    1.777916] ramoops: dmesg-1	0x18000@0x0000000040128000
+[    1.778160] ramoops: console	0x80000@0x0000000040140000
+[    1.778175] ramoops: pmsg	0x30000@0x00000000401c0000
+[    1.778432] printk: console [ramoops-1] enabled
+[    1.778440] pstore: Registered ramoops as persistent store backend
+[    1.778447] ramoops: using 0xe0000@0x40110000, ecc: 0
+[    2.524579] rk-pcie 2a200000.pcie: invalid prsnt-gpios property in node
+[    2.525122] rk-pcie 2a200000.pcie: can't get current limit.
+[    2.525348] rk-pcie 2a200000.pcie: max MSI vector is 32
+[    2.525393] rk-pcie 2a200000.pcie: host bridge /pcie@2a200000 ranges:
+[    2.525417] rk-pcie 2a200000.pcie:      err 0x0020000000..0x00200fffff -> 0x0020000000
+[    2.525448] rk-pcie 2a200000.pcie:       IO 0x0020100000..0x00201fffff -> 0x0020100000
+[    2.525465] rk-pcie 2a200000.pcie:      MEM 0x0020200000..0x0020ffffff -> 0x0020200000
+[    2.525479] rk-pcie 2a200000.pcie:      MEM 0x0900000000..0x097fffffff -> 0x0900000000
+[    2.525597] rk-pcie 2a200000.pcie: iATU unroll: enabled
+[    2.525609] rk-pcie 2a200000.pcie: iATU regions: 8 ob, 8 ib, align 64K, limit 8G
+[    2.555822] rk_gmac-dwmac 2a220000.ethernet: supply phy not found, using dummy regulator
+[    2.556434] rk_gmac-dwmac 2a220000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    2.727770] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.748795] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.769817] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.790841] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.799222] dw9714 3-000c: supply avdd not found, using dummy regulator
+[    2.811864] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.832882] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.853900] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.874918] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.895936] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    2.916952] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    3.057985] pstore: Using crash dump compression: deflate
+[    3.091115] mpp_rkvdec2 27b00100.rkvdec: no regulator, devfreq is disabled
+[    3.125094] rockchip-dmc dmc: reboot_rate = 1848000000
+[    3.148838] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.162148] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+[    4.829693] rk-pcie 2a200000.pcie: PCIe Link Fail, LTSSM is 0x3, hw_retries=0
+[    7.739776] rk_pcie_establish_link: 170 callbacks suppressed
+[    7.739787] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.760888] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.781503] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.802614] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.823756] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.844885] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.865574] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.886746] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.907933] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    7.929104] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[    8.159714] rk-pcie 2a200000.pcie: PCIe Link Fail, LTSSM is 0x3, hw_retries=1
+[    9.189459] rk-pcie 2a200000.pcie: failed to initialize host
+[  595.352306] rk-pcie 2a200000.pcie: invalid prsnt-gpios property in node
+[  595.353403] rk-pcie 2a200000.pcie: can't get current limit.
+[  595.354053] rk-pcie 2a200000.pcie: max MSI vector is 32
+[  595.354164] rk-pcie 2a200000.pcie: host bridge /pcie@2a200000 ranges:
+[  595.354213] rk-pcie 2a200000.pcie:      err 0x0020000000..0x00200fffff -> 0x0020000000
+[  595.354248] rk-pcie 2a200000.pcie:       IO 0x0020100000..0x00201fffff -> 0x0020100000
+[  595.354280] rk-pcie 2a200000.pcie:      MEM 0x0020200000..0x0020ffffff -> 0x0020200000
+[  595.354306] rk-pcie 2a200000.pcie:      MEM 0x0900000000..0x097fffffff -> 0x0900000000
+[  595.354481] rk-pcie 2a200000.pcie: iATU unroll: enabled
+[  595.354503] rk-pcie 2a200000.pcie: iATU regions: 8 ob, 8 ib, align 64K, limit 8G
+[  595.556882] rk_pcie_establish_link: 10 callbacks suppressed
+[  595.556914] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.577326] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.598570] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.619703] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.640877] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.662012] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.683278] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.704546] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.725767] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  595.746960] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  597.662204] rk-pcie 2a200000.pcie: PCIe Link Fail, LTSSM is 0x3, hw_retries=0
+[  600.560530] rk_pcie_establish_link: 170 callbacks suppressed
+[  600.560571] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.581048] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.602278] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.623487] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.644742] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.665162] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.686255] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.707483] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.728771] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.749100] rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+[  600.978185] rk-pcie 2a200000.pcie: PCIe Link Fail, LTSSM is 0x3, hw_retries=1
+[  602.005092] rk-pcie 2a200000.pcie: failed to initialize host
+
+STDERR
+
+EXIT 0

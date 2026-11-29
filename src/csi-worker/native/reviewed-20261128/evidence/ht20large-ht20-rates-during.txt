@@ -1,0 +1,40 @@
+rate_snapshot=0 date=2026-11-28T19:33:30+08:00
+	tx bitrate:	26.0 MBit/s MCS 3
+	rx bitrate:	104.0 MBit/s MCS 13
+	authorized:	yes
+rate_snapshot=1 date=2026-11-28T19:33:31+08:00
+	tx bitrate:	26.0 MBit/s MCS 3
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=2 date=2026-11-28T19:33:32+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	117.0 MBit/s MCS 14
+	authorized:	yes
+rate_snapshot=3 date=2026-11-28T19:33:33+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=4 date=2026-11-28T19:33:34+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=5 date=2026-11-28T19:33:35+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=6 date=2026-11-28T19:33:36+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=7 date=2026-11-28T19:33:37+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=8 date=2026-11-28T19:33:38+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes
+rate_snapshot=9 date=2026-11-28T19:33:39+08:00
+	tx bitrate:	65.0 MBit/s MCS 7
+	rx bitrate:	6.0 MBit/s
+	authorized:	yes

@@ -1,0 +1,941 @@
+--- a/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h
+@@ -139,12 +139,14 @@
+ 	IWL_CHANNEL_ESTIMATION_ENABLE	= BIT(0),
+ 	IWL_CHANNEL_ESTIMATION_TIMER	= BIT(1),
+ 	IWL_CHANNEL_ESTIMATION_COUNTER	= BIT(2),
+-};
+-
+-/**
+- * struct iwl_channel_estimation_cfg - channel estimation reporting config
+- */
+-struct iwl_channel_estimation_cfg {
++	/* starting from v2: */
++	IWL_CHANNEL_ESTIMATION_INTERVAL	= BIT(3),
++};
++
++/**
++ * struct iwl_channel_estimation_cfg_v1 - channel estimation reporting config
++ */
++struct iwl_channel_estimation_cfg_v1 {
+ 	/**
+ 	 * @flags: flags, see &enum iwl_channel_estimation_flags
+ 	 */
+@@ -183,6 +185,64 @@
+ 	 */
+ 	__le64 frame_types;
+ } __packed; /* CHEST_COLLECTOR_FILTER_CMD_API_S_VER_1 */
++
++/* CHEST_MAX_MAC_ADDR_FILTERED_IN_API_D_VER_1 */
++#define IWL_NUM_CHANNEL_ESTIMATION_FILTER_ADDRS 20
++
++/**
++ * struct iwl_channel_estimation_cfg - channel estimation reporting config
++ */
++struct iwl_channel_estimation_cfg {
++	/**
++	 * @flags: flags, see &enum iwl_channel_estimation_flags
++	 */
++	__le32 flags;
++	/**
++	 * @timer: if enabled via flags, automatically disable after this many
++	 *	microseconds
++	 */
++	__le32 timer;
++	/**
++	 * @count: if enabled via flags, automatically disable after this many
++	 *	frames with channel estimation matrix were captured
++	 */
++	__le32 count;
++	/**
++	 * @rate_n_flags_mask: only try to record the channel estimation matrix
++	 *	if the rate_n_flags value for the received frame (let's call
++	 *	that rx_rnf) matches the mask/value given here like this:
++	 *	(rx_rnf & rate_n_flags_mask) == rate_n_flags_val.
++	 */
++	__le32 rate_n_flags_mask;
++	/**
++	 * @rate_n_flags_val: see @rate_n_flags_mask
++	 */
++	__le32 rate_n_flags_val;
++	/**
++	 * @min_time_between_collection: minimum time between collecting data
++	 */
++	__le32 min_time_between_collection;
++	/**
++	 * @frame_types: bitmap of frame types to capture, the received frame's
++	 *	subtype|type takes 6 bits in the frame and the corresponding bit
++	 *	in this field must be set to 1 to capture channel estimation for
++	 *	that frame type. Set to all-ones to enable capturing for all
++	 *	frame types.
++	 */
++	__le64 frame_types;
++	/**
++	 * @num_filter_addrs: number of MAC address filters configured, if 0
++	 *	no filters are applied
++	 */
++	__le32 num_filter_addrs;
++	/**
++	 * @filter_addrs: MAC address filters, used length in @num_filter_addrs
++	 */
++	struct {
++		u8 addr[ETH_ALEN];
++		__le16 reserved;
++	} filter_addrs[IWL_NUM_CHANNEL_ESTIMATION_FILTER_ADDRS];
++} __packed; /* CHEST_COLLECTOR_FILTER_CMD_API_S_VER_2 */
+ 
+ enum iwl_datapath_monitor_notif_type {
+ 	IWL_DP_MON_NOTIF_TYPE_EXT_CCA,
+--- a/drivers/net/wireless/intel/iwlwifi/fw/file.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/file.h
+@@ -359,6 +359,9 @@
+  *	capability.
+  * @IWL_UCODE_TLV_CAPA_CSI_REPORTING: firmware is capable of being configured
+  *	to report the CSI information with (certain) RX frames
++ * @IWL_UCODE_TLV_CAPA_CSI_REPORTING_V2: firmware is capable of being configured
++ *	to report the CSI information with (certain) RX frames, with the new CSI
++ *	filter API
+  * @IWL_UCODE_TLV_CAPA_FTM_CALIBRATED: has FTM calibrated and thus supports both
+  *	initiator and responder
+  * @IWL_UCODE_TLV_CAPA_MLME_OFFLOAD: supports MLME offload
+@@ -441,6 +444,7 @@
+ 	IWL_UCODE_TLV_CAPA_LED_CMD_SUPPORT		= (__force iwl_ucode_tlv_capa_t)88,
+ 	IWL_UCODE_TLV_CAPA_MCC_UPDATE_11AX_SUPPORT	= (__force iwl_ucode_tlv_capa_t)89,
+ 	IWL_UCODE_TLV_CAPA_CSI_REPORTING		= (__force iwl_ucode_tlv_capa_t)90,
++	IWL_UCODE_TLV_CAPA_CSI_REPORTING_V2		= (__force iwl_ucode_tlv_capa_t)91,
+ 	IWL_UCODE_TLV_CAPA_DBG_SUSPEND_RESUME_CMD_SUPP	= (__force iwl_ucode_tlv_capa_t)92,
+ 	IWL_UCODE_TLV_CAPA_DBG_BUF_ALLOC_CMD_SUPP	= (__force iwl_ucode_tlv_capa_t)93,
+ 
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/Makefile
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/Makefile
+@@ -12,4 +12,8 @@
+ iwlmvm-$(CONFIG_PM) += d3.o
+ iwlmvm-$(CONFIG_IWLMEI) += vendor-cmd.o
+ 
++# Narrow CSI data path (independent of CONFIG_IWLMEI). Runtime-gated on
++# firmware capability 90/91; see csi.c and PATCH-PLAN.md.
++iwlmvm-y += csi.o csi-control.o
++
+ ccflags-y += -I $(srctree)/$(src)/../
+--- /dev/null
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/csi-control.c
+@@ -0,0 +1,193 @@
++// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/* CSI-only control plane, independent of MAC80211_DEBUGFS/IWLWIFI_DEBUGFS. */
++#include <linux/debugfs.h>
++#include <linux/etherdevice.h>
++#include <linux/module.h>
++#include <linux/uaccess.h>
++#include "mvm.h"
++static struct dentry *csi_root;
++static const char * const csi_fields[] = {
++ "enabled", "count", "timeout", "frame_types", "interval", "addresses",
++ "rate_n_flags_val", "rate_n_flags_mask", "protocol_version", "stats",
++};
++static ssize_t csi_read(struct file *file, char __user *user, size_t count, loff_t *pos)
++{
++ struct iwl_mvm *mvm = file->private_data;
++ const char *name = file->f_path.dentry->d_name.name;
++ char buf[512];
++ int len = 0, i;
++ mutex_lock(&mvm->mutex);
++ if (mvm->csi_shutting_down) {
++  mutex_unlock(&mvm->mutex);
++  return -ENODEV;
++ }
++ if (!strcmp(name, "stats"))
++  len = scnprintf(buf, sizeof(buf), "headers=%llu chunks=%llu invalid=%llu identity_mismatch=%llu expired=%llu sent=%llu no_subscriber=%llu\n",
++   mvm->csi_headers, mvm->csi_chunks, mvm->csi_invalid, mvm->csi_identity_mismatch,
++   mvm->csi_expired, mvm->csi_sent, mvm->csi_no_subscriber);
++ else if (!strcmp(name, "enabled"))
++  len = scnprintf(buf, sizeof(buf), "%u\n", !!(mvm->csi_cfg.flags & IWL_CHANNEL_ESTIMATION_ENABLE));
++ else if (!strcmp(name, "count"))
++  len = scnprintf(buf, sizeof(buf), "%u\n", mvm->csi_cfg.count);
++ else if (!strcmp(name, "timeout"))
++  len = scnprintf(buf, sizeof(buf), "%u\n", mvm->csi_cfg.timer);
++ else if (!strcmp(name, "frame_types"))
++  len = scnprintf(buf, sizeof(buf), "0x%llx\n", mvm->csi_cfg.frame_types);
++ else if (!strcmp(name, "interval"))
++  len = scnprintf(buf, sizeof(buf), "%u\n", mvm->csi_cfg.interval);
++ else if (!strcmp(name, "rate_n_flags_val"))
++  len = scnprintf(buf, sizeof(buf), "0x%x\n", mvm->csi_cfg.rate_n_flags_val);
++ else if (!strcmp(name, "rate_n_flags_mask"))
++  len = scnprintf(buf, sizeof(buf), "0x%x\n", mvm->csi_cfg.rate_n_flags_mask);
++ else if (!strcmp(name, "protocol_version"))
++  len = scnprintf(buf, sizeof(buf), "%d\n", iwl_mvm_csi_chunk_ver(mvm));
++ else if (!strcmp(name, "addresses"))
++  for (i = 0; i < mvm->csi_cfg.num_filter_addrs; i++)
++   len += scnprintf(buf + len, sizeof(buf) - len, "%pM\n", mvm->csi_cfg.filter_addrs[i].addr);
++ mutex_unlock(&mvm->mutex);
++ return simple_read_from_buffer(user, count, pos, buf, len);
++}
++static ssize_t csi_write(struct file *file, const char __user *user, size_t count, loff_t *pos)
++{
++ struct iwl_mvm *mvm = file->private_data;
++ const char *name = file->f_path.dentry->d_name.name;
++ char buf[512], *text;
++ u64 value;
++ u32 old_flags;
++ int ret = 0;
++ bool enable;
++ if (!iwl_csi_write_size_valid(count, sizeof(buf)))
++  return -EINVAL;
++ if (copy_from_user(buf, user, count))
++  return -EFAULT;
++ if (memchr(buf, '\0', count))
++  return -EINVAL;
++ buf[count] = '\0';
++ text = strim(buf);
++ mutex_lock(&mvm->mutex);
++ if (mvm->csi_shutting_down || !iwl_mvm_csi_chunk_ver(mvm)) {
++  ret = -ENODEV;
++  goto out;
++ }
++ if (!strcmp(name, "enabled")) {
++  ret = kstrtobool(text, &enable);
++  if (ret)
++   goto out;
++  if (enable && !iwl_mvm_firmware_running(mvm)) {
++   ret = -EHOSTDOWN;
++   goto out;
++  }
++  if (enable && (mvm->csi_cfg.rate_n_flags_val & ~mvm->csi_cfg.rate_n_flags_mask)) {
++   ret = -EINVAL;
++   goto out;
++  }
++  old_flags = mvm->csi_cfg.flags;
++  mvm->csi_cfg.flags &= ~IWL_CHANNEL_ESTIMATION_ENABLE;
++  if (enable)
++   mvm->csi_cfg.flags |= IWL_CHANNEL_ESTIMATION_ENABLE;
++  if (iwl_mvm_firmware_running(mvm))
++   ret = iwl_mvm_send_csi_cmd(mvm);
++  if (ret)
++   mvm->csi_cfg.flags = old_flags;
++  else
++   iwl_mvm_csi_reset(mvm);
++  goto out;
++ }
++ /* Reconfiguration is staged only while disabled, all fields under one mutex. */
++ if (mvm->csi_cfg.flags & IWL_CHANNEL_ESTIMATION_ENABLE) {
++  ret = -EBUSY;
++  goto out;
++ }
++ if (!strcmp(name, "addresses")) {
++  struct { u8 addr[ETH_ALEN] __aligned(2); } addresses[IWL_NUM_CHANNEL_ESTIMATION_FILTER_ADDRS];
++  unsigned int n = 0;
++  char *entry, *cursor = text;
++  if (iwl_mvm_csi_config_ver(mvm) < 2) { ret = -EOPNOTSUPP; goto out; }
++  while ((entry = strsep(&cursor, " \t\n"))) {
++   if (!*entry)
++    continue;
++   if (n == ARRAY_SIZE(addresses) || strlen(entry) != 17 || !mac_pton(entry, addresses[n].addr)) {
++    ret = -EINVAL;
++    goto out;
++   }
++   n++;
++  }
++  memset(mvm->csi_cfg.filter_addrs, 0, sizeof(mvm->csi_cfg.filter_addrs));
++  memcpy(mvm->csi_cfg.filter_addrs, addresses, n * sizeof(addresses[0]));
++  mvm->csi_cfg.num_filter_addrs = n;
++  goto out;
++ }
++ ret = kstrtou64(text, 0, &value);
++ if (ret)
++  goto out;
++ if (!strcmp(name, "frame_types")) {
++  if (!value) { ret = -ERANGE; goto out; }
++  mvm->csi_cfg.frame_types = value;
++ } else if (value > U32_MAX) {
++  ret = -ERANGE;
++ } else if (!strcmp(name, "count")) {
++  if (!value || value > 1024) { ret = -ERANGE; goto out; }
++  mvm->csi_cfg.count = value;
++  mvm->csi_cfg.flags |= IWL_CHANNEL_ESTIMATION_COUNTER;
++ } else if (!strcmp(name, "timeout")) {
++  if (value < 1000 || value > 10000000) { ret = -ERANGE; goto out; }
++  mvm->csi_cfg.timer = value;
++  mvm->csi_cfg.flags |= IWL_CHANNEL_ESTIMATION_TIMER;
++ } else if (!strcmp(name, "interval")) {
++  if (iwl_mvm_csi_config_ver(mvm) < 2) { ret = -EOPNOTSUPP; goto out; }
++  mvm->csi_cfg.interval = value;
++  if (value) mvm->csi_cfg.flags |= IWL_CHANNEL_ESTIMATION_INTERVAL;
++  else mvm->csi_cfg.flags &= ~IWL_CHANNEL_ESTIMATION_INTERVAL;
++ } else if (!strcmp(name, "rate_n_flags_val")) {
++  mvm->csi_cfg.rate_n_flags_val = value;
++ } else if (!strcmp(name, "rate_n_flags_mask")) {
++  mvm->csi_cfg.rate_n_flags_mask = value;
++ } else {
++  ret = -EPERM;
++ }
++out:
++ mutex_unlock(&mvm->mutex);
++ return ret ? ret : count;
++}
++static const struct file_operations csi_fops = {
++ .owner = THIS_MODULE, .open = simple_open,
++ .read = csi_read, .write = csi_write, .llseek = default_llseek,
++};
++int iwl_mvm_csi_control_module_init(void)
++{
++ csi_root = debugfs_create_dir("iwl-csi", NULL);
++ return IS_ERR(csi_root) ? PTR_ERR(csi_root) : (csi_root ? 0 : -ENOMEM);
++}
++void iwl_mvm_csi_control_module_exit(void)
++{
++ debugfs_remove_recursive(csi_root);
++ csi_root = NULL;
++}
++void iwl_mvm_csi_control_register(struct iwl_mvm *mvm)
++{
++ unsigned int i;
++ if (!iwl_mvm_csi_chunk_ver(mvm))
++  return;
++ mvm->csi_debugfs = debugfs_create_dir(wiphy_name(mvm->hw->wiphy), csi_root);
++ if (IS_ERR_OR_NULL(mvm->csi_debugfs)) {
++  mvm->csi_debugfs = NULL;
++  IWL_ERR(mvm, "CSI control directory unavailable\n");
++  return;
++ }
++ for (i = 0; i < ARRAY_SIZE(csi_fields); i++) {
++  struct dentry *entry = debugfs_create_file(csi_fields[i],
++   (!strcmp(csi_fields[i], "protocol_version") || !strcmp(csi_fields[i], "stats")) ? 0400 : 0600,
++   mvm->csi_debugfs, mvm, &csi_fops);
++  if (IS_ERR_OR_NULL(entry)) {
++   debugfs_remove_recursive(mvm->csi_debugfs);
++   mvm->csi_debugfs = NULL;
++   IWL_ERR(mvm, "CSI control files unavailable\n");
++   return;
++  }
++ }
++}
++void iwl_mvm_csi_control_remove(struct iwl_mvm *mvm)
++{
++ debugfs_remove_recursive(mvm->csi_debugfs);
++ mvm->csi_debugfs = NULL;
++}
+--- /dev/null
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/csi-reassembly.h
+@@ -0,0 +1,55 @@
++/* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
++#ifndef IWL_CSI_REASSEMBLY_H
++#define IWL_CSI_REASSEMBLY_H
++#ifdef __KERNEL__
++#include <linux/types.h>
++#else
++#include <stdbool.h>
++#include <stdint.h>
++typedef uint32_t u32;
++#endif
++/* Each NLA has a u16 length including its header. Keep well below 65535. */
++#define IWL_CSI_MAX_CHUNKS 16
++#define IWL_CSI_MAX_HEADER_BYTES 4096U
++#define IWL_CSI_MAX_DATA_BYTES 60000U
++#define IWL_CSI_PARTIAL_TIMEOUT_MS 1000
++struct iwl_csi_reassembly {
++ u32 expected, next, bytes, header_bytes, token, seq;
++ bool active;
++};
++static inline void iwl_csi_reassembly_reset(struct iwl_csi_reassembly *s)
++{
++ s->expected = 0; s->next = 0; s->bytes = 0;
++ s->header_bytes = 0; s->token = 0; s->seq = 0; s->active = false;
++}
++static inline bool iwl_csi_write_size_valid(unsigned long count, unsigned long capacity)
++{
++ return count > 0 && count < capacity;
++}
++static inline bool iwl_csi_reassembly_begin(struct iwl_csi_reassembly *s, u32 header_bytes)
++{
++ iwl_csi_reassembly_reset(s);
++ if (!header_bytes || header_bytes > IWL_CSI_MAX_HEADER_BYTES)
++  return false;
++ s->active = true; s->next = 1; s->header_bytes = header_bytes;
++ return true;
++}
++/* -1 malformed => discard entire collection, 0 more expected, 1 complete. */
++static inline int iwl_csi_reassembly_add(struct iwl_csi_reassembly *s,
++ u32 num, u32 idx, u32 size, u32 available, u32 token, u32 seq)
++{
++ if (!s->active || !num || num > IWL_CSI_MAX_CHUNKS || !idx ||
++     idx > num || idx != s->next || (s->expected && num != s->expected) ||
++     (s->expected && (token != s->token || seq != s->seq)) ||
++     !size || size > available || s->bytes > IWL_CSI_MAX_DATA_BYTES ||
++     size > IWL_CSI_MAX_DATA_BYTES - s->bytes) {
++  iwl_csi_reassembly_reset(s);
++  return -1;
++ }
++ /* Conservative identity equality: field semantics still need real-sample validation.
++  * This rejects observable mismatches; it does not prove header/chunk association. */
++ s->token = token; s->seq = seq;
++ s->expected = num; s->next++; s->bytes += size;
++ return idx == num ? 1 : 0;
++}
++#endif
+--- /dev/null
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/csi.c
+@@ -0,0 +1,374 @@
++// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/* Narrow IAX CSI ABI port; unchanged Intel regulatory and AP paths. */
++#include <linux/nl80211-vnd-intel.h>
++#include <linux/capability.h>
++#include <linux/mm.h>
++#include <linux/etherdevice.h>
++#include <net/netlink.h>
++#include <net/net_namespace.h>
++#include <net/cfg80211.h>
++#include "mvm.h"
++#include "fw/api/datapath.h"
++#include "fw/api/location.h"
++#include "fw/api/commands.h"
++#define IWL_MVM_VENDOR_CMD_CSI_EVENT 0x24
++#define IWL_MVM_VENDOR_ATTR_CSI_HDR 0x4d
++#define IWL_MVM_VENDOR_ATTR_CSI_DATA 0x4e
++static LIST_HEAD(csi_device_list);
++static DEFINE_SPINLOCK(csi_device_list_lock);
++
++static int iwl_mvm_csi_netlink_notifier(struct notifier_block *nb,
++ unsigned long state, void *arg)
++{
++ struct netlink_notify *notify = arg;
++ struct iwl_mvm *mvm;
++ if (state != NETLINK_URELEASE || notify->protocol != NETLINK_GENERIC ||
++     !net_eq(notify->net, &init_net))
++  return NOTIFY_DONE;
++ spin_lock_bh(&csi_device_list_lock);
++ list_for_each_entry(mvm, &csi_device_list, csi_list) {
++  if (net_eq(notify->net, wiphy_net(mvm->hw->wiphy)) &&
++      mvm->csi_portid == notify->portid)
++   mvm->csi_portid = 0;
++ }
++ spin_unlock_bh(&csi_device_list_lock);
++ return NOTIFY_OK;
++}
++static struct notifier_block csi_notifier = {
++ .notifier_call = iwl_mvm_csi_netlink_notifier,
++};
++int iwl_mvm_csi_module_init(void)
++{
++ int ret = iwl_mvm_csi_control_module_init();
++ if (ret)
++  return ret;
++ ret = netlink_register_notifier(&csi_notifier);
++ if (ret)
++  iwl_mvm_csi_control_module_exit();
++ return ret;
++}
++void iwl_mvm_csi_module_exit(void)
++{
++ netlink_unregister_notifier(&csi_notifier);
++ iwl_mvm_csi_control_module_exit();
++}
++int iwl_mvm_csi_config_ver(struct iwl_mvm *mvm)
++{
++ int version;
++ if (fw_has_capa(&mvm->fw->ucode_capa, IWL_UCODE_TLV_CAPA_CSI_REPORTING_V2))
++  version = 2;
++ else if (fw_has_capa(&mvm->fw->ucode_capa, IWL_UCODE_TLV_CAPA_CSI_REPORTING))
++  version = 1;
++ else
++  return 0;
++ /* IAX selects command layout by capability. Reject an explicit conflict. */
++ return iwl_fw_lookup_cmd_ver(mvm->fw,
++  WIDE_ID(DATA_PATH_GROUP, CHEST_COLLECTOR_FILTER_CONFIG_CMD), version) == version ? version : 0;
++}
++int iwl_mvm_csi_chunk_ver(struct iwl_mvm *mvm)
++{
++ int version;
++ if (!iwl_mvm_csi_config_ver(mvm))
++  return 0;
++ /* Notification and command versions are independent. IAX defaults this to 1. */
++ version = iwl_fw_lookup_notif_ver(mvm->fw, LOCATION_GROUP, CSI_CHUNKS_NOTIFICATION, 1);
++ return version == 1 || version == 2 ? version : 0;
++}
++static int iwl_mvm_vendor_csi_register(struct wiphy *wiphy,
++ struct wireless_dev *wdev, const void *data, int data_len)
++{
++ struct iwl_mvm *mvm = IWL_MAC80211_GET_MVM(wiphy_to_ieee80211_hw(wiphy));
++ unsigned int portid;
++ int ret = 0;
++ /* This experimental ABI is deliberately restricted to the initial netns. */
++ if (!net_eq(wiphy_net(wiphy), &init_net))
++  return -EOPNOTSUPP;
++ if (!ns_capable(wiphy_net(wiphy)->user_ns, CAP_NET_ADMIN))
++  return -EPERM;
++ if (!iwl_mvm_csi_chunk_ver(mvm))
++  return -EOPNOTSUPP;
++ if (data_len)
++  return -EINVAL;
++ portid = cfg80211_vendor_cmd_get_sender(wiphy);
++ if (!portid)
++  return -EINVAL;
++ spin_lock_bh(&csi_device_list_lock);
++ if (mvm->csi_shutting_down || list_empty(&mvm->csi_list))
++  ret = -ENODEV;
++ else if (mvm->csi_portid && mvm->csi_portid != portid)
++  ret = -EBUSY;
++ else
++  mvm->csi_portid = portid;
++ spin_unlock_bh(&csi_device_list_lock);
++ return ret;
++}
++static const struct wiphy_vendor_command csi_commands[] = {
++ { .info = { .vendor_id = INTEL_OUI, .subcmd = IWL_MVM_VENDOR_CMD_CSI_EVENT },
++   .doit = iwl_mvm_vendor_csi_register, .policy = VENDOR_CMD_RAW_DATA },
++};
++static const struct nl80211_vendor_cmd_info csi_events[] = {
++ { .vendor_id = INTEL_OUI, .subcmd = IWL_MVM_VENDOR_CMD_CSI_EVENT },
++};
++/* Command table is set before wiphy registration; list insertion is later. */
++void iwl_mvm_csi_vendor_cmds_register(struct iwl_mvm *mvm)
++{
++ mvm->hw->wiphy->vendor_commands = csi_commands;
++ mvm->hw->wiphy->n_vendor_commands = ARRAY_SIZE(csi_commands);
++ mvm->hw->wiphy->vendor_events = csi_events;
++ mvm->hw->wiphy->n_vendor_events = ARRAY_SIZE(csi_events);
++}
++static void iwl_mvm_csi_free_pages(struct iwl_mvm *mvm)
++{
++ unsigned int i;
++ for (i = 0; i < ARRAY_SIZE(mvm->csi_data_entries); i++) {
++  struct iwl_csi_data_buffer *b = &mvm->csi_data_entries[i];
++  if (b->page)
++   __free_pages(b->page, b->page_order);
++  memset(b, 0, sizeof(*b));
++ }
++ iwl_csi_reassembly_reset(&mvm->csi_reassembly);
++}
++void iwl_mvm_csi_reset(struct iwl_mvm *mvm)
++{
++ lockdep_assert_held(&mvm->mutex);
++ cancel_delayed_work(&mvm->csi_expiry);
++ iwl_mvm_csi_free_pages(mvm);
++}
++static void iwl_mvm_csi_expire(struct work_struct *work)
++{
++ struct iwl_mvm *mvm = container_of(to_delayed_work(work), struct iwl_mvm, csi_expiry);
++ mutex_lock(&mvm->mutex);
++ if (mvm->csi_reassembly.active && !mvm->csi_shutting_down) {
++  if (time_after_eq(jiffies, mvm->csi_deadline)) {
++   mvm->csi_expired++;
++   iwl_mvm_csi_free_pages(mvm);
++  }
++  else
++   mod_delayed_work(system_wq, &mvm->csi_expiry, mvm->csi_deadline - jiffies);
++ }
++ mutex_unlock(&mvm->mutex);
++}
++/* Called immediately after the device mutex initialization. */
++void iwl_mvm_csi_init(struct iwl_mvm *mvm)
++{
++ INIT_LIST_HEAD(&mvm->csi_list);
++ INIT_DELAYED_WORK(&mvm->csi_expiry, iwl_mvm_csi_expire);
++ mvm->csi_initialized = true;
++ mvm->csi_cfg.flags = IWL_CHANNEL_ESTIMATION_TIMER | IWL_CHANNEL_ESTIMATION_COUNTER;
++ mvm->csi_cfg.timer = 2000000;
++ mvm->csi_cfg.count = 16;
++ mvm->csi_cfg.frame_types = U64_MAX;
++}
++/* Called only after successful ieee80211_register_hw. */
++void iwl_mvm_csi_device_register(struct iwl_mvm *mvm)
++{
++ spin_lock_bh(&csi_device_list_lock);
++ if (list_empty(&mvm->csi_list))
++  list_add_tail(&mvm->csi_list, &csi_device_list);
++ spin_unlock_bh(&csi_device_list_lock);
++ iwl_mvm_csi_control_register(mvm);
++}
++void iwl_mvm_csi_free(struct iwl_mvm *mvm)
++{
++ if (!mvm->csi_initialized)
++  return;
++ /* Remove protected debugfs operations before releasing the device. */
++ iwl_mvm_csi_control_remove(mvm);
++ mutex_lock(&mvm->mutex);
++ mvm->csi_cfg.flags &= ~IWL_CHANNEL_ESTIMATION_ENABLE;
++ spin_lock_bh(&csi_device_list_lock);
++ mvm->csi_shutting_down = true;
++ mvm->csi_portid = 0;
++ if (!list_empty(&mvm->csi_list))
++  list_del_init(&mvm->csi_list);
++ spin_unlock_bh(&csi_device_list_lock);
++ mutex_unlock(&mvm->mutex);
++ cancel_delayed_work_sync(&mvm->csi_expiry);
++ mutex_lock(&mvm->mutex);
++ iwl_mvm_csi_free_pages(mvm);
++ mutex_unlock(&mvm->mutex);
++ mvm->csi_initialized = false;
++}
++void iwl_mvm_csi_restart(struct iwl_mvm *mvm)
++{
++ lockdep_assert_held(&mvm->mutex);
++ /* Firmware recovery is fail-closed: a new explicit enable is required. */
++ mvm->csi_cfg.flags &= ~IWL_CHANNEL_ESTIMATION_ENABLE;
++ iwl_mvm_csi_reset(mvm);
++}
++static bool iwl_mvm_csi_packet_valid(struct iwl_rx_cmd_buffer *rxb)
++{
++ size_t bytes, remaining;
++ struct iwl_rx_packet *pkt;
++ if (!rxb->_page || rxb->_offset < 0 || rxb->_rx_page_order >= MAX_ORDER)
++  return false;
++ bytes = PAGE_SIZE << rxb->_rx_page_order;
++ if ((size_t)rxb->_offset > bytes)
++  return false;
++ remaining = bytes - rxb->_offset;
++ if (remaining < sizeof(*pkt))
++  return false;
++ pkt = rxb_addr(rxb);
++ return iwl_rx_packet_len(pkt) >= sizeof(pkt->hdr) &&
++        iwl_rx_packet_len(pkt) <= remaining - sizeof(pkt->len_n_flags);
++}
++static void iwl_mvm_csi_steal(struct iwl_mvm *mvm, unsigned int idx,
++ struct iwl_rx_cmd_buffer *rxb)
++{
++ mvm->csi_data_entries[idx].page = rxb_steal_page(rxb);
++ mvm->csi_data_entries[idx].page_order = rxb->_rx_page_order;
++ mvm->csi_data_entries[idx].offset = rxb->_offset;
++}
++void iwl_mvm_rx_csi_header(struct iwl_mvm *mvm, struct iwl_rx_cmd_buffer *rxb)
++{
++ u32 len;
++ lockdep_assert_held(&mvm->mutex);
++ if (!(mvm->csi_cfg.flags & IWL_CHANNEL_ESTIMATION_ENABLE) ||
++     !iwl_mvm_csi_chunk_ver(mvm) || mvm->csi_shutting_down)
++  return;
++ mvm->csi_headers++;
++ iwl_mvm_csi_reset(mvm);
++ if (!iwl_mvm_csi_packet_valid(rxb))
++  return;
++ len = iwl_rx_packet_payload_len(rxb_addr(rxb));
++ if (!iwl_csi_reassembly_begin(&mvm->csi_reassembly, len))
++  return;
++ iwl_mvm_csi_steal(mvm, 0, rxb);
++ mvm->csi_deadline = jiffies + msecs_to_jiffies(IWL_CSI_PARTIAL_TIMEOUT_MS);
++ mod_delayed_work(system_wq, &mvm->csi_expiry, msecs_to_jiffies(IWL_CSI_PARTIAL_TIMEOUT_MS));
++}
++static void iwl_mvm_csi_complete(struct iwl_mvm *mvm)
++{
++ struct iwl_csi_reassembly *s = &mvm->csi_reassembly;
++ struct iwl_rx_packet *hdr;
++ struct sk_buff *msg;
++ struct nlattr *attr;
++ unsigned int i, portid, total = 0;
++ u8 *pos;
++ if (!s->active || !s->expected || s->next != s->expected + 1 ||
++     !s->bytes || !mvm->csi_data_entries[0].page)
++  goto done;
++ spin_lock_bh(&csi_device_list_lock);
++ portid = mvm->csi_portid;
++ spin_unlock_bh(&csi_device_list_lock);
++ if (!portid || !net_eq(wiphy_net(mvm->hw->wiphy), &init_net)) {
++  mvm->csi_no_subscriber++;
++  goto done;
++ }
++ /* Validate all retained lengths again before allocating or copying. */
++ for (i = 1; i <= s->expected; i++) {
++  struct iwl_csi_data_buffer *b = &mvm->csi_data_entries[i];
++  struct iwl_rx_packet *pkt;
++  struct iwl_csi_chunk_notification *chunk;
++  u32 size, length;
++  if (!b->page)
++   goto done;
++  pkt = page_address(b->page) + b->offset;
++  chunk = (void *)pkt->data;
++  length = iwl_rx_packet_payload_len(pkt);
++  if (length < sizeof(*chunk))
++   goto done;
++  size = le32_to_cpu(chunk->size);
++  if (!size || size > length - sizeof(*chunk) || size > IWL_CSI_MAX_DATA_BYTES - total)
++   goto done;
++  total += size;
++ }
++ if (total != s->bytes)
++  goto done;
++ hdr = page_address(mvm->csi_data_entries[0].page) + mvm->csi_data_entries[0].offset;
++ if (iwl_rx_packet_payload_len(hdr) != s->header_bytes)
++  goto done;
++ msg = cfg80211_vendor_event_alloc_ucast(mvm->hw->wiphy, NULL, portid,
++  100 + s->header_bytes + total, 0, GFP_KERNEL);
++ if (!msg)
++  goto done;
++ if (nla_put(msg, IWL_MVM_VENDOR_ATTR_CSI_HDR, s->header_bytes, hdr->data))
++  goto free_skb;
++ attr = nla_reserve(msg, IWL_MVM_VENDOR_ATTR_CSI_DATA, total);
++ if (!attr)
++  goto free_skb;
++ pos = nla_data(attr);
++ for (i = 1; i <= s->expected; i++) {
++  struct iwl_csi_data_buffer *b = &mvm->csi_data_entries[i];
++  struct iwl_rx_packet *pkt = page_address(b->page) + b->offset;
++  struct iwl_csi_chunk_notification *chunk = (void *)pkt->data;
++  u32 size = le32_to_cpu(chunk->size);
++  memcpy(pos, chunk->data, size);
++  pos += size;
++ }
++ cfg80211_vendor_event(msg, GFP_KERNEL);
++ mvm->csi_sent++;
++ goto done;
++free_skb:
++ kfree_skb(msg);
++done:
++ iwl_mvm_csi_reset(mvm);
++}
++void iwl_mvm_rx_csi_chunk(struct iwl_mvm *mvm, struct iwl_rx_cmd_buffer *rxb)
++{
++ struct iwl_rx_packet *pkt;
++ struct iwl_csi_chunk_notification *chunk;
++ u32 len, num, idx;
++ int version, result;
++ u16 ctl;
++ lockdep_assert_held(&mvm->mutex);
++ if (!(mvm->csi_cfg.flags & IWL_CHANNEL_ESTIMATION_ENABLE) || mvm->csi_shutting_down)
++  return;
++ mvm->csi_chunks++;
++ if (!iwl_mvm_csi_packet_valid(rxb))
++  goto invalid;
++ pkt = rxb_addr(rxb);
++ chunk = (void *)pkt->data;
++ len = iwl_rx_packet_payload_len(pkt);
++ version = iwl_mvm_csi_chunk_ver(mvm);
++ if (!version || len < sizeof(*chunk))
++  goto invalid;
++ if (mvm->csi_reassembly.active && time_after_eq(jiffies, mvm->csi_deadline)) {
++  mvm->csi_expired++;
++  goto invalid;
++ }
++ ctl = le16_to_cpu(chunk->ctl);
++ num = ctl & (version == 1 ? IWL_CSI_CHUNK_CTL_NUM_MASK_VER_1 : IWL_CSI_CHUNK_CTL_NUM_MASK_VER_2);
++ idx = ((ctl & (version == 1 ? IWL_CSI_CHUNK_CTL_IDX_MASK_VER_1 : IWL_CSI_CHUNK_CTL_IDX_MASK_VER_2)) >> (version == 1 ? 2 : 8)) + 1;
++ if (mvm->csi_reassembly.expected &&
++     (mvm->csi_reassembly.token != le32_to_cpu(chunk->token) ||
++      mvm->csi_reassembly.seq != le16_to_cpu(chunk->seq)))
++  mvm->csi_identity_mismatch++;
++ result = iwl_csi_reassembly_add(&mvm->csi_reassembly, num, idx,
++  le32_to_cpu(chunk->size), len - sizeof(*chunk),
++  le32_to_cpu(chunk->token), le16_to_cpu(chunk->seq));
++ if (result < 0)
++  goto invalid;
++ /* Validated idx is 1..16 inclusive; entry 0 is the header. */
++ iwl_mvm_csi_steal(mvm, idx, rxb);
++ if (result == 1)
++  iwl_mvm_csi_complete(mvm);
++ return;
++invalid:
++ mvm->csi_invalid++;
++ iwl_mvm_csi_reset(mvm);
++}
++int iwl_mvm_send_csi_cmd(struct iwl_mvm *mvm)
++{
++ struct iwl_channel_estimation_cfg cfg = {
++  .flags = cpu_to_le32(mvm->csi_cfg.flags),
++  .timer = cpu_to_le32(mvm->csi_cfg.timer),
++  .count = cpu_to_le32(mvm->csi_cfg.count),
++  .frame_types = cpu_to_le64(mvm->csi_cfg.frame_types),
++  .rate_n_flags_val = cpu_to_le32(mvm->csi_cfg.rate_n_flags_val),
++  .rate_n_flags_mask = cpu_to_le32(mvm->csi_cfg.rate_n_flags_mask),
++  .min_time_between_collection = cpu_to_le32(mvm->csi_cfg.interval),
++  .num_filter_addrs = cpu_to_le32(mvm->csi_cfg.num_filter_addrs),
++ };
++ unsigned int i, size = sizeof(cfg);
++ int version = iwl_mvm_csi_config_ver(mvm);
++ lockdep_assert_held(&mvm->mutex);
++ if (!version || mvm->csi_cfg.num_filter_addrs > IWL_NUM_CHANNEL_ESTIMATION_FILTER_ADDRS)
++  return -EOPNOTSUPP;
++ for (i = 0; i < mvm->csi_cfg.num_filter_addrs; i++)
++  ether_addr_copy(cfg.filter_addrs[i].addr, mvm->csi_cfg.filter_addrs[i].addr);
++ if (version == 1)
++  size = sizeof(struct iwl_channel_estimation_cfg_v1);
++ return iwl_mvm_send_cmd_pdu(mvm,
++  WIDE_ID(DATA_PATH_GROUP, CHEST_COLLECTOR_FILTER_CONFIG_CMD), 0, size, &cfg);
++}
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
+@@ -624,6 +624,7 @@
+ 				      NL80211_EXT_FEATURE_PROTECTED_TWT);
+ 
+ 	iwl_mvm_vendor_cmds_register(mvm);
++	iwl_mvm_csi_vendor_cmds_register(mvm);
+ 
+ 	hw->wiphy->available_antennas_tx = iwl_mvm_get_valid_tx_ant(mvm);
+ 	hw->wiphy->available_antennas_rx = iwl_mvm_get_valid_rx_ant(mvm);
+@@ -1074,6 +1075,8 @@
+ 	if (ret)
+ 		IWL_ERR(mvm, "Failed to update quotas after restart (%d)\n",
+ 			ret);
++
++	iwl_mvm_csi_restart(mvm);
+ 
+ 	iwl_mvm_send_recovery_cmd(mvm, ERROR_RECOVERY_END_OF_RECOVERY);
+ 
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h
+@@ -18,6 +18,7 @@
+ 
+ #include <linux/ktime.h>
+ 
++#include "csi-reassembly.h"
+ #include "iwl-op-mode.h"
+ #include "iwl-trans.h"
+ #include "fw/notif-wait.h"
+@@ -772,6 +773,12 @@
+ 	enum iwl_mvm_queue_status status;
+ };
+ 
++struct iwl_csi_data_buffer {
++	struct page *page;
++	unsigned int offset;
++	unsigned int page_order;
++};
++
+ struct iwl_mvm {
+ 	/* for logger access */
+ 	struct device *dev;
+@@ -858,6 +865,38 @@
+ 	struct iwl_rx_phy_info last_phy_info;
+ 	struct ieee80211_sta __rcu *fw_id_to_mac_id[IWL_MVM_STATION_COUNT_MAX];
+ 	u8 rx_ba_sessions;
++
++	/* CSI (channel estimation) configuration and receive state */
++	struct {
++		u32 flags;
++		u32 timer;
++		u32 count;
++		u64 frame_types;
++		u32 rate_n_flags_val;
++		u32 rate_n_flags_mask;
++		u32 interval;
++		struct {
++			u8 addr[ETH_ALEN] __aligned(2);
++		} filter_addrs[IWL_NUM_CHANNEL_ESTIMATION_FILTER_ADDRS];
++		u8 num_filter_addrs;
++	} csi_cfg;
++
++	/* we store up to some number of chunks, plus the first notification */
++	struct iwl_csi_data_buffer
++		csi_data_entries[IWL_CSI_MAX_EXPECTED_CHUNKS + 1];
++
++	/* netlink portid of the subscribed CSI consumer, 0 if none */
++	unsigned int csi_portid;
++
++	struct list_head csi_list;
++	struct delayed_work csi_expiry;
++	unsigned long csi_deadline;
++	struct iwl_csi_reassembly csi_reassembly;
++	struct dentry *csi_debugfs;
++	u64 csi_headers, csi_chunks, csi_invalid, csi_identity_mismatch;
++	u64 csi_expired, csi_sent, csi_no_subscriber;
++	bool csi_initialized;
++	bool csi_shutting_down;
+ 
+ 	/* configured by mac80211 */
+ 	u32 rts_threshold;
+@@ -1962,6 +2001,25 @@
+ 
+ #endif
+ 
++/* CSI (channel estimation) data path */
++int iwl_mvm_csi_module_init(void);
++void iwl_mvm_csi_init(struct iwl_mvm *mvm);
++void iwl_mvm_csi_device_register(struct iwl_mvm *mvm);
++int iwl_mvm_csi_chunk_ver(struct iwl_mvm *mvm);
++int iwl_mvm_csi_config_ver(struct iwl_mvm *mvm);
++void iwl_mvm_csi_reset(struct iwl_mvm *mvm);
++int iwl_mvm_csi_control_module_init(void);
++void iwl_mvm_csi_control_module_exit(void);
++void iwl_mvm_csi_control_register(struct iwl_mvm *mvm);
++void iwl_mvm_csi_control_remove(struct iwl_mvm *mvm);
++void iwl_mvm_csi_module_exit(void);
++void iwl_mvm_csi_vendor_cmds_register(struct iwl_mvm *mvm);
++void iwl_mvm_csi_free(struct iwl_mvm *mvm);
++void iwl_mvm_csi_restart(struct iwl_mvm *mvm);
++int iwl_mvm_send_csi_cmd(struct iwl_mvm *mvm);
++void iwl_mvm_rx_csi_header(struct iwl_mvm *mvm, struct iwl_rx_cmd_buffer *rxb);
++void iwl_mvm_rx_csi_chunk(struct iwl_mvm *mvm, struct iwl_rx_cmd_buffer *rxb);
++
+ /* Location Aware Regulatory */
+ struct iwl_mcc_update_resp *
+ iwl_mvm_update_mcc(struct iwl_mvm *mvm, const char *alpha2,
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
+@@ -63,9 +63,18 @@
+ 		return ret;
+ 	}
+ 
++	ret = iwl_mvm_csi_module_init();
++	if (ret) {
++		iwl_mvm_rate_control_unregister();
++		return ret;
++	}
++
+ 	ret = iwl_opmode_register("iwlmvm", &iwl_mvm_ops);
+-	if (ret)
++	if (ret) {
+ 		pr_err("Unable to register MVM op_mode: %d\n", ret);
++		iwl_mvm_csi_module_exit();
++		iwl_mvm_rate_control_unregister();
++	}
+ 
+ 	return ret;
+ }
+@@ -75,6 +84,7 @@
+ {
+ 	iwl_opmode_deregister("iwlmvm");
+ 	iwl_mvm_rate_control_unregister();
++	iwl_mvm_csi_module_exit();
+ }
+ module_exit(iwl_mvm_exit);
+ 
+@@ -365,6 +375,12 @@
+ 			       iwl_mvm_ftm_range_resp, RX_HANDLER_ASYNC_LOCKED),
+ 	RX_HANDLER_GRP_NO_SIZE(LOCATION_GROUP, TOF_LC_NOTIF,
+ 			       iwl_mvm_ftm_lc_notif, RX_HANDLER_ASYNC_LOCKED),
++
++	RX_HANDLER_GRP_NO_SIZE(LOCATION_GROUP, CSI_HEADER_NOTIFICATION,
++			       iwl_mvm_rx_csi_header, RX_HANDLER_ASYNC_LOCKED),
++	RX_HANDLER_GRP(LOCATION_GROUP, CSI_CHUNKS_NOTIFICATION,
++		       iwl_mvm_rx_csi_chunk, RX_HANDLER_ASYNC_LOCKED,
++		       struct iwl_csi_chunk_notification),
+ 
+ 	RX_HANDLER_GRP(DEBUG_GROUP, MFU_ASSERT_DUMP_NTF,
+ 		       iwl_mvm_mfu_assert_dump_notif, RX_HANDLER_SYNC,
+@@ -773,6 +789,7 @@
+ 		return ret;
+ 
+ 	mvm->hw_registered = true;
++	iwl_mvm_csi_device_register(mvm);
+ 
+ 	iwl_mvm_dbgfs_register(mvm);
+ 
+@@ -1037,6 +1054,7 @@
+ 	kfree(mvm->nvm_data);
+ 	kfree(mvm->mei_nvm_data);
+ 
++	iwl_mvm_csi_free(mvm);
+ 	ieee80211_free_hw(mvm->hw);
+ }
+ 
+@@ -1168,6 +1186,7 @@
+ 	mvm->drop_bcn_ap_mode = true;
+ 
+ 	mutex_init(&mvm->mutex);
++	iwl_mvm_csi_init(mvm);
+ 	spin_lock_init(&mvm->async_handlers_lock);
+ 	INIT_LIST_HEAD(&mvm->time_event_list);
+ 	INIT_LIST_HEAD(&mvm->aux_roc_te_list);
+@@ -1360,6 +1379,7 @@
+ 	kfree(mvm->scan_cmd);
+ 	iwl_trans_op_mode_leave(trans);
+ 
++	iwl_mvm_csi_free(mvm);
+ 	ieee80211_free_hw(mvm->hw);
+ 	return NULL;
+ }
+@@ -1418,6 +1438,8 @@
+ 
+ 	kfree(mvm->error_recovery_buf);
+ 	mvm->error_recovery_buf = NULL;
++
++	iwl_mvm_csi_free(mvm);
+ 
+ 	iwl_trans_op_mode_leave(mvm->trans);
+ 

@@ -1,0 +1,597 @@
+{
+  "pcie@2a200000": {
+    "power-domains": {
+      "cells": [
+        3,
+        8
+      ],
+      "firstPhandle": "power-management@27380000/power-controller"
+    },
+    "vpcie3v3-supply": {
+      "cells": [
+        294
+      ],
+      "firstPhandle": "vcc3v3-pcie0"
+    },
+    "pinctrl-names": [
+      "default"
+    ],
+    "#address-cells": {
+      "cells": [
+        3
+      ],
+      "firstPhandle": "power-management@27380000/power-controller"
+    },
+    "dma-coherent": true,
+    "disable-gpios": {
+      "cells": [
+        271,
+        23,
+        0
+      ],
+      "firstPhandle": "pinctrl/gpio@2ae40000"
+    },
+    "phy-names": [
+      "pcie-phy"
+    ],
+    "bus-range": {
+      "cells": [
+        0,
+        15
+      ],
+      "firstPhandle": null
+    },
+    "pinctrl-0": {
+      "cells": [
+        295
+      ],
+      "firstPhandle": "pinctrl/pcie/pcie-disable-gpio"
+    },
+    "clock-names": [
+      "aclk_mst",
+      "aclk_slv",
+      "aclk_dbi",
+      "pclk",
+      "aux"
+    ],
+    "reg-names": [
+      "pcie-apb",
+      "pcie-dbi",
+      "config"
+    ],
+    "num-ob-windows": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "resets": {
+      "cells": [
+        2,
+        559,
+        2,
+        557
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "interrupts": {
+      "cells": [
+        0,
+        283,
+        4,
+        0,
+        281,
+        4,
+        0,
+        282,
+        4,
+        0,
+        279,
+        4,
+        0,
+        280,
+        4,
+        0,
+        278,
+        4
+      ],
+      "firstPhandle": null
+    },
+    "clocks": {
+      "cells": [
+        2,
+        264,
+        2,
+        265,
+        2,
+        266,
+        2,
+        262,
+        2,
+        263
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "interrupt-map": {
+      "cells": [
+        0,
+        0,
+        0,
+        1,
+        291,
+        0,
+        0,
+        0,
+        0,
+        2,
+        291,
+        1,
+        0,
+        0,
+        0,
+        3,
+        291,
+        2,
+        0,
+        0,
+        0,
+        4,
+        291,
+        3
+      ],
+      "firstPhandle": null
+    },
+    "#size-cells": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "max-link-speed": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "device_type": [
+      "pci"
+    ],
+    "interrupt-map-mask": {
+      "cells": [
+        0,
+        0,
+        0,
+        7
+      ],
+      "firstPhandle": null
+    },
+    "reset-gpios": {
+      "cells": [
+        293,
+        9,
+        0
+      ],
+      "firstPhandle": "pinctrl/gpio@2ae20000"
+    },
+    "num-lanes": {
+      "cells": [
+        1
+      ],
+      "firstPhandle": "interrupt-controller@2a701000"
+    },
+    "compatible": [
+      "rockchip,rk3576-pcie",
+      "snps,dw-pcie"
+    ],
+    "ranges": {
+      "cells": [
+        2048,
+        0,
+        536870912,
+        0,
+        536870912,
+        0,
+        1048576,
+        2164260864,
+        0,
+        537919488,
+        0,
+        537919488,
+        0,
+        1048576,
+        2181038080,
+        0,
+        538968064,
+        0,
+        538968064,
+        0,
+        14680064,
+        2197815296,
+        9,
+        0,
+        9,
+        0,
+        0,
+        2147483648
+      ],
+      "firstPhandle": null
+    },
+    "#interrupt-cells": {
+      "cells": [
+        1
+      ],
+      "firstPhandle": "interrupt-controller@2a701000"
+    },
+    "status": [
+      "okay"
+    ],
+    "interrupt-names": [
+      "msi",
+      "sys",
+      "pmc",
+      "msg",
+      "legacy",
+      "err"
+    ],
+    "phys": {
+      "cells": [
+        292,
+        2
+      ],
+      "firstPhandle": "phy@2b050000"
+    },
+    "num-viewport": {
+      "cells": [
+        8
+      ],
+      "firstPhandle": "cpus/cpu@100"
+    },
+    "reg": {
+      "cells": [
+        0,
+        706740224,
+        0,
+        65536,
+        0,
+        570425344,
+        0,
+        4194304,
+        0,
+        536870912,
+        0,
+        1048576
+      ],
+      "firstPhandle": null
+    },
+    "linux,pci-domain": [
+      ""
+    ],
+    "phandle": {
+      "cells": [
+        682
+      ],
+      "firstPhandle": "pcie@2a200000"
+    },
+    "reset-names": [
+      "pipe",
+      "p_pcie0"
+    ],
+    "name": [
+      "pcie"
+    ],
+    "num-ib-windows": {
+      "cells": [
+        8
+      ],
+      "firstPhandle": "cpus/cpu@100"
+    }
+  },
+  "pcie@2a210000": {
+    "power-domains": {
+      "cells": [
+        3,
+        9
+      ],
+      "firstPhandle": "power-management@27380000/power-controller"
+    },
+    "#address-cells": {
+      "cells": [
+        3
+      ],
+      "firstPhandle": "power-management@27380000/power-controller"
+    },
+    "dma-coherent": true,
+    "phy-names": [
+      "pcie-phy"
+    ],
+    "bus-range": {
+      "cells": [
+        32,
+        47
+      ],
+      "firstPhandle": "otp@2a580000/cpu-code@2"
+    },
+    "clock-names": [
+      "aclk_mst",
+      "aclk_slv",
+      "aclk_dbi",
+      "pclk",
+      "aux"
+    ],
+    "reg-names": [
+      "pcie-apb",
+      "pcie-dbi",
+      "config"
+    ],
+    "num-ob-windows": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "resets": {
+      "cells": [
+        2,
+        585,
+        2,
+        583
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "interrupts": {
+      "cells": [
+        0,
+        269,
+        4,
+        0,
+        267,
+        4,
+        0,
+        268,
+        4,
+        0,
+        265,
+        4,
+        0,
+        266,
+        4,
+        0,
+        264,
+        4
+      ],
+      "firstPhandle": null
+    },
+    "clocks": {
+      "cells": [
+        2,
+        277,
+        2,
+        278,
+        2,
+        279,
+        2,
+        275,
+        2,
+        276
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "interrupt-map": {
+      "cells": [
+        0,
+        0,
+        0,
+        1,
+        296,
+        0,
+        0,
+        0,
+        0,
+        2,
+        296,
+        1,
+        0,
+        0,
+        0,
+        3,
+        296,
+        2,
+        0,
+        0,
+        0,
+        4,
+        296,
+        3
+      ],
+      "firstPhandle": null
+    },
+    "#size-cells": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "max-link-speed": {
+      "cells": [
+        2
+      ],
+      "firstPhandle": "clock-controller@27200000"
+    },
+    "device_type": [
+      "pci"
+    ],
+    "interrupt-map-mask": {
+      "cells": [
+        0,
+        0,
+        0,
+        7
+      ],
+      "firstPhandle": null
+    },
+    "num-lanes": {
+      "cells": [
+        1
+      ],
+      "firstPhandle": "interrupt-controller@2a701000"
+    },
+    "compatible": [
+      "rockchip,rk3576-pcie",
+      "snps,dw-pcie"
+    ],
+    "ranges": {
+      "cells": [
+        2048,
+        0,
+        553648128,
+        0,
+        553648128,
+        0,
+        1048576,
+        2164260864,
+        0,
+        554696704,
+        0,
+        554696704,
+        0,
+        1048576,
+        2181038080,
+        0,
+        555745280,
+        0,
+        555745280,
+        0,
+        14680064,
+        2197815296,
+        9,
+        2147483648,
+        9,
+        2147483648,
+        0,
+        2147483648
+      ],
+      "firstPhandle": null
+    },
+    "#interrupt-cells": {
+      "cells": [
+        1
+      ],
+      "firstPhandle": "interrupt-controller@2a701000"
+    },
+    "status": [
+      "disabled"
+    ],
+    "interrupt-names": [
+      "msi",
+      "sys",
+      "pmc",
+      "msg",
+      "legacy",
+      "err"
+    ],
+    "phys": {
+      "cells": [
+        151,
+        2
+      ],
+      "firstPhandle": "phy@2b060000"
+    },
+    "num-viewport": {
+      "cells": [
+        8
+      ],
+      "firstPhandle": "cpus/cpu@100"
+    },
+    "reg": {
+      "cells": [
+        0,
+        706805760,
+        0,
+        65536,
+        0,
+        574619648,
+        0,
+        4194304,
+        0,
+        553648128,
+        0,
+        1048576
+      ],
+      "firstPhandle": null
+    },
+    "linux,pci-domain": [
+      ""
+    ],
+    "phandle": {
+      "cells": [
+        683
+      ],
+      "firstPhandle": "pcie@2a210000"
+    },
+    "reset-names": [
+      "pipe",
+      "p_pcie1"
+    ],
+    "name": [
+      "pcie"
+    ],
+    "num-ib-windows": {
+      "cells": [
+        8
+      ],
+      "firstPhandle": "cpus/cpu@100"
+    }
+  },
+  "vcc3v3-pcie0": {
+    "regulator-max-microvolt": {
+      "cells": [
+        3300000
+      ],
+      "firstPhandle": null
+    },
+    "regulator-always-on": true,
+    "enable-active-high": true,
+    "regulator-min-microvolt": {
+      "cells": [
+        3300000
+      ],
+      "firstPhandle": null
+    },
+    "regulator-name": [
+      "vcc3v3_pcie0"
+    ],
+    "startup-delay-us": {
+      "cells": [
+        5000
+      ],
+      "firstPhandle": null
+    },
+    "compatible": [
+      "regulator-fixed"
+    ],
+    "phandle": {
+      "cells": [
+        294
+      ],
+      "firstPhandle": "vcc3v3-pcie0"
+    },
+    "vin-supply": {
+      "cells": [
+        385
+      ],
+      "firstPhandle": "vcc5v0-sys"
+    },
+    "name": [
+      "vcc3v3-pcie0"
+    ],
+    "gpios": {
+      "cells": [
+        379,
+        27,
+        0
+      ],
+      "firstPhandle": "pinctrl/gpio@27320000"
+    }
+  },
+  "boot_reason_fields": []
+}

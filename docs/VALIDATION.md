@@ -11,7 +11,7 @@
 | 板卡系统与内存核查 | 通过 | 见 BOARD.md |
 | 既有模型服务 `/api/version` | 通过 | HTTP 元信息请求，非新增推理验收 |
 | 既有模型服务 | 已恢复运行 | 原生诊断期间曾受控停止并自动恢复；见 integration/NPU-RESULT.md，不再沿用旧 PID |
-| AX210 / AP / CSI / FTM | AX210 枚举及只读预检通过；AP 已启动；CSI/FTM 未通过 | iwlwifi + phy0；真实 CSI 帧和 FTM 测量均为 0 |
+| AX210 / AP / CSI / FTM | AX210 枚举、AP、CSI 单帧通过；连续 CSI 与 FTM 未通过 | iwlwifi + phy0；候选驱动每次加载仅 1 帧，纯 monitor 亦仅 1 帧；单队列 MSI 初始化失败；FTM 测量为 0 |
 | Router | 板端8项测试/API通过；真实手机Wi-Fi、DHCP、DNS、NAT及HTTPS通过 | iPhone DHCP 通过；出口修复后小米 ADB 实测10.77.0.105，蜂窝关闭且绑定Wi-Fi源地址，Example/百度HTTPS200、TLS校验0，网关3次ping零丢包 |
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
 | NPU | 构建/策略测试通过；推理决策未通过 | 完整 skills 超时，原生复测出现 unknown shape；保留记录兜底 |

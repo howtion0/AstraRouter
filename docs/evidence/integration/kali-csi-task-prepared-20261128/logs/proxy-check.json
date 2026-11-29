@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-11-28T13:33:51.452119+08:00",
+  "targetHost": "api.deepseek.com",
+  "targetPort": 443,
+  "credentialsSent": false,
+  "proxyChecks": [
+    {
+      "host": "127.0.0.1",
+      "port": 7890,
+      "connectStatus": 200,
+      "targetHttpStatus": null,
+      "curlExit": 35,
+      "error": "TLS unexpected EOF"
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 7893,
+      "connectStatus": 200,
+      "targetHttpStatus": null,
+      "curlExit": 35,
+      "error": "TLS unexpected EOF"
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 7897,
+      "connectStatus": 200,
+      "targetHttpStatus": null,
+      "curlExit": 35,
+      "error": "TLS unexpected EOF"
+    }
+  ],
+  "timeoutSeconds": 7,
+  "connectTimeoutSeconds": 3,
+  "node": "v24.15.0",
+  "pi": "1.5.2",
+  "implementation": "Pi configureHttpDispatcher uses undici.EnvHttpProxyAgent and setGlobalDispatcher; main.js calls it",
+  "supportedTaskEnv": [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "NO_PROXY"
+  ],
+  "changesApplied": false,
+  "conclusion": "No tested local proxy completed target TLS; do not resume yet"
+}

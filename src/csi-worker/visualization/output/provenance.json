@@ -1,0 +1,18 @@
+{
+  "captureSha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76",
+  "sourceCsvSha256": "57b69d95945e838f5955b6b25baf1b8546c507a9b7bcb056b8d453725166a11c",
+  "frames": 1,
+  "shape": [
+    2,
+    1,
+    52
+  ],
+  "rawUncalibrated": true,
+  "matplotlib": "3.9.4",
+  "numpy": "2.0.2",
+  "artifacts": {
+    "csi-single-frame.png": "85eddf8a0c34a31de2031f7bd831dcefb03239a9550efbaa8115f4ff93a6b9e9",
+    "csi-single-frame.svg": "0d6b42da21a773fc91afed8a7954c774fc66df646535fa9750656274157a26ee",
+    "index.html": "3ede6cbc5d3790a21ece455d17ad87b9f1d262e7f498a428c1142b8d4e5f73ed"
+  }
+}

@@ -1,0 +1,1 @@
+owned passive monitor created; same PHY; AP remained2437MHz HT20; no channel change or packet capture

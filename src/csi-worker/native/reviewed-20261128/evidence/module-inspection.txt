@@ -1,0 +1,9 @@
+/home/howtion/tasks/astrarouter-csi-20261128/build/csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=79fcfeb836e933dc2789133f61202763cd9e9319, with debug_info, not stripped
+6.1.99-rk3576 SMP mod_unload aarch64
+000000000003c8b0 T iwl_mvm_csi_chunk_ver
+000000000003c680 T iwl_mvm_csi_config_ver
+000000000003ddb0 T iwl_mvm_csi_control_module_exit
+000000000003dd60 T iwl_mvm_csi_control_module_init
+000000000003dde0 T iwl_mvm_csi_control_register
+000000000003df30 T iwl_mvm_csi_control_remove
+000000000003c3f4 t iwl_mvm_csi_expire

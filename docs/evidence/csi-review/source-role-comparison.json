@@ -1,0 +1,28 @@
+{
+  "boardMacAvailable": true,
+  "phoneCurrentMacAvailable": true,
+  "associationStationCount": 2,
+  "phoneCurrentlyInAssociation": true,
+  "samples": [
+    {
+      "windowIndex": 0,
+      "matchesBoardWlan": false,
+      "matchesCurrentPhoneMac": true,
+      "matchesCurrentAssociatedStation": true
+    },
+    {
+      "windowIndex": 1,
+      "matchesBoardWlan": false,
+      "matchesCurrentPhoneMac": true,
+      "matchesCurrentAssociatedStation": true
+    },
+    {
+      "windowIndex": 2,
+      "matchesBoardWlan": false,
+      "matchesCurrentPhoneMac": true,
+      "matchesCurrentAssociatedStation": true
+    }
+  ],
+  "note": "Current identity comparison only; header/frame correlation not independently proven",
+  "phoneMacQuerySource": "Kali ADB cmd wifi status (in-memory comparison only)"
+}

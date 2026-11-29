@@ -51,3 +51,7 @@ manifest 的 SHA256 是板端串行计算的传输/一致性校验，不是厂�
 | Gemma 2B | Gemma Terms，须核对具体版本及分发条件 | [条款](https://ai.google.dev/gemma/terms) |
 
 资料访问日期：2026-11-28。后续发布应同时记录确切转换来源和版本、对应 LICENSE/NOTICE，以及校验后的正式下载地址。未核实前保持候选状态，不伪造 Release 链接。
+
+## 单模型发布准备
+
+2026-11-28 已对本地 6 个完整权重重新核算，全部匹配 manifest。只选择最小 TinyLlama 作为 Release 候选，准备资料见 [release/TINYLLAMA-RELEASE-PLAN.md](release/TINYLLAMA-RELEASE-PLAN.md)。当前转换来源仍待追溯且 gh 未登录；没有创建 Release、没有上传权重、没有填写虚构下载 URL。

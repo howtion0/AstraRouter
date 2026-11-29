@@ -1,0 +1,18 @@
+{
+  "issue": "Windows os.replace telemetry target sharing violation caused Python proxy to exit and SSH tunnel to be closed",
+  "fix": "Non-fatal telemetry write on OSError in Python and status replacement exception in PowerShell; retry at next heartbeat",
+  "validation": {
+    "forcedBothStatusReadLocksSeconds": 8,
+    "proxyPID": 28988,
+    "sshPID": 22576,
+    "sameProcessesSurvived": true,
+    "task": "Running",
+    "KaliApiStatusAfterLock": 401,
+    "TLSVerification": true
+  },
+  "originalErrorLog": "windows-proxy-status-write-failure.log",
+  "oldBoard18443Modified": false,
+  "PiResumeTime": "2026-11-28T14:31:24+08:00",
+  "PiWrapperPID": 287470,
+  "monitorPID": 287463
+}

@@ -26,7 +26,7 @@
 | [src/csi-worker](src/csi-worker) | CSI / FTM 预检、候选驱动完整源码、ARM64 模块与采集验证 |
 | [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
 
-源码、构建入口与产物按模块归档：见 [复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载。
+源码、构建入口与产物按模块归档：见 [归档索引](docs/ARCHIVE.md)、[复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载。
 
 ## 开发与部署
 
@@ -49,8 +49,8 @@ npm test
 
 Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通过。小模型实际返回过文本，但完整skills决策出现15秒超时，正确回退为记录，**决策质量尚未通过**。统一进程验收与原始证据见 [VALIDATION](docs/VALIDATION.md)。
 
-AX210 已枚举并绑定 iwlwifi，CSI 预检线程已运行；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后，小米手机在蜂窝关闭、绑定Wi-Fi源地址条件下，DNS及真实HTTPS访问通过。AP 吞吐、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
+AX210 已枚举并绑定 iwlwifi；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后，小米手机在蜂窝关闭、绑定 Wi-Fi 源地址条件下，DNS 及真实 HTTPS 访问通过。CSI 已用候选驱动取得真实单帧（2 RX × 1 TX × 52 tone，已独立解码），但**同一驱动加载内连续采集未通过**：纯 monitor 同样只出 1 帧，单队列 MSI 初始化失败，完整 Intel backport 与内建无线栈冲突，原因尚未定位。AP 吞吐、连续 CSI、FTM 仍未验证。无需重编内核的 wireguard-go 已安装；板端与 Windows 模拟云端真实握手，Mac 经 Windows 访问板 SSH 和网页通过。公网云端、手机完整 VPN 和家庭子网转发尚未验证。不宣称 24 小时稳定性、重启后恢复或完整家庭自动化已验证。
 
-要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。
+要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。当前失败对照与已排除项见 [CSI 连续采集状态](docs/evidence/csi-review/CONTINUITY-STATUS.md)，驱动、collector 和单帧证据在 [csi-worker/native](src/csi-worker/native/)。
 
 最新 Controller：Mac 和板端测试各 93 项通过；本地鉴权 API 与服务崩溃自动拉起已实测。证据见 [controller](docs/evidence/controller/)。2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 已重新枚举并恢复热点。不能将这次人工重探测当作自动开机恢复通过。

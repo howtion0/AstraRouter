@@ -1,6 +1,6 @@
 # IAX → RK3576 CSI 局部移植研究任务
 
-2026-11-28。状态：源码预检，尚未形成可加载补丁。持续 AP 是必须保持的产品目标。不得运行上游 setup、remake-csi-iwlwifi、update-firmware，不运行 make install / modules_install / depmod，不卸载正在工作的 iwlwifi，不重启板。
+2026-11-28。状态：已形成候选补丁、完成交叉编译和受控加载，能取到真实 CSI 单帧；**同一加载内的连续采集未通过，仍未定为可部署方案**（2026-11-29 更新）。持续 AP 是必须保持的产品目标。不得运行上游 setup、remake-csi-iwlwifi、update-firmware，不运行 make install / modules_install / depmod，不卸载正在工作的 iwlwifi，不重启板。
 
 ## 固定输入和空间
 

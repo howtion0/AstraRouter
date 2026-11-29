@@ -1,0 +1,6 @@
+{
+  "sourceAddressMatchesControlledKali": true,
+  "rawHeaderBytes": 272,
+  "noAddressPublished": true,
+  "comparison": "raw header offset 68..73 versus board private peer JSON; only boolean returned"
+}

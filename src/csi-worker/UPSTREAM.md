@@ -1,6 +1,6 @@
 # CSI / FTM upstream provenance
 
-访问与固定版本核查：2026-11-28。此目录只含 AstraRouter 自有预检代码和链接，不分发或修改这些上游源码。以下为研究结论，尚未完成本板 CSI 驱动构建或采集验收。
+访问与固定版本核查：2026-11-28。Node 预检代码只保留自己的实现和链接；`native/` 另存固定厂商 iwlwifi 子树、独立 CSI 补丁和构建产物，来源、修改与许可见该目录。当前已完成候选编译和真实单帧采集，**连续采集未通过**，详见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)。
 
 | 项目 | 固定版本 | 许可与用途 |
 | --- | --- | --- |
@@ -22,4 +22,4 @@ FeitCSI [MainController.cpp](https://github.com/KuskoSoft/FeitCSI/blob/a86a7d3b0
 
 驱动 [defconfigs/iwlwifi-public](https://github.com/KuskoSoft/FeitCSI-iwlwifi/blob/729678ca0bbcd0234a68d8e3859dfa6ac98e1a38/defconfigs/iwlwifi-public) 同时构建 cfg80211、mac80211、iwlwifi、iwlmvm 等模块。本板 cfg80211/mac80211 为内置 y，必须核验符号、API 与替换策略；本任务不安装这套 backports，不运行 FeitCSI 采集，不据此改内核。研究优先转向 IAX 的 AP CSI 数据路径能否局部移植到厂商原驱动。
 
-详细移植输入、候选文件、固件条件、Kali Pi 分阶段验收见 [PORTING.md](PORTING.md)。当前只做研究，不部署 CSI 驱动；Worker 板端预检及 4 个单测通过，真实证据在 evidence/。
+详细移植输入、候选文件、固件条件、Kali Pi 分阶段验收见 [PORTING.md](PORTING.md)。当前已有可加载的候选补丁、真实 ARM64 模块和单帧样本；但同一加载内的连续 CSI、AP 共存、FTM 与稳定性都未通过，不部署为产品功能。Worker 板端预检及 4 个单测通过，真实证据在 evidence/。

@@ -1,0 +1,52 @@
+{
+  "snapshotTime": "2026-11-28T14:33:10.909039+08:00",
+  "phase2LogBytes": 6246601,
+  "newRunEvents": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 11,
+    "message_start": 25,
+    "message_end": 24,
+    "message_update": 7778,
+    "tool_execution_start": 13,
+    "tool_execution_update": 32,
+    "tool_execution_end": 13,
+    "turn_end": 10
+  },
+  "newRunModelErrors": [],
+  "newRunAssistantResponses": 10,
+  "newRunToolCalls": [
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "processes": "    PID    PPID COMMAND           RSS\n 287470     866 bash             3648\n 287486  287470 pi              135376\n",
+  "unitLimits": "2026-11-28T14:33:10+08:00\nId=astrarouter-csi-20261128.service\nActiveState=active\nMainPID=287470\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128.service\nCPUQuotaPerSecUSec=2s\nMemoryMax=402653184\nMemorySwapMax=0\nCPUAffinity=0-1\nastrarouter-csi-20261128 memory.current 89567232\nastrarouter-csi-20261128 memory.max 402653184\nastrarouter-csi-20261128 memory.swap.max 0\nastrarouter-csi-20261128 cpu.max 200000 100000\nId=astrarouter-csi-20261128-monitor.service\nActiveState=active\nMainPID=287463\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service\nCPUQuotaPerSecUSec=100ms\nMemoryMax=33554432\nMemorySwapMax=0\nCPUAffinity=0-1\nastrarouter-csi-20261128-monitor memory.current 741376\nastrarouter-csi-20261128-monitor memory.max 33554432\nastrarouter-csi-20261128-monitor memory.swap.max 0\nastrarouter-csi-20261128-monitor cpu.max 10000 100000\nState=exited PID=0 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1\n",
+  "REQUESTS.md": {
+    "bytes": 1649,
+    "modifiedEpoch": 1795846192.016161
+  },
+  "STATUS.md": {
+    "bytes": 154,
+    "modifiedEpoch": 1795846927.3917177
+  },
+  "firstReconnectSnapshot": {
+    "time": "2026-11-28T14:32:01+08:00",
+    "PiPID": 287486,
+    "wrapperPID": 287470,
+    "logBytes": 4738522
+  },
+  "samePIDAfterTwoClosedSSHConnections": true,
+  "newPhase2CompileStartedAtSnapshot": false,
+  "WindowsTaskRetained": "AstraKaliApiForward"
+}

@@ -1,13 +1,38 @@
-# 状态：网络阻碍，未开始研究/编译
+# 状态：无CSI厂商 iwlwifi 基线构建通过（编译通过、运行未验证）
 
-2026-11-28 13:17:30+08:00 启动 Kali Pi；Pi wrapper PID266058，monitor PID266046。Pi真实请求返回 ECONNRESET（TLS建立前连接断开），没有正常assistant内容、没有工具执行。本次 CLI exit0 不是任务通过。13:17:46退出并自动停止监控，编译容器没有创建。
+2026-11-28。本轮以 reference/INPUTS-READY.md 最新范围为准：仅构建不加 CSI 的厂商 iwlwifi 基线。基线已真实编译通过，未做任何 CSI 移植、未加载、未改 AP。
 
-实际已查询限额：Pi memory.max402653184、swap.max0、cpu.max200000100000、affinity0-1；monitor memory.max33554432、swap.max0、cpu.max10000100000。编译896MiB/Swap0/cpuset0,1仍仅为脚本配置，未运行不能声明生效。
+## 真实结果
 
-已真实关闭SSH后重新连接；重连时任务已因API错误退出，不能声称同PID断线后继续推进成功。日志从启动到60007bytes及monitor640bytes只证明发生了调用尝试与监控，不证明模型研究成功。
+- 输入 R2（iwlwifi 子树）、R3（目标 headers）已到并校验 SHA256 与 INPUTS-READY.md 一致；解包后 `.config` 与 `Module.symvers` 哈希与板端记录一致。
+- 基线构建 **exit 0**：产出 `iwlwifi.ko`、`dvm/iwldvm.ko`、`mvm/iwlmvm.ko`（ARM aarch64 ELF）。
+- vermagic = `6.1.99-rk3576 SMP mod_unload aarch64`（与目标 UTS_RELEASE 一致）。
+- depends：iwldvm/iwlmvm → iwlwifi；iwlwifi 无模块依赖（cfg80211/mac80211 为 =y 内建）。
+- 符号核对：iwlwifi 179 / iwldvm 119 / iwlmvm 249 个 undefined 符号，**0 未解析**，全部落在目标 Module.symvers（15496 导出）+ 本组 iwlwifi 导出（88，等于板端 88）内。
+- 目标 vmlinux 导出含 `__cfg80211_alloc_event_skb`、`cfg80211_vendor_cmd_get_sender`（CSI 移植阶段所需）。
 
-13:19 无凭据HTTPS检查：api.deepseek.com DNS解析198.18.0.4，curl8秒超时上限但立即TLS unexpected EOF；与Pi ECONNRESET一致。该地址处于fake-IP常用段，是否Clash实际接管/出口异常需由网络协调者核查，不能仅凭此断言原因。进程未设置HTTP_PROXY/HTTPS_PROXY/ALL_PROXY；未改系统网络/代理。
+## 关键研究结论（对 PORTING.md 模板的修正）
 
-下一步：由协调者修复不依赖Mac在线的持久出口；之后使用本目录 scripts/start.sh resume，重新验证API正常响应和断线推进。没有下载源码、编译、安装驱动或改变板AP。
+PORTING.md 给的外部 Kbuild 模板用**绝对 M 路径**，实测在 `dvm/main.c` 报 `iwl-eeprom-read.h` 找不到。根因：iwlwifi 子 Makefile 用 `-I $(srctree)/$(src)/../`，绝对 M 使 `$(src)` 为绝对路径，`$(srctree)/$(src)` 拼接错误。**改用具相对 M 路径**后一次通过：
 
-安全入口核查：未发现自定义models.json；安装包 providers/deepseek.js 默认API主机 api.deepseek.com、443，属DeepSeek官方API域名；未输出URL query或凭据。
+```sh
+make -C build/headers/linux-headers-6.1.99-rk3576 \
+  M=../../src/drivers/net/wireless/intel/iwlwifi \
+  ARCH=arm64 CROSS_COMPILE=/opt/toolchain/bin/aarch64-none-linux-gnu- -j1 modules
+```
+
+## 边界与未做
+
+- 未加载/卸载驱动、未 make install/modules_install/depmod、未改板网络/AP/监管/固件/DT/启动、未重启。
+- 未做 CSI 移植（IAX 完整源码仍缺，仅 partial 供研究；本轮范围不要求）。
+- `vendor-cmd.o` 未编译（目标 .config `CONFIG_IWLMEI` 未置位，stock mvm/Makefile 按此门控），CSI 阶段需调整构建门控。
+- 所有产物未加载，AP/CSI 帧/FTM 运行均未验证。
+
+## 产物
+
+- `artifacts/iwlwifi.ko`、`iwldvm.ko`、`iwlmvm.ko` + `SHA256SUMS.txt`、`verification-report.txt`、`undefined-symbols-check.txt`。
+- `logs/baseline-build-summary.log`、`build.log`、`build-exit.log`、`build-commands.log`。
+
+## 结束
+
+按“最新范围优先”：完成无CSI基线即结束退出，不继续移植/安装。下一阶段（CSI 移植）需完整 IAX 源码（REQUESTS.md R1）。

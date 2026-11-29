@@ -36,3 +36,9 @@ Kali 的 NetworkManager 已有 `10.42.76.0/24` 共享 NAT，DOCKER-USER 也已�
 最终板端通过热点 DNS 地址 10.77.0.1 获取 example.com 真实 A 记录，再以该地址执行保持主机名和证书校验的 HTTPS：HTTP 200，TLS verify 0。详见 `direct-egress-verified.json`。此前手机关联及 DHCP 已验证；重启热点之后的手机网页验收仍需重连/ADB 实测，不能用板端 curl 代替。
 
 Kali 管理命令：`sudo /usr/local/sbin/astra-board-egress status`；重加本任务规则 `start`；仅移除本任务规则 `rollback`。源脚本为 `scripts/router-kali-direct-egress.sh`。规则的所有权标记保存在 Kali `/var/lib/astra-router-board-egress/owns-rule-8999`。回滚不动既有 NAT、防火墙或其他代理，可能恢复之前不可用的板端代理出口。
+
+## 手机端最终验收与清理
+
+2026-11-28 小米 MIX Flip 经 ADB 连接成功，IP10.77.0.105。蜂窝数据状态为0（原状态未修改），curl绑定Wi-Fi源地址分别访问Example与百度，HTTP200且TLS验证0；网关3次ping零丢包。见 `xiaomi-adb-network.json`。
+
+确认本板priority8999直连策略有效后，已删除调试过程中新增的 `astrarouter-board-tun-20261128` 两条Mihomo方向规则；保留原共享网段eth0↔wlan0规则。清理后手机再次访问Example仍HTTP200/TLS验证0。没有重启板子或修改其它项目代理。

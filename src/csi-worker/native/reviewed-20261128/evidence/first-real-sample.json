@@ -1,0 +1,21 @@
+{
+  "source": "actual board vendor event, third temporary trial",
+  "sha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76",
+  "headerBytes": 272,
+  "dataBytes": 416,
+  "fileSizeConsistent": true,
+  "layoutReference": "fflq/iax@20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21 csi/iaxcsi/cpp/iaxcsi.h csi_hdr_t",
+  "csi_len": 416,
+  "nrx": 2,
+  "ntx": 1,
+  "ntone": 52,
+  "channel": 0,
+  "rssi": [
+    -15,
+    -34
+  ],
+  "dataNonzeroBytes": 305,
+  "matrixBytesExpected": 416,
+  "warning": "header fields use IAX reference layout; not independent calibration or sensing validation",
+  "matrixByteCountMatches": true
+}

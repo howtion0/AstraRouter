@@ -1,0 +1,22 @@
+2026-11-28T13:57:17+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+State=running PID=274108 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1

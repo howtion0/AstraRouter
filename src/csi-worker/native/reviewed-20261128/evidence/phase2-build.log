@@ -1,0 +1,306 @@
+== unpack iwlwifi -> csi-src ==
+rc=0
+== unpack headers -> csi-headers ==
+rc=0
+== unpack iax-partial -> iax-reference ==
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+rc=0
+== trees ==
+/task/build/csi-headers:
+total 12
+drwxr-xr-x 3 1000 1000 4096 Nov 28 06:25 .
+drwxrwxr-x 7 1000 1000 4096 Nov 28 06:25 ..
+drwxr-xr-x 5 1000 1000 4096 Aug 14  2025 linux-headers-6.1.99-rk3576
+
+/task/build/csi-src:
+total 160
+drwxr-xr-x 3 1000 1000  4096 Nov 28 06:25 .
+drwxrwxr-x 7 1000 1000  4096 Nov 28 06:25 ..
+drwxr-xr-x 3 1000 1000  4096 Nov 28 06:25 drivers
+-rw-r--r-- 1 1000 1000 92378 Nov 28 05:49 manifest.json
+-rw-r--r-- 1 1000 1000 53808 Nov 28 05:45 upstream-tree.json
+
+/task/build/iax-reference:
+total 12
+drwxr-xr-x 3 1000 1000 4096 Nov 28 06:25 .
+drwxrwxr-x 7 1000 1000 4096 Nov 28 06:25 ..
+drwxr-xr-x 5 1000 1000 4096 Nov 28 05:40 iax-20d21a7fe4dda39d2bb5b3b01d693fe2182cfb21
+4.4M	/task/build/csi-src
+64M	/task/build/csi-headers
+1008K	/task/build/iax-reference
+make: Entering directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/main.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/rs.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/ucode.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/tx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/lib.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/calib.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/tt.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/sta.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/rx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/power.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/scan.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/rxon.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/devices.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/led.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/fw.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/nvm.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/ops.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/phy-ctxt.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/mac-ctxt.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/utils.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/rx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/tx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/binding.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/quota.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/sta.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/sf.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/scan.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/time-event.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/rs.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/rs-fw.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/power.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/coex.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/tt.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/offloading.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/tdls.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-responder.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/rfi.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/led.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/d3.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/csi.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-io.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-drv.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-debug.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-read.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-parse.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-phy-db.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/drv.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/rx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/tx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/trans.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info-gen3.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/trans-gen2.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-trans.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/queue/tx.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/img.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/notif-wait.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/rs.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/dbg.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/pnvm.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/dump.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/1000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/2000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/5000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/6000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/7000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/8000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/9000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/cfg/22000.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/paging.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/smem.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/init.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/fw/uefi.o
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwl-devtrace.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.o
+  MODPOST ../../csi-src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.mod.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.ko
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.mod.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+  CC [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.mod.o
+  LD [M]  ../../csi-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+make: Entering directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/main.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/rs.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/ucode.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/tx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/lib.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/calib.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/tt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/sta.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/rx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/power.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/scan.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/rxon.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/devices.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/led.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/fw.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/nvm.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ops.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/phy-ctxt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/mac-ctxt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/utils.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/binding.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/quota.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/sta.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/sf.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/scan.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/time-event.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rs.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rs-fw.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/power.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/coex.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/offloading.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tdls.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-responder.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rfi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/led.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/d3.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi-control.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-io.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-drv.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-debug.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-read.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-parse.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-phy-db.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/drv.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/rx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/tx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/trans.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info-gen3.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/trans-gen2.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-trans.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/queue/tx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/img.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/notif-wait.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/rs.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/dbg.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/pnvm.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/dump.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/1000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/2000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/5000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/6000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/7000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/8000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/9000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/cfg/22000.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/paging.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/smem.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/init.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/fw/uefi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwl-devtrace.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.o
+  MODPOST ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.mod.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.ko
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.mod.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.mod.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+make: Entering directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi-control.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  MODPOST ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+make: Entering directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/fw.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/nvm.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ops.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/phy-ctxt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/mac-ctxt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/utils.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tx.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/binding.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/quota.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/sta.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/sf.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/scan.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/time-event.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rs.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rs-fw.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/power.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/coex.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tt.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/offloading.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/tdls.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-responder.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/rfi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/led.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/d3.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi.o
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi-control.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  MODPOST ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+PASS: exact C reassembly/header/write-size boundary tests; no hardware CSI claimed
+make: Entering directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/csi.o
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  MODPOST ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  LD [M]  ../../csi-reviewed-src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/csi-headers/linux-headers-6.1.99-rk3576'

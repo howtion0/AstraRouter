@@ -1,0 +1,46 @@
+[99420.138457] iwlwifi 0000:01:00.0: loaded firmware version 72.a764baac.0 ty-a0-gf-a0-72.ucode op_mode iwlmvm
+[99420.153200] iwlwifi 0000:01:00.0: Detected Intel(R) Wi-Fi 6 AX210 160MHz, REV=0x420
+[99420.578262] iwlwifi 0000:01:00.0: Timeout waiting for PNVM load!
+[99420.578394] iwlwifi 0000:01:00.0: Failed to start RT ucode: -110
+[99420.579786] iwlwifi 0000:01:00.0: Loaded firmware version: 72.a764baac.0 ty-a0-gf-a0-72.ucode
+[99420.579841] iwlwifi 0000:01:00.0: 0x00000084 | NMI_INTERRUPT_UNKNOWN       
+[99420.580029] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink1
+[99420.580073] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink2
+[99420.581498] iwlwifi 0000:01:00.0: 0x20000066 | NMI_INTERRUPT_HOST
+[99420.581637] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink1
+[99420.581683] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink2
+[99420.582599] iwlwifi 0000:01:00.0: 0x00440007 | FSEQ_TOP_INIT_VERSION
+[99420.582656] iwlwifi 0000:01:00.0: 0x00080009 | FSEQ_CNVIO_INIT_VERSION
+[99421.158075] iwlwifi 0000:01:00.0: Failed to run INIT ucode: -110
+[99421.170158] iwlwifi 0000:01:00.0: retry init count 0
+[99421.171920] iwlwifi 0000:01:00.0: Detected Intel(R) Wi-Fi 6 AX210 160MHz, REV=0x420
+[99421.594316] iwlwifi 0000:01:00.0: Timeout waiting for PNVM load!
+[99421.594405] iwlwifi 0000:01:00.0: Failed to start RT ucode: -110
+[99421.595744] iwlwifi 0000:01:00.0: Loaded firmware version: 72.a764baac.0 ty-a0-gf-a0-72.ucode
+[99421.595785] iwlwifi 0000:01:00.0: 0x00000084 | NMI_INTERRUPT_UNKNOWN       
+[99421.595927] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink1
+[99421.595960] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink2
+[99421.597020] iwlwifi 0000:01:00.0: 0x20000066 | NMI_INTERRUPT_HOST
+[99421.597121] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink1
+[99421.597155] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink2
+[99421.597794] iwlwifi 0000:01:00.0: 0x00440007 | FSEQ_TOP_INIT_VERSION
+[99421.597840] iwlwifi 0000:01:00.0: 0x00080009 | FSEQ_CNVIO_INIT_VERSION
+[99422.163456] iwlwifi 0000:01:00.0: Failed to run INIT ucode: -110
+[99422.176412] iwlwifi 0000:01:00.0: retry init count 1
+[99422.178450] iwlwifi 0000:01:00.0: Detected Intel(R) Wi-Fi 6 AX210 160MHz, REV=0x420
+[99422.602348] iwlwifi 0000:01:00.0: Timeout waiting for PNVM load!
+[99422.602438] iwlwifi 0000:01:00.0: Failed to start RT ucode: -110
+[99422.603780] iwlwifi 0000:01:00.0: Loaded firmware version: 72.a764baac.0 ty-a0-gf-a0-72.ucode
+[99422.603820] iwlwifi 0000:01:00.0: 0x00000084 | NMI_INTERRUPT_UNKNOWN       
+[99422.603964] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink1
+[99422.603996] iwlwifi 0000:01:00.0: 0x004D180A | interruptlink2
+[99422.605061] iwlwifi 0000:01:00.0: 0x20000066 | NMI_INTERRUPT_HOST
+[99422.605165] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink1
+[99422.605198] iwlwifi 0000:01:00.0: 0x8047EADA | umac interruptlink2
+[99422.605830] iwlwifi 0000:01:00.0: 0x00440007 | FSEQ_TOP_INIT_VERSION
+[99422.605876] iwlwifi 0000:01:00.0: 0x00080009 | FSEQ_CNVIO_INIT_VERSION
+[99423.207341] iwlwifi 0000:01:00.0: Failed to run INIT ucode: -110
+[99423.220081] iwlwifi 0000:01:00.0: retry init count 2
+[99438.602982] iwlwifi 0000:01:00.0: loaded firmware version 72.a764baac.0 ty-a0-gf-a0-72.ucode op_mode iwlmvm
+[99438.619768] iwlwifi 0000:01:00.0: Detected Intel(R) Wi-Fi 6 AX210 160MHz, REV=0x420
+[99438.812363] iwlwifi 0000:01:00.0: Detected RF GF, rfid=0x10d000

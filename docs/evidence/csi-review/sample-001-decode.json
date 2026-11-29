@@ -1,0 +1,96 @@
+{
+  "format": "ASTRCSI1/IAX-20d21a7-uncalibrated",
+  "bytes": 704,
+  "sha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76",
+  "sampleCount": 1,
+  "headerBytes": 272,
+  "dataBytes": 416,
+  "shapeRxTxTone": [
+    2,
+    1,
+    52
+  ],
+  "complexPoints": 104,
+  "nonzeroDataBytes": 305,
+  "rateFlagsHex": "0xc100",
+  "rateType": "NOHT",
+  "bandwidthMHz": 20,
+  "rssiFromIaxHeader": [
+    -15,
+    -34
+  ],
+  "rawFields": {
+    "ftm": 2428079832,
+    "seqByte": 0,
+    "us": 48147383,
+    "customTimestamp": 0,
+    "customChannel": 0
+  },
+  "streams": [
+    {
+      "rxIndex": 0,
+      "txIndex": 0,
+      "nonzeroComplex": 52,
+      "zeroToneIndices": [],
+      "realMin": -137,
+      "realMax": 211,
+      "imagMin": -149,
+      "imagMax": 210,
+      "magnitudeMin": 99.72462083156798,
+      "magnitudeMax": 215.61539833694624,
+      "firstFourRealImag": [
+        [
+          45,
+          -149
+        ],
+        [
+          177,
+          -79
+        ],
+        [
+          158,
+          144
+        ],
+        [
+          14,
+          210
+        ]
+      ]
+    },
+    {
+      "rxIndex": 1,
+      "txIndex": 0,
+      "nonzeroComplex": 52,
+      "zeroToneIndices": [],
+      "realMin": -173,
+      "realMax": 178,
+      "imagMin": -202,
+      "imagMax": 131,
+      "magnitudeMin": 123.43419299367577,
+      "magnitudeMax": 202.12125073826354,
+      "firstFourRealImag": [
+        [
+          -173,
+          -29
+        ],
+        [
+          -101,
+          -167
+        ],
+        [
+          123,
+          -155
+        ],
+        [
+          178,
+          -2
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "No antenna/phase/amplitude calibration or pilot interpolation",
+    "No wall-clock, frame continuity, FTM range or source-device attribution proven",
+    "One structurally valid event does not validate long-term capture quality"
+  ]
+}

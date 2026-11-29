@@ -1,0 +1,140 @@
+== unpack headers ==
+headers rc=0
+== unpack iwlwifi ==
+iwlwifi rc=0
+== done ==
+/task/build/headers:
+total 12
+drwxr-xr-x 3 1000 1000 4096 Nov 28 06:00 .
+drwxrwxr-x 4 1000 1000 4096 Nov 28 06:00 ..
+drwxr-xr-x 5 1000 1000 4096 Aug 14  2025 linux-headers-6.1.99-rk3576
+
+/task/build/src:
+total 160
+drwxr-xr-x 3 1000 1000  4096 Nov 28 06:00 .
+drwxrwxr-x 4 1000 1000  4096 Nov 28 06:00 ..
+drwxr-xr-x 3 1000 1000  4096 Nov 28 06:00 drivers
+-rw-r--r-- 1 1000 1000 92378 Nov 28 05:49 manifest.json
+-rw-r--r-- 1 1000 1000 53808 Nov 28 05:45 upstream-tree.json
+== make ==
+GNU Make 4.3
+== host gcc ==
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+== cross gcc ==
+aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621
+== ld ==
+GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621
+== flex/bison ==
+flex 2.6.4
+bison (GNU Bison) 3.8.2
+== ld.lld/module.lds ==
+33
+make: Entering directory '/task/build/headers/linux-headers-6.1.99-rk3576'
+  CC [M]  /task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.o
+/task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.c:28:10: fatal error: iwl-eeprom-read.h: No such file or directory
+   28 | #include "iwl-eeprom-read.h"
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.build:250: /task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.o] Error 1
+make[1]: *** [scripts/Makefile.build:503: /task/build/src/drivers/net/wireless/intel/iwlwifi/dvm] Error 2
+make: *** [Makefile:2009: /task/build/src/drivers/net/wireless/intel/iwlwifi] Error 2
+make: Leaving directory '/task/build/headers/linux-headers-6.1.99-rk3576'
+  /opt/toolchain/bin/aarch64-none-linux-gnu-gcc -Wp,-MMD,/task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/.main.o.d -nostdinc -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/compiler-version.h -include ./include/linux/kconfig.h -include ./include/linux/compiler_types.h -D__KERNEL__ -mlittle-endian -DCC_USING_PATCHABLE_FUNCTION_ENTRY -DKASAN_SHADOW_SCALE_SHIFT= -fmacro-prefix-map=./= -Wall -Wundef -Werror=strict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -fno-PIE -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Wno-format-security -std=gnu11 -mgeneral-regs-only -DCONFIG_CC_HAS_K_CONSTRAINT=1 -Wno-psabi -mabi=lp64 -fno-asynchronous-unwind-tables -fno-unwind-tables -mbranch-protection=none -Wa,-march=armv8.5-a -DARM64_ASM_ARCH='"armv8.5-a"' -DKASAN_SHADOW_SCALE_SHIFT= -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-address-of-packed-member -O2 -fno-allow-store-data-races -Wframe-larger-than=2048 -fstack-protector-strong -Wno-main -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-stack-clash-protection -fpatchable-function-entry=2 -Wvla -Wno-pointer-sign -Wcast-function-type -Wno-stringop-truncation -Wno-stringop-overflow -Wno-restrict -Wno-maybe-uninitialized -Werror -Wno-array-bounds -Wno-alloc-size-larger-than -Wimplicit-fallthrough=5 -fno-strict-overflow -fno-stack-check -fconserve-stack -Werror=date-time -Werror=incompatible-pointer-types -Werror=designated-init -Wno-packed-not-aligned -g -fno-var-tracking -femit-struct-debug-baseonly -mstack-protector-guard=sysreg -mstack-protector-guard-reg=sp_el0 -mstack-protector-guard-offset=1392 -I .//task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/../  -DMODULE  -DKBUILD_BASENAME='"main"' -DKBUILD_MODNAME='"iwldvm"' -D__KBUILD_MODNAME=kmod_iwldvm -c -o /task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.o /task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.c  
+/task/build/src/drivers/net/wireless/intel/iwlwifi/dvm/main.c:28:10: fatal error: iwl-eeprom-read.h: No such file or directory
+   28 | #include "iwl-eeprom-read.h"
+  /opt/toolchain/bin/aarch64-none-linux-gnu-gcc -Wp,-MMD,../../src/drivers/net/wireless/intel/iwlwifi/dvm/.main.o.d -nostdinc -I./arch/arm64/include -I./arch/arm64/include/generated  -I./include -I./arch/arm64/include/uapi -I./arch/arm64/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/compiler-version.h -include ./include/linux/kconfig.h -include ./include/linux/compiler_types.h -D__KERNEL__ -mlittle-endian -DCC_USING_PATCHABLE_FUNCTION_ENTRY -DKASAN_SHADOW_SCALE_SHIFT= -fmacro-prefix-map=./= -Wall -Wundef -Werror=strict-prototypes -Wno-trigraphs -fno-strict-aliasing -fno-common -fshort-wchar -fno-PIE -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Wno-format-security -std=gnu11 -mgeneral-regs-only -DCONFIG_CC_HAS_K_CONSTRAINT=1 -Wno-psabi -mabi=lp64 -fno-asynchronous-unwind-tables -fno-unwind-tables -mbranch-protection=none -Wa,-march=armv8.5-a -DARM64_ASM_ARCH='"armv8.5-a"' -DKASAN_SHADOW_SCALE_SHIFT= -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-address-of-packed-member -O2 -fno-allow-store-data-races -Wframe-larger-than=2048 -fstack-protector-strong -Wno-main -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-stack-clash-protection -fpatchable-function-entry=2 -Wvla -Wno-pointer-sign -Wcast-function-type -Wno-stringop-truncation -Wno-stringop-overflow -Wno-restrict -Wno-maybe-uninitialized -Werror -Wno-array-bounds -Wno-alloc-size-larger-than -Wimplicit-fallthrough=5 -fno-strict-overflow -fno-stack-check -fconserve-stack -Werror=date-time -Werror=incompatible-pointer-types -Werror=designated-init -Wno-packed-not-aligned -g -fno-var-tracking -femit-struct-debug-baseonly -mstack-protector-guard=sysreg -mstack-protector-guard-reg=sp_el0 -mstack-protector-guard-offset=1392 -I ./../../src/drivers/net/wireless/intel/iwlwifi/dvm/../  -DMODULE  -DKBUILD_BASENAME='"main"' -DKBUILD_MODNAME='"iwldvm"' -D__KBUILD_MODNAME=kmod_iwldvm -c -o ../../src/drivers/net/wireless/intel/iwlwifi/dvm/main.o ../../src/drivers/net/wireless/intel/iwlwifi/dvm/main.c  
+  ./scripts/check-local-export ../../src/drivers/net/wireless/intel/iwlwifi/dvm/main.o
+make: Entering directory '/task/build/headers/linux-headers-6.1.99-rk3576'
+make: Leaving directory '/task/build/headers/linux-headers-6.1.99-rk3576'
+make: Entering directory '/task/build/headers/linux-headers-6.1.99-rk3576'
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/main.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/rs.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/mac80211.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/ucode.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/tx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/lib.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/calib.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/tt.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/sta.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/rx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/power.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/scan.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/rxon.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/devices.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/led.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/fw.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/nvm.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/ops.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/phy-ctxt.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/mac-ctxt.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/utils.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/rx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/tx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/binding.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/quota.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/sta.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/sf.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/scan.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/time-event.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/rs.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/rs-fw.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/power.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/coex.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/tt.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/offloading.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/tdls.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-responder.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/rfi.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/led.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/d3.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-io.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-drv.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-debug.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-read.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-eeprom-parse.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-phy-db.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/drv.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/rx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/tx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/trans.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/ctxt-info-gen3.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/trans-gen2.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-trans.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/queue/tx.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/img.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/notif-wait.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/rs.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/dbg.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/pnvm.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/dump.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/1000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/2000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/5000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/6000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/7000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/8000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/9000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/cfg/22000.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/paging.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/smem.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/init.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/fw/uefi.o
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwl-devtrace.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwlwifi.o
+  MODPOST ../../src/drivers/net/wireless/intel/iwlwifi/Module.symvers
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.mod.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/dvm/iwldvm.ko
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwlwifi.mod.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+  CC [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.mod.o
+  LD [M]  ../../src/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+make: Leaving directory '/task/build/headers/linux-headers-6.1.99-rk3576'

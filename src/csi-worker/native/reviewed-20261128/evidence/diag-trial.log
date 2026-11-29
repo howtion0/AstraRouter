@@ -1,0 +1,35 @@
+2026-11-28T16:43:56+08:00
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Stock modules restored; original runtime restored; coordinator must verify PHY/AP.
+active
+phase=loading date=2026-11-28T16:42:40+08:00
+Candidate MVM loaded; original runtime restarted. Automatic stock rollback remains armed.
+phase=ap_ready date=2026-11-28T16:42:48+08:00
+phase=associated state=/var/lib/astra-csi-trial.diag-20261128 date=2026-11-28T16:42:49+08:00
+phase=capturing date=2026-11-28T16:43:17+08:00
+rearm=1 date=2026-11-28T16:43:17+08:00
+phase=before_disable rearm=1
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=3 last_rc=0 last_flags=0xf requested_enabled=1
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=4 last_rc=0 last_flags=0xe requested_enabled=0
+rearm=2 date=2026-11-28T16:43:22+08:00
+phase=before_disable rearm=2
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=6 last_rc=0 last_flags=0xf requested_enabled=1
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=7 last_rc=0 last_flags=0xe requested_enabled=0
+rearm=3 date=2026-11-28T16:43:27+08:00
+phase=before_disable rearm=3
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=9 last_rc=0 last_flags=0xf requested_enabled=1
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=10 last_rc=0 last_flags=0xe requested_enabled=0
+capture_rc=0
+headers=0 chunks=0 invalid=0 identity_mismatch=0 expired=0 sent=0 no_subscriber=0 raw_headers=0 raw_chunks=0 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=1 last_rc=0 last_flags=0x6 requested_enabled=0
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=11 last_rc=0 last_flags=0xe requested_enabled=0
+{"subscribed":true}
+{"sample":1,"headerBytes":272,"dataBytes":416,"format":"opaque-csiraw-v1"}
+capture ended samples=1; zero samples is NOT CSI success; opaque data needs decoder validation
+phase=capture_done date=2026-11-28T16:43:47+08:00
+board_https_rc=28
+phase=rollback date=2026-11-28T16:43:56+08:00
+2026-11-28T16:43:56+08:00
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Stock modules restored; original runtime restored; coordinator must verify PHY/AP.

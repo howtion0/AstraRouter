@@ -1,0 +1,33 @@
+# Baseline (no-CSI) vendor iwlwifi build summary, 2026-11-28
+
+## Inputs (SHA256 verified == INPUTS-READY.md)
+- linux-headers-6.1.99-rk3576-4.tar  fe80172d2563f5b6cb6cf207ce2a266efcc78b79e87b56dd2a161fd8f2593868
+- kernel-iwlwifi-1eb5e0460564d8092d039e1ea817a7be35900ffd.tar.gz  f40c9f95d0b7bd66cf74f37d61ec45a326010249fb80a2b6ebc6f656728ffea0
+- unpacked .config sha256 == board 2c5e9f5c...
+- unpacked Module.symvers sha256 == board a2345fd4...
+
+## Key finding: absolute M= fails; relative M= works
+- PORTING.md template used absolute M= and failed at dvm/main.c: iwl-eeprom-read.h not found.
+  Root cause: iwlwifi sub-Makefiles use `-I $(srctree)/$(src)/../`; with absolute M,
+  $(src) is absolute so $(srctree)/$(src) concatenates wrongly.
+- Working entry (relative M from the headers -C dir):
+  make -C build/headers/linux-headers-6.1.99-rk3576 \
+    M=../../src/drivers/net/wireless/intel/iwlwifi \
+    ARCH=arm64 CROSS_COMPILE=/opt/toolchain/bin/aarch64-none-linux-gnu- -j1 modules
+  (inside compile.sh container: -C /task/build/headers/... M=../../src/...)
+
+## Result: SUCCESS (compile only, not loaded)
+- exit code 0 (logs/build-exit.log 2026-11-28T14:04:23 rc=0)
+- Built: iwlwifi.ko, dvm/iwldvm.ko, mvm/iwlmvm.ko (ARM aarch64 ELF)
+- vermagic: 6.1.99-rk3576 SMP mod_unload aarch64
+- depends: iwldvm/iwlmvm -> iwlwifi; iwlwifi -> (none, cfg80211/mac80211 built-in)
+- undefined symbols: iwlwifi 179 / iwldvm 119 / iwlmvm 249, ALL resolved (0 unresolved)
+  against target Module.symvers (15496 exports) + built iwlwifi exports (88 == board's 88)
+- cfg80211/mac80211 exports present in target vmlinux symvers, incl.
+  __cfg80211_alloc_event_skb and cfg80211_vendor_cmd_get_sender (needed by CSI port)
+
+## Notes for CSI phase (NOT done this round)
+- vendor-cmd.o was NOT compiled: stock mvm/Makefile gates it on CONFIG_IWLMEI,
+  which is unset in target .config. IAX CSI vendor subcmd lives in mvm/vendor-cmd.c;
+  porting must adjust this build gate (plus add the CSI datapath files).
+- All products unloaded; AP/CSI frames/FTM runtime NOT verified.

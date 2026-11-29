@@ -1,0 +1,30 @@
+{
+  "macDelivery": "/Users/howtion/Desktop/lubancat-build-env-20261128/csi-baseline",
+  "archiveBytes": 2704209,
+  "archiveSha256": "92a9c223e3ee6508c2f07f78fed448b873e55ca7f99f37853c8fc9237063afe3",
+  "modules": [
+    {
+      "name": "iwlwifi.ko",
+      "bytes": 3224824,
+      "sha256": "39761a41f3a8d92fc862297b6652e6352ebe0104594a52f5db3af242345a6320"
+    },
+    {
+      "name": "iwldvm.ko",
+      "bytes": 1678240,
+      "sha256": "26f95d88bffac1de8d1df4985381acd132bd5083e3d01eaebdd51f9fa1055fbd"
+    },
+    {
+      "name": "iwlmvm.ko",
+      "bytes": 3527568,
+      "sha256": "021970b152b953df96fb113a5ababe26ceb8d6c1e4265397f2572188d3c412c0"
+    }
+  ],
+  "rawAgentLog": "/Users/howtion/Desktop/lubancat-build-env-20261128/csi-baseline/logs/agent.jsonl",
+  "rawAgentLogSha256": "5d9c9f8825d7c1bc6c193ccb10249012819ac82e72e34932e1fba5b01db5424f",
+  "rawAgentLogBytes": 16606056,
+  "remote": "/home/howtion/tasks/astrarouter-csi-20261128",
+  "piFinalExit": 0,
+  "compileExit": 0,
+  "driverLoaded": false,
+  "CSIImplemented": false
+}

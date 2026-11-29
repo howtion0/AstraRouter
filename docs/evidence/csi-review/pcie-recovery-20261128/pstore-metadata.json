@@ -1,0 +1,6 @@
+{
+  "bytes": 60586,
+  "sha256": "df2a8cf8eafea9832f10b8a88ab4dd890a08e5280906526b4bd11fcd9043ca01",
+  "nonPrintableOrNonASCIIBytes": 4179,
+  "note": "Corrupt retained console bytes; do not interpret absence of legible panic as proof of no panic."
+}

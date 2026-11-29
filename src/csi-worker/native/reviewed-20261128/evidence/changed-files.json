@@ -1,0 +1,11 @@
+[
+  "drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h",
+  "drivers/net/wireless/intel/iwlwifi/fw/file.h",
+  "drivers/net/wireless/intel/iwlwifi/mvm/Makefile",
+  "drivers/net/wireless/intel/iwlwifi/mvm/csi-control.c",
+  "drivers/net/wireless/intel/iwlwifi/mvm/csi-reassembly.h",
+  "drivers/net/wireless/intel/iwlwifi/mvm/csi.c",
+  "drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+  "drivers/net/wireless/intel/iwlwifi/mvm/mvm.h",
+  "drivers/net/wireless/intel/iwlwifi/mvm/ops.c"
+]

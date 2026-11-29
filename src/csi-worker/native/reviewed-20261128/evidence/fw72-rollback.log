@@ -1,0 +1,6 @@
+2026-11-28T17:23:55+08:00
+firmware lookup restore verified; original_empty=True
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+/lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode: OK
+Verified stock firmware revision/core/MVM/lookup restored; original runtime restarted.

@@ -1,0 +1,24 @@
+phase=loading date=2026-11-28T16:33:47+08:00
+Candidate MVM loaded; original runtime restarted. Automatic stock rollback remains armed.
+phase=ap_ready date=2026-11-28T16:33:55+08:00
+phase=associated state=/var/lib/astra-csi-trial.rearm-20261128 date=2026-11-28T16:34:14+08:00
+phase=capturing date=2026-11-28T16:34:24+08:00
+rearm=1 date=2026-11-28T16:34:24+08:00
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0
+rearm=2 date=2026-11-28T16:34:29+08:00
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0
+rearm=3 date=2026-11-28T16:34:34+08:00
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0
+capture_rc=0
+headers=0 chunks=0 invalid=0 identity_mismatch=0 expired=0 sent=0 no_subscriber=0
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0
+{"subscribed":true}
+{"sample":1,"headerBytes":272,"dataBytes":416,"format":"opaque-csiraw-v1"}
+capture ended samples=1; zero samples is NOT CSI success; opaque data needs decoder validation
+phase=capture_done date=2026-11-28T16:34:54+08:00
+board_https_rc=0
+phase=rollback date=2026-11-28T16:35:00+08:00
+2026-11-28T16:35:00+08:00
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Stock modules restored; original runtime restored; coordinator must verify PHY/AP.

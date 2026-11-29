@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\ProgramData\AstraRouter\kali-api-forward\kali-api-connect.py", line 65, in <module>
+    if __name__ == '__main__': asyncio.run(main())
+                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\ProgramData\AstraRouter\kali-api-forward\kali-api-connect.py", line 62, in main
+    os.replace(tmp,WORK/'proxy-status.json')
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'C:\\ProgramData\\AstraRouter\\kali-api-forward\\proxy-status.tmp' -> 'C:\\ProgramData\\AstraRouter\\kali-api-forward\\proxy-status.json'

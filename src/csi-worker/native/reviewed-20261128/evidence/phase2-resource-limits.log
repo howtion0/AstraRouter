@@ -1,0 +1,190 @@
+2026-11-28T14:25:57+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=active
+MainPID=285422
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128.service
+CPUQuotaPerSecUSec=2s
+MemoryMax=402653184
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128 memory.current 88530944
+astrarouter-csi-20261128 memory.max 402653184
+astrarouter-csi-20261128 memory.swap.max 0
+astrarouter-csi-20261128 cpu.max 200000 100000
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=285417
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 856064
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=285829 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T14:43:59+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=active
+MainPID=287470
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128.service
+CPUQuotaPerSecUSec=2s
+MemoryMax=402653184
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128 memory.current 122433536
+astrarouter-csi-20261128 memory.max 402653184
+astrarouter-csi-20261128 memory.swap.max 0
+astrarouter-csi-20261128 cpu.max 200000 100000
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=287463
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 647168
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=292261 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T15:25:05+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=306594
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 606208
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=306666 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T15:29:33+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=306594
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 671744
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=310298 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T15:36:33+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=306594
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 720896
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=313446 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T15:38:51+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=306594
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 720896
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=315394 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1
+2026-11-28T15:40:35+08:00
+Id=astrarouter-csi-20261128.service
+ActiveState=inactive
+MainPID=0
+ControlGroup=
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+Id=astrarouter-csi-20261128-monitor.service
+ActiveState=active
+MainPID=306594
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/astrarouter-csi-20261128-monitor.service
+CPUQuotaPerSecUSec=100ms
+MemoryMax=33554432
+MemorySwapMax=0
+CPUAffinity=0-1
+astrarouter-csi-20261128-monitor memory.current 729088
+astrarouter-csi-20261128-monitor memory.max 33554432
+astrarouter-csi-20261128-monitor memory.swap.max 0
+astrarouter-csi-20261128-monitor cpu.max 10000 100000
+State=running PID=316339 Memory=939524096 MemorySwapTotal=939524096 CPUs=2000000000 Cpuset=0,1
+compile memory.max 939524096
+compile memory.swap.max 0
+compile cpu.max 200000 100000
+compile cpuset.cpus.effective 0-1

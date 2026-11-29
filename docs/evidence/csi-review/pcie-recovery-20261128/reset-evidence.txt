@@ -1,0 +1,186 @@
+/sys/fs/pstore:
+total 0
+drwxr-x---  2 root root 0 Nov 28 15:25 .
+drwxr-xr-x 11 root root 0 Nov 28 15:25 ..
+
+/var/lib/systemd/pstore:
+total 72
+drwxr-xr-x  2 root root  4096 Nov 28 15:25 .
+drwxr-xr-x 10 root root  4096 Nov 28 12:44 ..
+-rw-------  1 root root 60586 Nov 28 15:25 console-ramoops-0
+-rw-------  1 root root     8 Nov 28 15:25 pmsg-ramoops-0
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -6 444caa455cd2468383edd13df721f450 Fri 2025-05-30 01:04:02 CST Fri 2025-05-30 01:04:06 CST
+ -5 09615a0c7d02443bbcb5947fa935f90f Fri 2025-05-30 01:04:02 CST Fri 2025-05-30 01:16:17 CST
+ -4 70d54c14e28a48d3880baccd0eda95f2 Fri 2025-05-30 01:16:32 CST Fri 2025-05-30 01:25:14 CST
+ -3 042626d0c0484f4ab04c09589a52c83a Fri 2025-05-30 01:25:48 CST Mon 2026-06-01 03:20:20 CST
+ -2 c72b6578ff87466fbf501e63a36c0250 Fri 2025-05-30 01:04:02 CST Fri 2025-05-30 01:53:05 CST
+ -1 406c74ccab3945cc9dea4c40bedd75a1 Fri 2025-05-30 01:04:02 CST Fri 2025-05-30 01:28:44 CST
+  0 17b43f1863db43df9137599b27502c93 Fri 2025-05-30 01:29:00 CST Fri 2025-05-30 03:08:43 CST
+May 30 01:13:48 lubancat systemd-journald[370]: File /var/log/journal/fe1e755ab8b342d38df255b1b2536d46/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+Nov 27 23:26:20 lubancat systemd-journald[370]: Time jumped backwards, rotating.
+Nov 28 00:10:46 lubancat systemd-fstab-generator[220641]: Ignoring "noauto" option for root device
+Nov 28 00:10:49 lubancat systemd-fstab-generator[220812]: Ignoring "noauto" option for root device
+Nov 28 00:13:01 lubancat systemd-fstab-generator[228524]: Ignoring "noauto" option for root device
+Nov 28 00:18:57 lubancat systemd-fstab-generator[248748]: Ignoring "noauto" option for root device
+Nov 28 00:19:00 lubancat systemd-fstab-generator[248929]: Ignoring "noauto" option for root device
+Nov 28 00:28:04 lubancat systemd-fstab-generator[281932]: Ignoring "noauto" option for root device
+Nov 28 00:28:06 lubancat systemd-fstab-generator[282085]: Ignoring "noauto" option for root device
+Nov 28 00:31:20 lubancat systemd-fstab-generator[294756]: Ignoring "noauto" option for root device
+Nov 28 00:51:26 lubancat systemd-fstab-generator[361144]: Ignoring "noauto" option for root device
+Nov 28 00:51:29 lubancat systemd-fstab-generator[361293]: Ignoring "noauto" option for root device
+Nov 28 00:51:31 lubancat systemd-fstab-generator[361456]: Ignoring "noauto" option for root device
+Nov 28 01:23:32 lubancat systemd-fstab-generator[466554]: Ignoring "noauto" option for root device
+Nov 28 01:23:35 lubancat systemd-fstab-generator[466719]: Ignoring "noauto" option for root device
+Nov 28 01:23:38 lubancat systemd-fstab-generator[466902]: Ignoring "noauto" option for root device
+Nov 28 01:33:16 lubancat systemd-fstab-generator[498919]: Ignoring "noauto" option for root device
+Nov 28 02:49:15 lubancat kernel: tun: Universal TUN/TAP device driver, 1.6
+Nov 28 02:57:03 lubancat systemd-fstab-generator[773525]: Ignoring "noauto" option for root device
+Nov 28 02:59:10 lubancat kernel: IPv6: ADDRCONF(NETDEV_CHANGE): under-a: link becomes ready
+Nov 28 02:59:11 lubancat kernel: IPv6: ADDRCONF(NETDEV_CHANGE): under-b: link becomes ready
+Nov 28 02:59:48 lubancat kernel: IPv6: ADDRCONF(NETDEV_CHANGE): under-a: link becomes ready
+Nov 28 02:59:49 lubancat kernel: IPv6: ADDRCONF(NETDEV_CHANGE): under-b: link becomes ready
+Nov 28 03:02:01 lubancat systemd-fstab-generator[791402]: Ignoring "noauto" option for root device
+Nov 28 03:02:03 lubancat systemd-fstab-generator[791567]: Ignoring "noauto" option for root device
+Nov 28 03:02:06 lubancat systemd-fstab-generator[791750]: Ignoring "noauto" option for root device
+Nov 28 03:43:23 lubancat systemd-fstab-generator[936605]: Ignoring "noauto" option for root device
+Nov 28 12:33:35 lubancat systemd-fstab-generator[2665183]: Ignoring "noauto" option for root device
+Nov 28 12:38:57 lubancat systemd-fstab-generator[2685719]: Ignoring "noauto" option for root device
+Nov 28 12:40:23 lubancat systemd-fstab-generator[2691495]: Ignoring "noauto" option for root device
+Nov 28 12:44:21 lubancat kernel: usb 1-1.5: new full-speed USB device number 3 using xhci-hcd
+Nov 28 12:44:21 lubancat systemd-fstab-generator[2706445]: Ignoring "noauto" option for root device
+Nov 28 12:44:21 lubancat kernel: usb 1-1.5: New USB device found, idVendor=8087, idProduct=0032, bcdDevice= 0.00
+Nov 28 12:44:21 lubancat kernel: usb 1-1.5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Nov 28 12:44:21 lubancat kernel: usbcore: registered new interface driver btusb
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Device revision is 0
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Secure boot is enabled
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: OTP lock is enabled
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: API lock is enabled
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Debug lock is disabled
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Bootloader timestamp 2019.40 buildtype 1 build 38
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Found device firmware: intel/ibt-0041-0041.sfi
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Boot Address: 0x100800
+Nov 28 12:44:21 lubancat kernel: Bluetooth: hci0: Firmware Version: 91-33.24
+Nov 28 12:44:24 lubancat kernel: Bluetooth: hci0: command 0xfc09 tx timeout
+Nov 28 12:44:24 lubancat kernel: Bluetooth: hci0: Failed to send firmware data (-110)
+Nov 28 12:44:24 lubancat kernel: Bluetooth: hci0: Intel reset sent to retry FW download
+Nov 28 12:44:25 lubancat kernel: usb 1-1.5: USB disconnect, device number 3
+Nov 28 12:44:26 lubancat kernel: usb 1-1.5: new full-speed USB device number 4 using xhci-hcd
+Nov 28 12:44:26 lubancat kernel: usb 1-1.5: device descriptor read/64, error -71
+Nov 28 12:44:26 lubancat kernel: usb 1-1.5: New USB device found, idVendor=8087, idProduct=0032, bcdDevice= 0.00
+Nov 28 12:44:26 lubancat kernel: usb 1-1.5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Device revision is 0
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Secure boot is enabled
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: OTP lock is enabled
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: API lock is enabled
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Debug lock is disabled
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Bootloader timestamp 2019.40 buildtype 1 build 38
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Found device firmware: intel/ibt-0041-0041.sfi
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Boot Address: 0x100800
+Nov 28 12:44:26 lubancat kernel: Bluetooth: hci0: Firmware Version: 91-33.24
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Waiting for firmware download to complete
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Firmware loaded in 1332421 usecs
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Waiting for device to boot
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Device booted in 26239 usecs
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Found Intel DDC parameters: intel/ibt-0041-0041.ddc
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Applying Intel DDC parameters completed
+Nov 28 12:44:28 lubancat kernel: Bluetooth: hci0: Firmware timestamp 2024.33 buildtype 1 build 81755
+Nov 28 12:44:28 lubancat kernel: Bluetooth: MGMT ver 1.22
+Nov 28 12:44:31 lubancat kernel: usb 1-1.5: USB disconnect, device number 4
+Nov 28 12:44:31 lubancat kernel: usb 1-1.5: new full-speed USB device number 5 using xhci-hcd
+Nov 28 12:44:31 lubancat kernel: usb 1-1.5: New USB device found, idVendor=8087, idProduct=0032, bcdDevice= 0.00
+Nov 28 12:44:31 lubancat kernel: usb 1-1.5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Nov 28 12:44:31 lubancat kernel: Bluetooth: hci0: Firmware timestamp 2024.33 buildtype 1 build 81755
+Nov 28 12:44:31 lubancat kernel: Bluetooth: hci0: Found device firmware: intel/ibt-0041-0041.sfi
+Nov 28 12:44:31 lubancat kernel: Bluetooth: hci0: Boot Address: 0x100800
+Nov 28 12:44:31 lubancat kernel: Bluetooth: hci0: Firmware Version: 91-33.24
+Nov 28 12:44:31 lubancat kernel: Bluetooth: hci0: Firmware already loaded
+Nov 28 12:44:31 lubancat kernel: Bluetooth: MGMT ver 1.22
+Nov 28 12:44:58 lubancat kernel: usb 1-1.5: USB disconnect, device number 5
+Nov 28 12:44:58 lubancat kernel: usb 1-1.5: new full-speed USB device number 6 using xhci-hcd
+Nov 28 12:44:58 lubancat kernel: usb 1-1.5: New USB device found, idVendor=8087, idProduct=0032, bcdDevice= 0.00
+Nov 28 12:44:58 lubancat kernel: usb 1-1.5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Nov 28 12:44:58 lubancat kernel: Bluetooth: hci0: Firmware timestamp 2024.33 buildtype 1 build 81755
+Nov 28 12:44:58 lubancat kernel: Bluetooth: hci0: Found device firmware: intel/ibt-0041-0041.sfi
+Nov 28 12:44:58 lubancat kernel: Bluetooth: hci0: Boot Address: 0x100800
+Nov 28 12:44:58 lubancat kernel: Bluetooth: hci0: Firmware Version: 91-33.24
+Nov 28 12:44:58 lubancat kernel: Bluetooth: hci0: Firmware already loaded
+Nov 28 12:44:58 lubancat kernel: Bluetooth: MGMT ver 1.22
+Nov 28 12:45:02 lubancat kernel: usb 1-1.5: USB disconnect, device number 6
+Nov 28 12:45:02 lubancat kernel: usb 1-1.5: new full-speed USB device number 7 using xhci-hcd
+Nov 28 12:45:03 lubancat kernel: usb 1-1.5: New USB device found, idVendor=8087, idProduct=0032, bcdDevice= 0.00
+Nov 28 12:45:03 lubancat kernel: usb 1-1.5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+Nov 28 12:45:03 lubancat kernel: Bluetooth: hci0: Firmware timestamp 2024.33 buildtype 1 build 81755
+Nov 28 12:45:03 lubancat kernel: Bluetooth: hci0: Found device firmware: intel/ibt-0041-0041.sfi
+Nov 28 12:45:03 lubancat kernel: Bluetooth: hci0: Boot Address: 0x100800
+Nov 28 12:45:03 lubancat kernel: Bluetooth: hci0: Firmware Version: 91-33.24
+Nov 28 12:45:03 lubancat kernel: Bluetooth: hci0: Firmware already loaded
+Nov 28 12:45:03 lubancat kernel: Bluetooth: MGMT ver 1.22
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: invalid prsnt-gpios property in node
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: can't get current limit.
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: max MSI vector is 32
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: host bridge /pcie@2a200000 ranges:
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie:      err 0x0020000000..0x00200fffff -> 0x0020000000
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie:       IO 0x0020100000..0x00201fffff -> 0x0020100000
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie:      MEM 0x0020200000..0x0020ffffff -> 0x0020200000
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie:      MEM 0x0900000000..0x097fffffff -> 0x0900000000
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: iATU unroll: enabled
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: iATU regions: 8 ob, 8 ib, align 64K, limit 8G
+Nov 28 12:53:46 lubancat kernel: rk_pcie_establish_link: 10 callbacks suppressed
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: PCIe Linking... LTSSM is 0x3
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: PCIe Link up, LTSSM is 0x130011
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: PCIe Gen.2 x1 link up
+Nov 28 12:53:46 lubancat kernel: rk-pcie 2a200000.pcie: PCI host bridge to bus 0000:00
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:00: root bus resource [bus 00-0f]
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:00: root bus resource [??? 0x20000000-0x200fffff flags 0x0]
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:00: root bus resource [io  0x0000-0xfffff] (bus address [0x20100000-0x201fffff])
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:00: root bus resource [mem 0x20200000-0x20ffffff]
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:00: root bus resource [mem 0x900000000-0x97fffffff]
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0: [1d87:3576] type 01 class 0x060400
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0: supports D1 D2
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+Nov 28 12:53:46 lubancat kernel: pci_bus 0000:01: busn_res: can not insert [bus 01-ff] under [bus 00-0f] (conflicts with (null) [bus 00-0f])
+Nov 28 12:53:46 lubancat kernel: pci 0000:01:00.0: [8086:2725] type 00 class 0x028000
+Nov 28 12:53:46 lubancat kernel: pci 0000:01:00.0: reg 0x10: [mem 0x00000000-0x00003fff 64bit]
+Nov 28 12:53:46 lubancat kernel: pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0: BAR 8: assigned [mem 0x20200000-0x202fffff]
+Nov 28 12:53:46 lubancat kernel: pci 0000:01:00.0: BAR 0: assigned [mem 0x20200000-0x20203fff 64bit]
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+Nov 28 12:53:46 lubancat kernel: pci 0000:00:00.0:   bridge window [mem 0x20200000-0x202fffff]
+Nov 28 12:53:46 lubancat kernel: pcieport 0000:00:00.0: PME: Signaling with IRQ 105
+Nov 28 12:53:46 lubancat kernel: Intel(R) Wireless WiFi driver for Linux
+Nov 28 12:53:46 lubancat kernel: iwlwifi 0000:01:00.0: enabling device (0000 -> 0002)
+Nov 28 12:53:46 lubancat kernel: iwlwifi 0000:01:00.0: api flags index 2 larger than supported by driver
+Nov 28 12:53:46 lubancat kernel: iwlwifi 0000:01:00.0: TLV_FW_FSEQ_VERSION: FSEQ Version: 0.0.2.36
+Nov 28 12:53:46 lubancat kernel: iwlwifi 0000:01:00.0: loaded firmware version 72.a764baac.0 ty-a0-gf-a0-72.ucode op_mode iwlmvm
+Nov 28 12:53:46 lubancat kernel: iwlwifi 0000:01:00.0: Detected Intel(R) Wi-Fi 6 AX210 160MHz, REV=0x420
+Nov 28 12:53:46 lubancat kernel: thermal thermal_zone6: power_allocator: sustainable_power will be estimated
+Nov 28 12:53:46 lubancat kernel: thermal thermal_zone6: failed to read out thermal zone (-61)
+Nov 28 12:53:47 lubancat kernel: iwlwifi 0000:01:00.0: loaded PNVM version 16611aa6
+Nov 28 12:53:47 lubancat kernel: iwlwifi 0000:01:00.0: Detected RF GF, rfid=0x10d000
+Nov 28 12:53:47 lubancat kernel: iwlwifi 0000:01:00.0: base HW address: 6c:4c:e2:10:13:e1
+Nov 28 13:09:37 lubancat systemd-fstab-generator[2797117]: Ignoring "noauto" option for root device
+Nov 28 13:15:42 lubancat kernel: IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
+Nov 28 13:53:35 lubancat kernel: iwlwifi 0000:01:00.0: Unhandled alg: 0x3000707
+Nov 28 13:53:35 lubancat kernel: iwlwifi 0000:01:00.0: Unhandled alg: 0x3000707
+Nov 28 13:53:35 lubancat kernel: iwlwifi 0000:01:00.0: Unhandled alg: 0x3000707
+Nov 28 15:23:27 lubancat systemd-fstab-generator[3258771]: Ignoring "noauto" option for root device
+-- No entries --
+/sys/class/watchdog/watchdog0/bootstatus
+/sys/class/watchdog/watchdog0/status
+/sys/class/watchdog/watchdog0/identity
+/sys/class/watchdog/watchdog0/state
+/sys/class/watchdog/watchdog0/nowayout
+/sys/class/watchdog/watchdog0/timeout
+
+STDERR
+cat: /sys/class/watchdog/watchdog0/bootstatus: No such file or directory
+cat: /sys/class/watchdog/watchdog0/status: No such file or directory
+cat: /sys/class/watchdog/watchdog0/identity: No such file or directory
+cat: /sys/class/watchdog/watchdog0/state: No such file or directory
+cat: /sys/class/watchdog/watchdog0/nowayout: No such file or directory
+cat: /sys/class/watchdog/watchdog0/timeout: No such file or directory
+
+EXIT 1

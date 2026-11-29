@@ -21,3 +21,9 @@ Pi 384MiB RAM，Swap0；监控32MiB RAM，Swap0；编译Docker896MiB RAM，Swap0
 ## 交付与停止
 每阶段更新STATUS.md。保存ENVIRONMENT.md、SOURCES.md、HANDOFF.md、patches/、scripts/、logs/（完整命令、退出码）、artifacts/（SHA/file/readelf/modinfo/符号核对）。只能声明真实基线或局部模块编译通过，所有产物均未加载、AP/CSI帧/FTM运行未验证。失败区分来源/缺依赖/网络/资源/编译代码不兼容。
 缺精确源码/输入、资源不足或完成第一阶段即写明确阻碍/结论并退出；无需持续等待Mac在线。退出自动停止本任务编译容器和监控，保留文件。不要自动重启后恢复。
+
+## 本次恢复补充
+Windows独立计划任务提供仅DeepSeek API的CONNECT出口；本Pi unit HTTP(S)_PROXY=127.0.0.1:17898，不能借此下载其他依赖。阅读reference/SOURCE-MATCH.md：官方tag linux-6.1.99-4 commit1eb5e0460564d8092d039e1ea817a7be35900ffd仅候选，不是运行源码精确证明；旧32112b是2026年commit不可误当-4。目标headers中fixdep/modpost已核实x86-64适合Kali，但输入尚需协调者转入。CONFIG_MODVERSIONS未设置、CRC全0不能证明ABI。STATUS原网络阻碍现已做无凭据TLS验证恢复，请由你实际响应/研究后更新；不要认为旧CLI0代表通过。
+
+## 最新范围优先
+必须阅读reference/INPUTS-READY.md：R2/R3已到，R1仅partial可供研究，本轮只构建无CSI厂商iwlwifi基线，结束即退出，不继续移植/安装。

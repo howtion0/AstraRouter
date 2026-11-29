@@ -1,0 +1,55 @@
+# Stage-1 input/resource verification (real commands + results), 2026-11-28
+# All read-only; no build, no driver changes.
+
+date -Is
+hostname; uname -m
+
+# --- resource limits (this Pi unit's cgroup) ---
+awk -F: '{print $3}' /proc/self/cgroup
+# memory.max=402653184 (384MiB), memory.current≈333545472, memory.swap.max=0
+# cpu.max=200000/100000 (2 CPU), pids.max=128
+
+# --- host-level resources ---
+free -m
+# total 7638, available ~3047 (host); swap 7886 (host) — NOT available to this cgroup (swap.max=0)
+df -h /home/howtion/tasks/astrarouter-csi-20261128
+# 226G total, 24G available, >5GiB requirement OK
+
+# --- inputs/ build/ artifacts/ patches/ ---
+ls -la inputs build artifacts patches
+# ALL EMPTY — no IAX source, no target headers, no vendor source transferred yet
+
+# --- local kernel sources that exist but do NOT match 6.1.99-rk3576-4 ---
+# (a) old task sparse DTS tree
+git -C /home/howtion/tasks/lubancat-build-env-20261127/build/kernel-6.1 log -1 --format='%H %ci %s'
+# 32112b00d20a7b72b59ad21b068c1541da6fc0d2 2026-11-17 (after 2025-08 build; NOT -4)
+# (b) rk3566 SDK kernel (other project, read-only)
+grep -E '^(VERSION|PATCHLEVEL|SUBLEVEL|EXTRAVERSION)' /home/howtion/rk3566/sdk/kernel-6.1/Makefile
+# VERSION=6 PATCHLEVEL=1 SUBLEVEL=141 EXTRAVERSION=  => 6.1.141, rk3566/rk3568 (stan-rkr7), NOT rk3576 6.1.99
+git -C /home/howtion/rk3566/sdk/kernel-6.1 describe --tags
+# linux-6.1-stan-rkr7-4-g1e5deed8940d
+
+# --- no IAX source anywhere on this host ---
+find /home/howtion -maxdepth 8 -iname '*iax*' -o -name 'vendor-cmd.c' -o -name 'location.h'
+# (no iax / iaxcsi / vendor-cmd.c matches)
+
+# --- toolchain (reusable, no request needed) ---
+/home/howtion/tasks/lubancat-build-env-20261127/build/toolchain/bin/aarch64-none-linux-gnu-gcc --version
+# aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621
+# du: 652M; matches board compiler (GCC 10.3.1 / binutils 2.36.1)
+
+# --- network egress (bounded TLS probe) ---
+timeout 8 curl -sS -o /dev/null -w 'api.deepseek.com=%{http_code} %{remote_ip}\n' https://api.deepseek.com/
+# 401 127.0.0.1  (DeepSeek-only CONNECT proxy 127.0.0.1:17898 works; TLS established)
+timeout 8 curl -sS -o /dev/null -w 'github-via-proxy=%{http_code}\n' https://github.com/
+# CONNECT tunnel failed, response 403 (proxy is DeepSeek-only; cannot fetch sources)
+timeout 8 env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY curl -sS -o /dev/null -w 'github-direct=%{http_code}\n' https://github.com/
+# TLS connect error unexpected EOF (no direct egress)
+
+# --- board reachable (ping only, read-only) ---
+ping -c1 -W2 10.42.76.124
+# 64 bytes from 10.42.76.124: 0.648 ms (board up; no SSH creds for direct header extraction)
+
+# --- docker base image present ---
+docker image inspect sha256:86f1a8d7b38e7a014c249cf2ca573c8ff7ce3cca128c5c06dcee758813726f90 --format '{{.Id}} {{.Architecture}}'
+# amd64 linux (ubuntu:22.04 base available for compile.sh)

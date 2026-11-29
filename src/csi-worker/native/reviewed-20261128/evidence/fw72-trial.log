@@ -1,0 +1,22 @@
+phase=loading date=2026-11-28T17:22:39+08:00
+firmware lookup apply verified; original_empty=True
+firmware lookup restore verified; original_empty=True
+Candidate MVM with verified old72 firmware loaded; global lookup restored; rollback armed.
+phase=ap_ready date=2026-11-28T17:22:50+08:00
+phase=associated state=/var/lib/astra-csi-trial.fw72-20261128 date=2026-11-28T17:23:05+08:00
+phase=capturing date=2026-11-28T17:23:16+08:00
+capture_rc=0
+headers=0 chunks=0 invalid=0 identity_mismatch=0 expired=0 sent=0 no_subscriber=0 raw_headers=0 raw_chunks=0 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=0 last_rc=0 last_flags=0x0 requested_enabled=0 host_stops=0
+headers=1 chunks=2 invalid=0 identity_mismatch=0 expired=0 sent=1 no_subscriber=0 raw_headers=1 raw_chunks=2 ignored_disabled=0 ignored_version=0 restarts=0 config_sends=2 last_rc=0 last_flags=0x0 requested_enabled=0 host_stops=1
+{"subscribed":true}
+{"sample":1,"headerBytes":272,"dataBytes":416,"format":"opaque-csiraw-v1"}
+capture ended samples=1; zero samples is NOT CSI success; opaque data needs decoder validation
+phase=capture_done date=2026-11-28T17:23:46+08:00
+board_https_rc=28
+phase=rollback date=2026-11-28T17:23:55+08:00
+2026-11-28T17:23:55+08:00
+firmware lookup restore verified; original_empty=True
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+/lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode: OK
+Verified stock firmware revision/core/MVM/lookup restored; original runtime restarted.

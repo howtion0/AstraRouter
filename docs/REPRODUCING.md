@@ -13,6 +13,17 @@ npm test
 
 这会构建六个模块并运行测试，不启动热点、模型或 VPN。生成文件在各模块 `dist/`；它们是可再生缓存，不进 Git。生产运行只有 Controller 的一个 Node 进程，各 TS 模块通过 Worker Threads 运行。`setup` 不另启常驻进程。
 
+源码快照和产物哈希可离线复核：
+
+```sh
+python3 scripts/verify-source-snapshots.py
+cc -O2 -Wall -Wextra -o /tmp/csi-reassembly-test \
+  src/csi-worker/native/reviewed-20261128/tests/csi-reassembly-test.c
+/tmp/csi-reassembly-test
+```
+
+`scripts/verify-pi-source.py` 需要 `vendor/pi-source` 中的 npm tarball 缓存（缺失时会联网下载到忽略 Git 的目录）。CSI 的 ARM64 模块只能在与 `6.1.99-rk3576` 匹配的 headers/工具链下重建，不能把 Mac 测试当作板端通过。
+
 不能把 Mac 测试当作板端通过。2026-11-28 本机和板端各 93 项测试通过，另有鉴权 API 与服务崩溃恢复实测，见 [Controller 证据](evidence/controller/)。这不是 24 小时稳定性认证。
 
 ## 对应源码和产物
@@ -25,7 +36,7 @@ npm test
 | agent-worker | 自己的 TS + [Pi SDK 源码](../src/agent-worker/upstream/) | npm build:agent；依赖根 lockfile | 曾真实 DeepSeek 调用通过，不代表自动工具执行 |
 | npu-worker | TS loop 共用 Pi SDK；[C# 原生候选源码](../src/npu-worker/native/rkllm-chat/) | npm build:npu；native/build.sh；候选 DLL 在 artifacts | C# 构建成功；完整 skills 决策质量未通过 |
 | tailscaled | [用户态 WireGuard 源码](../src/tailscaled/native/) | Debian 精确源包/构建说明；ARM64 deb 在 native/artifacts | 已安装并与 Windows 真实握手；非完整 Tailscale |
-| csi-worker | [厂商 iwlwifi 子树 + CSI 修改](../src/csi-worker/native/reviewed-20261128/) | 独立 patch、C 测试、交叉构建脚本、ARM64 ko | 构建和静态审查通过；真实采样单独验收 |
+| csi-worker | [厂商 iwlwifi 子树 + CSI 修改](../src/csi-worker/native/reviewed-20261128/) | 独立 patch、C 测试、交叉构建脚本、ARM64 ko、collector | 构建/静态测试通过；真实单帧已取得，连续采集未通过 |
 
 上游源码快照是只读参考或受记录补丁约束的构建输入，不用于夸大自研代码量；许可证和署名在各目录保留。Pi SDK 快照从实际 npm source map 还原，与锁定版本对应，但不是完整上游 monorepo；运行仍只安装根目录这一套依赖。
 

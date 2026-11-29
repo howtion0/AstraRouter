@@ -1,0 +1,4 @@
+MemAvailable:    2490584 kB
+Slab:             101644 kB
+SUnreclaim:        50716 kB
+Percpu:             4672 kB

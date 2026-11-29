@@ -1,0 +1,28 @@
+Runtime trial failed before CSI activation. Root cause: vendor command policy NULL; vendor core.c line934 rejects it. Stock rollback succeeded.
+[ 1896.505309] WARNING: CPU: 0 PID: 114562 at net/wireless/core.c:934 wiphy_register+0x70c/0x984
+[ 1896.505468] pc : wiphy_register+0x70c/0x984
+[ 1896.505777]  wiphy_register+0x70c/0x984
+[ 1896.505799]  ieee80211_register_hw+0x73c/0xbf0
+[ 1896.505816]  iwl_mvm_mac_setup_register+0x8f8/0xb10 [iwlmvm]
+[ 1896.505966]  iwl_mvm_start_post_nvm+0x54/0xcc [iwlmvm]
+[ 1896.506059]  iwl_op_mode_mvm_start+0x704/0x83c [iwlmvm]
+[ 1896.506208]  iwl_opmode_register+0x7c/0xf0 [iwlwifi]
+[ 1896.506248]  iwl_mvm_init+0x54/0x1000 [iwlmvm]
+[ 1896.836268] WARNING: CPU: 0 PID: 114562 at net/wireless/core.c:934 wiphy_register+0x70c/0x984
+[ 1896.836430] pc : wiphy_register+0x70c/0x984
+[ 1896.836772]  wiphy_register+0x70c/0x984
+[ 1896.836797]  ieee80211_register_hw+0x73c/0xbf0
+[ 1896.836819]  iwl_mvm_mac_setup_register+0x8f8/0xb10 [iwlmvm]
+[ 1896.836973]  iwl_mvm_start_post_nvm+0x54/0xcc [iwlmvm]
+[ 1896.837090]  iwl_op_mode_mvm_start+0x704/0x83c [iwlmvm]
+[ 1896.837268]  iwl_opmode_register+0x7c/0xf0 [iwlwifi]
+[ 1896.837317]  iwl_mvm_init+0x54/0x1000 [iwlmvm]
+[ 1897.191376] WARNING: CPU: 7 PID: 114562 at net/wireless/core.c:934 wiphy_register+0x70c/0x984
+[ 1897.191667] pc : wiphy_register+0x70c/0x984
+[ 1897.192295]  wiphy_register+0x70c/0x984
+[ 1897.192340]  ieee80211_register_hw+0x73c/0xbf0
+[ 1897.192374]  iwl_mvm_mac_setup_register+0x8f8/0xb10 [iwlmvm]
+[ 1897.192587]  iwl_mvm_start_post_nvm+0x54/0xcc [iwlmvm]
+[ 1897.192777]  iwl_op_mode_mvm_start+0x704/0x83c [iwlmvm]
+[ 1897.193046]  iwl_opmode_register+0x7c/0xf0 [iwlwifi]
+[ 1897.193125]  iwl_mvm_init+0x54/0x1000 [iwlmvm]

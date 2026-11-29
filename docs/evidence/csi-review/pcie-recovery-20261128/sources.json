@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/LubanCat/kernel/1eb5e0460564d8092d039e1ea817a7be35900ffd/drivers/pci/controller/dwc/pcie-dw-rockchip.c",
+    "sha256": "48781233e9ea4d105c02974ebd97769ecd713e33fa005f2d1fe751dad3b9797e",
+    "bytes": 61836,
+    "accessedAt": "2026-11-28T15:42:43.568450+08:00",
+    "localCache": "/Users/howtion/Library/Caches/AstraRouter/sources/pcie-diagnostic-1eb5e046/pcie-dw-rockchip.c",
+    "sourceMatch": "Official fixed candidate commit; exact running kernel build commit remains unproven."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/LubanCat/kernel/1eb5e0460564d8092d039e1ea817a7be35900ffd/drivers/regulator/core.c",
+    "sha256": "27b127306f16c30ed09e009cbdc90b58a68dc514db1fdc911adb467772ff963d",
+    "bytes": 172449,
+    "accessedAt": "2026-11-28T15:43:01.646741+08:00",
+    "localCache": "/Users/howtion/Library/Caches/AstraRouter/sources/pcie-diagnostic-1eb5e046/core.c",
+    "sourceMatch": "Official fixed candidate commit; exact running kernel build commit remains unproven."
+  },
+  {
+    "url": "https://raw.githubusercontent.com/LubanCat/kernel/1eb5e0460564d8092d039e1ea817a7be35900ffd/arch/arm64/boot/dts/rockchip/rk3576-lubancat-3.dts",
+    "sha256": "a0a9096ab580a6c5135e5c1f41fd38f7f29eab56e603f5db53a08586f2bfe25f",
+    "bytes": 18491,
+    "accessedAt": "2026-11-28T15:43:05.388689+08:00",
+    "localCache": "/Users/howtion/Library/Caches/AstraRouter/sources/pcie-diagnostic-1eb5e046/rk3576-lubancat-3.dts",
+    "sourceMatch": "Official fixed candidate commit; exact running kernel build commit remains unproven."
+  }
+]

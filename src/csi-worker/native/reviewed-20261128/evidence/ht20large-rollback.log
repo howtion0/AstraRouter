@@ -1,0 +1,5 @@
+2026-11-28T19:34:09+08:00
+/opt/astra-router/deploy/run-router.sh: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+Verified original wrapper and stock MVM restored; original runtime restarted.
