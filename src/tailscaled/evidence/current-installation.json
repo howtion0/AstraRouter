@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-11-28T07:36:31.443336+00:00",
+  "sourceHashesMatch": true,
+  "localSha256": {
+    "src/tailscaled/PACKAGES.json": "78e69b88358510c60e38ed2b1f8d484baa030d5ffbaf5c2dbdd843b3e10ffc00",
+    "src/tailscaled/backend.ts": "9805df5127bff030e28698fb8093ec1be949c52f13f0847f75b2ff1cb13da336",
+    "src/tailscaled/cli.ts": "fd6cb62efd9f8929765370b10494d2c98d9b5a0b8e5b8e53f290a43ec3e05205",
+    "src/tailscaled/plan.ts": "e6815f075e3d6693464c725ea5d2219741d488ee1a58e0c878700e852eb48a84",
+    "src/tailscaled/scripts/prepare-config.sh": "531adb2004b98cea0d313132de0b623c3cd82c9b2492d6d7f54d4c4516be4749",
+    "src/tailscaled/tests/backend.test.ts": "f83dc18eeb8600e73017b6d2815424ce157a1079603a9950ef909c90b32bfdcb",
+    "src/tailscaled/tests/plan.test.ts": "ba23946efc801232d8ef2027c6b5f7a55a2415efbc2a66d05232325c02839272",
+    "src/tailscaled/tests/worker.test.ts": "0be3677294897e5bb60c7ba9a181b00e41b7ec8034e7c017a49109b68a247fe5",
+    "src/tailscaled/tsconfig.json": "4d7983e14fd4ba1d754fb72f3e18d852f8bc496c77618fb097a1d344ccf941ac",
+    "src/tailscaled/worker.ts": "4f6052a490870fc5132b716eb42d6dddc22476e53c3b5c402c884151e23f55cc"
+  },
+  "boardSha256": {
+    "src/tailscaled/PACKAGES.json": "78e69b88358510c60e38ed2b1f8d484baa030d5ffbaf5c2dbdd843b3e10ffc00",
+    "src/tailscaled/backend.ts": "9805df5127bff030e28698fb8093ec1be949c52f13f0847f75b2ff1cb13da336",
+    "src/tailscaled/cli.ts": "fd6cb62efd9f8929765370b10494d2c98d9b5a0b8e5b8e53f290a43ec3e05205",
+    "src/tailscaled/plan.ts": "e6815f075e3d6693464c725ea5d2219741d488ee1a58e0c878700e852eb48a84",
+    "src/tailscaled/scripts/prepare-config.sh": "531adb2004b98cea0d313132de0b623c3cd82c9b2492d6d7f54d4c4516be4749",
+    "src/tailscaled/tests/backend.test.ts": "f83dc18eeb8600e73017b6d2815424ce157a1079603a9950ef909c90b32bfdcb",
+    "src/tailscaled/tests/plan.test.ts": "ba23946efc801232d8ef2027c6b5f7a55a2415efbc2a66d05232325c02839272",
+    "src/tailscaled/tests/worker.test.ts": "0be3677294897e5bb60c7ba9a181b00e41b7ec8034e7c017a49109b68a247fe5",
+    "src/tailscaled/tsconfig.json": "4d7983e14fd4ba1d754fb72f3e18d852f8bc496c77618fb097a1d344ccf941ac",
+    "src/tailscaled/worker.ts": "4f6052a490870fc5132b716eb42d6dddc22476e53c3b5c402c884151e23f55cc"
+  },
+  "probeExitCode": 0,
+  "probeOutput": "2026-11-28T15:36:28+08:00\nwireguard-go\t0.0.20220316-1+b4\nwireguard-tools\t1.0.20210914-1+b1\n    PID   RSS     ELAPSED COMMAND\n   6387  5216       09:43 wireguard-go\nwg-astra\n1795851309\n11564\t10820\nPING 10.88.0.1 (10.88.0.1) 56(84) bytes of data.\n64 bytes from 10.88.0.1: icmp_seq=1 ttl=128 time=28.9 ms\n64 bytes from 10.88.0.1: icmp_seq=2 ttl=128 time=287 ms\n64 bytes from 10.88.0.1: icmp_seq=3 ttl=128 time=111 ms\n\n--- 10.88.0.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2001ms\nrtt min/avg/max/mdev = 28.897/142.321/286.754/107.528 ms\n",
+  "probeStderr": "",
+  "scope": "wireguard-go on RK3576 to Windows simulated hub; not public-cloud or home-subnet forwarding proof"
+}

@@ -18,15 +18,15 @@
 
 | 目录 | 责任 |
 | --- | --- |
-| [src/controller](src/controller) | 单进程宿主、线程生命周期、云调用限额和持久化队列 |
+| [src/controller](src/controller) | 单进程宿主、监督、日志、API、调度、队列、内存监控、消息总线与网关 |
 | [src/router](src/router) | 小型管理网页、配置校验、原生网络后端适配 |
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](src/csi-worker) | CSI / FTM 只读硬件预检；AX210 已枚举，采集驱动待适配 |
+| [src/csi-worker](src/csi-worker) | CSI / FTM 预检、候选驱动完整源码、ARM64 模块与采集验证 |
 | [src/setup](src/setup) | 初始化入口说明；实际安装脚本在 scripts |
 
-第三方源码不复制进仓库：见 [上游导读](docs/UPSTREAM.md)。本项目自己的适配与控制代码仍可直接阅读。
+源码、构建入口与产物按模块归档：见 [复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载。
 
 ## 开发与部署
 
@@ -52,3 +52,5 @@ Router板端构建/配置/API测试通过；Pi SDK真实DeepSeek文本调用通�
 AX210 已枚举并绑定 iwlwifi，CSI 预检线程已运行；AP 已启动，真实手机 WPA2 握手与 DHCP 通过；修复出口后，小米手机在蜂窝关闭、绑定Wi-Fi源地址条件下，DNS及真实HTTPS访问通过。AP 吞吐、CSI、FTM尚未验证。无需重编内核的wireguard-go已安装；板端与Windows模拟云端真实握手，Mac经Windows访问板SSH和网页通过。公网云端、手机完整VPN和家庭子网转发尚未验证。不宣称24小时稳定性、重启后恢复或完整家庭自动化已验证。
 
 要继续研究无线：直接使用 [CSI/FTM交接Prompt](docs/CSI-FTM-HANDOFF.md)。
+
+最新 Controller：Mac 和板端测试各 93 项通过；本地鉴权 API 与服务崩溃自动拉起已实测。证据见 [controller](docs/evidence/controller/)。2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 已重新枚举并恢复热点。不能将这次人工重探测当作自动开机恢复通过。

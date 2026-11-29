@@ -1,0 +1,6 @@
+router	src/router/tsconfig.json	src/router/dist	src/router/dist/server.js
+agent-worker	src/agent-worker/tsconfig.json	src/agent-worker/dist	src/agent-worker/dist/thread.js
+npu-worker	src/npu-worker/tsconfig.json	src/npu-worker/dist	src/npu-worker/dist/loop.js
+controller	src/controller/tsconfig.json	src/controller/dist	src/controller/dist/main.js
+tailscaled	src/tailscaled/tsconfig.json	src/tailscaled/dist	src/tailscaled/dist/worker.js
+csi-worker	src/csi-worker/tsconfig.json	src/csi-worker/dist	src/csi-worker/dist/worker.js

@@ -1,0 +1,7 @@
+Notes for wireguard-go
+----------------------
+
+Upstream wireguard-go includes a directory tun/netstack which
+is a separate Go module.  This module is not used by the wireguard build.
+It's also not used anywhere else in Debian.  It has extensive dependencies,
+including gvisor and k8s, and therefore is not supported in this package.

@@ -1,0 +1,9 @@
+# Work/build output is local; the small pinned source archives are intentional.
+.work/
+build/
+__pycache__/
+!archives/*.tar.gz
+!archives/*.tar.xz
+# macOS ignorecase can let the repository's data/ rule hide upstream Haskell Data/.
+!sources/wireguard-tools/contrib/external-tests/haskell/src/Data/
+!sources/wireguard-tools/contrib/external-tests/haskell/src/Data/**

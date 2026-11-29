@@ -1,0 +1,30 @@
+{
+  "packages": [
+    {
+      "name": "wireguard-go",
+      "version": "0.0.20220316-1+b4",
+      "architecture": "arm64",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard-go/wireguard-go_0.0.20220316-1+b4_arm64.deb",
+      "sha256": "b2321ad498293ca2264afde55ea9e5b063156a6e130a2da4766b320559c6d1f5",
+      "bytes": 755212,
+      "path": "artifacts/debian-arm64/wireguard-go_0.0.20220316-1+b4_arm64.deb",
+      "Source": "wireguard-go (0.0.20220316-1)",
+      "Built-Using": "golang-1.19 (= 1.19.8-2), golang-go.crypto (= 1:0.4.0-1), golang-golang-x-net (= 1:0.7.0+dfsg-1), golang-golang-x-sys (= 0.3.0-1)",
+      "producedBy": "Debian distribution; NOT compiled by AstraRouter"
+    },
+    {
+      "name": "wireguard-tools",
+      "version": "1.0.20210914-1+b1",
+      "architecture": "arm64",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard/wireguard-tools_1.0.20210914-1+b1_arm64.deb",
+      "sha256": "83ad3d2aa77b22485adc72bcc674e5919e915e6400e6e5435547a9355e16b9a5",
+      "bytes": 89272,
+      "path": "artifacts/debian-arm64/wireguard-tools_1.0.20210914-1+b1_arm64.deb",
+      "Source": "wireguard (1.0.20210914-1)",
+      "Built-Using": null,
+      "producedBy": "Debian distribution; NOT compiled by AstraRouter"
+    }
+  ],
+  "installedOnBoard": true,
+  "recompiledByProject": false
+}

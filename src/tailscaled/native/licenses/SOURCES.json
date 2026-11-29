@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Go-runtime-BSD.txt",
+    "url": "https://raw.githubusercontent.com/golang/go/go1.19.8/LICENSE",
+    "bytes": 1479,
+    "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  {
+    "file": "golang-x-crypto-BSD.txt",
+    "url": "https://raw.githubusercontent.com/golang/crypto/v0.4.0/LICENSE",
+    "bytes": 1479,
+    "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  {
+    "file": "golang-x-net-BSD.txt",
+    "url": "https://raw.githubusercontent.com/golang/net/v0.7.0/LICENSE",
+    "bytes": 1479,
+    "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  {
+    "file": "golang-x-sys-BSD.txt",
+    "url": "https://raw.githubusercontent.com/golang/sys/v0.3.0/LICENSE",
+    "bytes": 1479,
+    "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  {
+    "file": "LGPL-2.1.txt",
+    "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt",
+    "bytes": 26419,
+    "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+  }
+]

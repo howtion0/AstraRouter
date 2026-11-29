@@ -1,0 +1,4 @@
+build/
+source/bin/
+source/obj/
+source/config.json

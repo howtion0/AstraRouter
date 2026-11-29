@@ -5,7 +5,7 @@ NODE=/home/cat/.local/opt/node-v24.22.3-linux-arm64/bin/node
 "$NODE" "$ROOT/node_modules/typescript/bin/tsc" -p "$ROOT/src/router/tsconfig.json"
 "$NODE" --test "$ROOT"/src/router/dist/tests/*.test.js
 # Standalone diagnostic installer. The integrated controller normally owns runtime.
-UPSTREAM=${ASTRA_LNXROUTER_SOURCE:-$HOME/.cache/astra-router/lnxrouter-70c73efda0270ee76fa2ea9fb6ed12c255d01678}
+UPSTREAM=${ASTRA_LNXROUTER_SOURCE:-$ROOT/src/router/upstream/linux-router/lnxrouter}
 EXPECTED=f3c3c30cbfaf411cafa72094c0bb9bfa4b9e1979b0b0581914c7a98edfbb7480
 printf '%s  %s\n' "$EXPECTED" "$UPSTREAM" | sha256sum -c -
 sudo install -d -m 700 /var/lib/astra-router /var/lib/astra-router/shm

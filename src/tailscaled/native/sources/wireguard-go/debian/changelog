@@ -1,0 +1,25 @@
+wireguard-go (0.0.20220316-1) unstable; urgency=medium
+
+  * Team upload
+  * New upstream release
+  * Add uscan watch file
+  * Update Standards-Version to 4.6.1 (no changes)
+  * Drop golang-golang.zx2c4-go118-netip-dev.
+    Not needed for go1.18
+  * Rename binary name to wireguard-go (Closes: #1006276)
+    Keep it consistent with upstream
+  * Skip format test (Closes: #1017305)
+
+ -- Shengjing Zhu <zhsj@debian.org>  Tue, 23 Aug 2022 12:04:09 +0800
+
+wireguard-go (0.0.20220117-2) unstable; urgency=medium
+
+  * Source-only upload for testing migration.
+
+ -- John Goerzen <jgoerzen@complete.org>  Wed, 16 Feb 2022 08:21:53 -0600
+
+wireguard-go (0.0.20220117-1) unstable; urgency=medium
+
+  * Initial release (Closes: #1004021)
+
+ -- John Goerzen <jgoerzen@complete.org>  Wed, 19 Jan 2022 07:31:49 -0600

@@ -1,0 +1,8 @@
+PASS src/agent-worker/upstream/pi-sdk/SOURCES.json entries=220
+PASS src/csi-worker/native/reviewed-20261128/artifacts/SHA256SUMS entries=2
+PASS src/npu-worker/native/rkllm-chat/SHA256SUMS entries=90
+PASS src/tailscaled/native/SOURCES.json entries=254
+PASS src/tailscaled/native/artifacts/debian-arm64/SHA256SUMS entries=2
+PASS src/tailscaled/native/licenses/SOURCES.json entries=5
+Verified 573 entries across 6 manifests; failed/unverified=0.
+Hashes verify local consistency only, not publisher signatures, licences, ABI, or runtime correctness.

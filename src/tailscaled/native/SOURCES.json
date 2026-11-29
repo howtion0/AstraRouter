@@ -1,0 +1,1564 @@
+{
+  "accessDate": "2026-11-28",
+  "binarySourceMapping": [
+    {
+      "binary": "wireguard-go",
+      "binaryVersion": "0.0.20220316-1+b4",
+      "source": "wireguard-go",
+      "sourceVersion": "0.0.20220316-1",
+      "builtUsing": [
+        "golang-1.19 (= 1.19.8-2)",
+        "golang-go.crypto (= 1:0.4.0-1)",
+        "golang-golang-x-net (= 1:0.7.0+dfsg-1)",
+        "golang-golang-x-sys (= 0.3.0-1)"
+      ]
+    },
+    {
+      "binary": "wireguard-tools",
+      "binaryVersion": "1.0.20210914-1+b1",
+      "source": "wireguard",
+      "sourceVersion": "1.0.20210914-1"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "package": "wireguard-go",
+      "file": "wireguard-go_0.0.20220316-1.dsc",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard-go/wireguard-go_0.0.20220316-1.dsc",
+      "bytes": 1724,
+      "sha256": "1e50bc14a790d6979accdc0af236e14946aafec6c127236dbd770ee6e1bde52d",
+      "verification": "self-computed DSC hash; OpenPGP signature not verified in this Mac session"
+    },
+    {
+      "package": "wireguard-go",
+      "file": "wireguard-go_0.0.20220316.orig.tar.gz",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard-go/wireguard-go_0.0.20220316.orig.tar.gz",
+      "bytes": 128313,
+      "sha256": "3b9567cf0c3c0736e63deb5cc35e2081151d2df016fa0412aab1303bc7aa3dde",
+      "verification": "matched SHA256 and size in downloaded Debian DSC"
+    },
+    {
+      "package": "wireguard-go",
+      "file": "wireguard-go_0.0.20220316-1.debian.tar.xz",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard-go/wireguard-go_0.0.20220316-1.debian.tar.xz",
+      "bytes": 3088,
+      "sha256": "b05c3a1f17a98d002d266c35b68df291f9748eab30503ff1db4be041ad0705d2",
+      "verification": "matched SHA256 and size in downloaded Debian DSC"
+    },
+    {
+      "package": "wireguard-tools",
+      "file": "wireguard_1.0.20210914-1.dsc",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard/wireguard_1.0.20210914-1.dsc",
+      "bytes": 2044,
+      "sha256": "cf28d805d3ad834d713e43eb5c354c0cb762504c5c739eb17725c16ccb00da43",
+      "verification": "self-computed DSC hash; OpenPGP signature not verified in this Mac session"
+    },
+    {
+      "package": "wireguard-tools",
+      "file": "wireguard_1.0.20210914.orig.tar.xz",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard/wireguard_1.0.20210914.orig.tar.xz",
+      "bytes": 99796,
+      "sha256": "e7d89a601978dddb3cfa33a91cb8f4001dbaabb3da7f570811a7d09c22a509d9",
+      "verification": "matched SHA256 and size in downloaded Debian DSC"
+    },
+    {
+      "package": "wireguard-tools",
+      "file": "wireguard_1.0.20210914-1.debian.tar.xz",
+      "url": "https://deb.debian.org/debian/pool/main/w/wireguard/wireguard_1.0.20210914-1.debian.tar.xz",
+      "bytes": 11312,
+      "sha256": "604df7f42b438569888b9d76f3222c026b138236b762d2ab2e643b4a6b4c3600",
+      "verification": "matched SHA256 and size in downloaded Debian DSC"
+    }
+  ],
+  "snapshotState": "pristine upstream plus Debian packaging; Debian quilt patches not applied",
+  "builtByAstraRouter": false,
+  "snapshotFiles": [
+    {
+      "path": "sources/wireguard-go/.gitignore",
+      "type": "file",
+      "bytes": 13,
+      "sha256": "eae694fdf2de9ff918b6f08ef39c14ede3e1cd824dacd8bed14ead04e2098ef7"
+    },
+    {
+      "path": "sources/wireguard-go/LICENSE",
+      "type": "file",
+      "bytes": 1023,
+      "sha256": "91276db973f25602d1aa43491f59cbc84cb88e6f151e1d0cc82a755563ce0195"
+    },
+    {
+      "path": "sources/wireguard-go/Makefile",
+      "type": "file",
+      "bytes": 827,
+      "sha256": "db8cc30fdacd00debc82b30251a8eefe516f4aef51f6b97a02fe988f0b8347db"
+    },
+    {
+      "path": "sources/wireguard-go/README.md",
+      "type": "file",
+      "bytes": 3903,
+      "sha256": "c8aec03cd3301956882c7fa2bc48b79e603f0d282dd842ca83ae60aedf34b049"
+    },
+    {
+      "path": "sources/wireguard-go/conn/bind_linux.go",
+      "type": "file",
+      "bytes": 11569,
+      "sha256": "3a3add5c39d263987308b9864dfe1390b2aa4dbfa5c600919875d56be39b0870"
+    },
+    {
+      "path": "sources/wireguard-go/conn/bind_std.go",
+      "type": "file",
+      "bytes": 4437,
+      "sha256": "0d58b6b76165209f035aae993578b5b87855f1da4688169e70d5842ab6540b64"
+    },
+    {
+      "path": "sources/wireguard-go/conn/bind_windows.go",
+      "type": "file",
+      "bytes": 14694,
+      "sha256": "26d8511692f3544b25ef4c0facee328e88f6e73a32b422171c3d5fd9edf56230"
+    },
+    {
+      "path": "sources/wireguard-go/conn/bindtest/bindtest.go",
+      "type": "file",
+      "bytes": 3041,
+      "sha256": "6cc4961ca7c25a092151457f35b222b85245a1b68994c64221de71e6960cb3fe"
+    },
+    {
+      "path": "sources/wireguard-go/conn/boundif_android.go",
+      "type": "file",
+      "bytes": 622,
+      "sha256": "ca8f24d935e052af0fbac31dae50f30cf0286dd5037471e95aa256f2bccdf028"
+    },
+    {
+      "path": "sources/wireguard-go/conn/conn.go",
+      "type": "file",
+      "bytes": 3724,
+      "sha256": "9c96338addbb7e2b954a77e65b213db3fcc0ec78ea2d7b813333927b88bb8e23"
+    },
+    {
+      "path": "sources/wireguard-go/conn/default.go",
+      "type": "file",
+      "bytes": 202,
+      "sha256": "3b9f64fb92ea012fbcb50773e4bbaa897acdd4fc5459719a5ed16b28ad835daa"
+    },
+    {
+      "path": "sources/wireguard-go/conn/mark_default.go",
+      "type": "file",
+      "bytes": 227,
+      "sha256": "68b3beca13269209cd624463362cce0cdac2957286dc4936e24ccadd660874f6"
+    },
+    {
+      "path": "sources/wireguard-go/conn/mark_unix.go",
+      "type": "file",
+      "bytes": 1174,
+      "sha256": "7538d0b95405dc4685a1f5aec4e730ef7ba1ba341cfce975c942aa3843c682fb"
+    },
+    {
+      "path": "sources/wireguard-go/conn/winrio/rio_windows.go",
+      "type": "file",
+      "bytes": 7606,
+      "sha256": "38208d4f97f742ac598f8133a6b958ac1c11cc0c41c62f9ba75e0caba20ab424"
+    },
+    {
+      "path": "sources/wireguard-go/debian/changelog",
+      "type": "file",
+      "bytes": 799,
+      "sha256": "7df7ca9d7eba3ca208b9e439c50045479e659644a504adea3bad366eb96e9757"
+    },
+    {
+      "path": "sources/wireguard-go/debian/control",
+      "type": "file",
+      "bytes": 1564,
+      "sha256": "2ee69b960b5fce22f52f2f6aca52f70f981c6a2f2e5fac409c5947851c32cfa3"
+    },
+    {
+      "path": "sources/wireguard-go/debian/copyright",
+      "type": "file",
+      "bytes": 1552,
+      "sha256": "3d814cf0bbcd173e6066ed2405b167c94772df70e205248feffabdd4a6e706fa"
+    },
+    {
+      "path": "sources/wireguard-go/debian/gbp.conf",
+      "type": "file",
+      "bytes": 50,
+      "sha256": "9ff5bfa3cd9656a6711fe638cd24ba1bfb2dd546b672b1e9eb6a0c126fcc3857"
+    },
+    {
+      "path": "sources/wireguard-go/debian/gitlab-ci.yml",
+      "type": "file",
+      "bytes": 277,
+      "sha256": "a1549d9995b002c8583eafb17f18326402fed48c465605265852d8baa1934691"
+    },
+    {
+      "path": "sources/wireguard-go/debian/golang-golang.zx2c4-wireguard-dev.README.Debian",
+      "type": "file",
+      "bytes": 333,
+      "sha256": "6c7ea661726e430840643b49172e4fca6077fdbecd6269bce2fc784350bc2385"
+    },
+    {
+      "path": "sources/wireguard-go/debian/golang-golang.zx2c4-wireguard-dev.install",
+      "type": "file",
+      "bytes": 10,
+      "sha256": "4f8883aa9e553937de8a3fe1218b357f34b334b02bc4eb7a994a2c9c382bd440"
+    },
+    {
+      "path": "sources/wireguard-go/debian/patches/0001-Skip-format-test.patch",
+      "type": "file",
+      "bytes": 530,
+      "sha256": "c7ddae8303c3ccb6b95d65dd20e18a5fefd19d9f9f85ed35f1cd24c2545c2934"
+    },
+    {
+      "path": "sources/wireguard-go/debian/patches/series",
+      "type": "file",
+      "bytes": 28,
+      "sha256": "d8d16d7b3d3c5541fb74ced38aefca2d7f05c3ef4712bbf9ba03192431bb54ba"
+    },
+    {
+      "path": "sources/wireguard-go/debian/rules",
+      "type": "file",
+      "bytes": 207,
+      "sha256": "e2ec790e395d4103098992731eb794f7717f7f93f55988ff70798ecd0d71d8ac"
+    },
+    {
+      "path": "sources/wireguard-go/debian/source/format",
+      "type": "file",
+      "bytes": 12,
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
+    {
+      "path": "sources/wireguard-go/debian/watch",
+      "type": "file",
+      "bytes": 116,
+      "sha256": "8837107d101bb58d2fedc90dd642b1d4400be13ccbab1600808b955b618bd44e"
+    },
+    {
+      "path": "sources/wireguard-go/debian/wireguard-go.docs",
+      "type": "file",
+      "bytes": 10,
+      "sha256": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d"
+    },
+    {
+      "path": "sources/wireguard-go/debian/wireguard-go.install",
+      "type": "file",
+      "bytes": 8,
+      "sha256": "5afd130d6d03c8c12e124ce767ed367ce303c84605fc32727db31534cb4e3916"
+    },
+    {
+      "path": "sources/wireguard-go/device/alignment_test.go",
+      "type": "file",
+      "bytes": 1880,
+      "sha256": "793620c1916a9ea44796d09c98b11da056ead91e260df4a14417a44d812cf811"
+    },
+    {
+      "path": "sources/wireguard-go/device/allowedips.go",
+      "type": "file",
+      "bytes": 6745,
+      "sha256": "374c6aae6a1c9fc5a386dd029bbb453e30f37fb5271c29d9c71590f22266b05a"
+    },
+    {
+      "path": "sources/wireguard-go/device/allowedips_rand_test.go",
+      "type": "file",
+      "bytes": 2942,
+      "sha256": "7207018a26b98894fd1c2edf8814dc73c1c05e41be72c6c272a174da3e6de927"
+    },
+    {
+      "path": "sources/wireguard-go/device/allowedips_test.go",
+      "type": "file",
+      "bytes": 6174,
+      "sha256": "d0c9ca76cbbe7a64bf12f2b3a9d3ed30cfa341a95e13e84fcf313be4476d902e"
+    },
+    {
+      "path": "sources/wireguard-go/device/bind_test.go",
+      "type": "file",
+      "bytes": 1039,
+      "sha256": "9fcfc89cf3c7cf67179b7bca003f1c06b25b7eaf8d4f054e8d54cbca625c2d53"
+    },
+    {
+      "path": "sources/wireguard-go/device/channels.go",
+      "type": "file",
+      "bytes": 3352,
+      "sha256": "43c4257d7d1b24976c2a13d54449dd61e68e4de7bb8ce7f7cb5ce73b054ce609"
+    },
+    {
+      "path": "sources/wireguard-go/device/constants.go",
+      "type": "file",
+      "bytes": 1233,
+      "sha256": "06eb60dc741836356f614af28d5b68bbe7f79260065fdf629b300d2f6e405630"
+    },
+    {
+      "path": "sources/wireguard-go/device/cookie.go",
+      "type": "file",
+      "bytes": 4535,
+      "sha256": "d3ba3fbd4ff75e829d9458a81799e08d08b93446518eb2908336a9001de644e7"
+    },
+    {
+      "path": "sources/wireguard-go/device/cookie_test.go",
+      "type": "file",
+      "bytes": 6076,
+      "sha256": "97fac08c072bd0dce0435003855a9d09eeacfa2f0695923d31c28beb098f7964"
+    },
+    {
+      "path": "sources/wireguard-go/device/device.go",
+      "type": "file",
+      "bytes": 13297,
+      "sha256": "84d13fdee87ee708e71600f97541268e854e7ea92beaf123cbfd78f2f96d56a4"
+    },
+    {
+      "path": "sources/wireguard-go/device/device_test.go",
+      "type": "file",
+      "bytes": 10012,
+      "sha256": "2b78fb50928c5f799b65c4907b5a199576d7420f447fb7992928d1565e12feed"
+    },
+    {
+      "path": "sources/wireguard-go/device/devicestate_string.go",
+      "type": "file",
+      "bytes": 446,
+      "sha256": "46e2a3e40ff77bac348d68f723a5b00879e278972ef67709129cf6adcb9004e9"
+    },
+    {
+      "path": "sources/wireguard-go/device/endpoint_test.go",
+      "type": "file",
+      "bytes": 992,
+      "sha256": "71bb04cd06976cf36f6436a334cfdabdb6f1782d1409fa4b837a6bffd75126bc"
+    },
+    {
+      "path": "sources/wireguard-go/device/indextable.go",
+      "type": "file",
+      "bytes": 1795,
+      "sha256": "f2c38369e683ee45631684e8b0c684d9b002932c3e580082443c82669acdb290"
+    },
+    {
+      "path": "sources/wireguard-go/device/ip.go",
+      "type": "file",
+      "bytes": 380,
+      "sha256": "2295da307a9631e46f9a40e92d138521cfafa9b8777a9153cef23da9e0f280b4"
+    },
+    {
+      "path": "sources/wireguard-go/device/kdf_test.go",
+      "type": "file",
+      "bytes": 2197,
+      "sha256": "5ca0925bcf44488fa46db8edea33bb22fe98da25b5c2e0909c0f068d9255f9b0"
+    },
+    {
+      "path": "sources/wireguard-go/device/keypair.go",
+      "type": "file",
+      "bytes": 1300,
+      "sha256": "9183bb274ad47815586f0dccb4fa27797949bc46e50955d73ae5b7357906be49"
+    },
+    {
+      "path": "sources/wireguard-go/device/logger.go",
+      "type": "file",
+      "bytes": 1255,
+      "sha256": "272658357a5f2db174288e75e987168bf4e743ae73f4e8b617078d1f568e4cab"
+    },
+    {
+      "path": "sources/wireguard-go/device/misc.go",
+      "type": "file",
+      "bytes": 622,
+      "sha256": "9e70ce9239055742b192f941571d5f662e895b4c91f1bf8bdc07914474702234"
+    },
+    {
+      "path": "sources/wireguard-go/device/mobilequirks.go",
+      "type": "file",
+      "bytes": 560,
+      "sha256": "9ac2b85f175f4f2136ced247ecfccd327306f3f5e3b7a6527bfef169ce7bdc44"
+    },
+    {
+      "path": "sources/wireguard-go/device/noise-helpers.go",
+      "type": "file",
+      "bytes": 2221,
+      "sha256": "27652ddb176216daa0b03bd9cb2f6aa4bcb385272e99f04cb62ad0e9cadb468b"
+    },
+    {
+      "path": "sources/wireguard-go/device/noise-protocol.go",
+      "type": "file",
+      "bytes": 15059,
+      "sha256": "029022c55bbf34f798d35f2073648ea2d838f6fbe38fe275c2a6a7b0818aad21"
+    },
+    {
+      "path": "sources/wireguard-go/device/noise-types.go",
+      "type": "file",
+      "bytes": 1601,
+      "sha256": "b73189bb40bfdf149818855799281d56ce895a79cd32c2ca872610b5a1c8c4f1"
+    },
+    {
+      "path": "sources/wireguard-go/device/noise_test.go",
+      "type": "file",
+      "bytes": 3451,
+      "sha256": "f1d9d97165e215154c7986c7f73636a1ed29a76b6175106a1fe213290b31e90b"
+    },
+    {
+      "path": "sources/wireguard-go/device/peer.go",
+      "type": "file",
+      "bytes": 7040,
+      "sha256": "ca9b843eb469ddd8df70c43654131dd2d61d545b6f43282472f4679e0ce3532f"
+    },
+    {
+      "path": "sources/wireguard-go/device/pools.go",
+      "type": "file",
+      "bytes": 1948,
+      "sha256": "48042caa8b865d2ffeac13a32a1abfef365f7f8c9adf89628632ee2cab51f4fe"
+    },
+    {
+      "path": "sources/wireguard-go/device/pools_test.go",
+      "type": "file",
+      "bytes": 1784,
+      "sha256": "1f13a0ebd4cfc7ddfde652736069fe0d54429efaf22b121c734bf559a17e0cbe"
+    },
+    {
+      "path": "sources/wireguard-go/device/queueconstants_android.go",
+      "type": "file",
+      "bytes": 383,
+      "sha256": "bd91704ddc300ae4489510bfc008523c8f0f0d16a3a8a9edce73d70382d2723a"
+    },
+    {
+      "path": "sources/wireguard-go/device/queueconstants_default.go",
+      "type": "file",
+      "bytes": 478,
+      "sha256": "470364f455a6637f061cf6363929e8977f7872b43fd6f5ea008e223671b5330c"
+    },
+    {
+      "path": "sources/wireguard-go/device/queueconstants_ios.go",
+      "type": "file",
+      "bytes": 585,
+      "sha256": "a519fd317d1602fb522da62e632b03b2014cb9fa65c90549a4437b454583dade"
+    },
+    {
+      "path": "sources/wireguard-go/device/queueconstants_windows.go",
+      "type": "file",
+      "bytes": 429,
+      "sha256": "94d115ec9d6daab47989220fb67fa20f81241790b7c80226f6c09571fc1e7cc9"
+    },
+    {
+      "path": "sources/wireguard-go/device/race_disabled_test.go",
+      "type": "file",
+      "bytes": 163,
+      "sha256": "2f9baace51cb267c8e7f445e896381debe5212a6e9d15e26ed8a067f6a338e46"
+    },
+    {
+      "path": "sources/wireguard-go/device/race_enabled_test.go",
+      "type": "file",
+      "bytes": 161,
+      "sha256": "24c6ce03a75896e1705e949fafdcfe9e500cea37d1d58d91e781b31d2e4a2e36"
+    },
+    {
+      "path": "sources/wireguard-go/device/receive.go",
+      "type": "file",
+      "bytes": 11907,
+      "sha256": "b27fb81c28f28ea7720dd10167e3ad87d896b50b6a9443a872c759bd5367b90a"
+    },
+    {
+      "path": "sources/wireguard-go/device/send.go",
+      "type": "file",
+      "bytes": 12104,
+      "sha256": "7bf2b18866a3b95c36bc4be5013dc8680659d7eed69c6b947958dac920c6b8f0"
+    },
+    {
+      "path": "sources/wireguard-go/device/sticky_default.go",
+      "type": "file",
+      "bytes": 227,
+      "sha256": "aa29ccf48aeb1efd1ba5e050a4b21d1ffe4cbe22324dd8f2f80ca5ebd2ce831e"
+    },
+    {
+      "path": "sources/wireguard-go/device/sticky_linux.go",
+      "type": "file",
+      "bytes": 5480,
+      "sha256": "d6c9c3f954c1b7a60c735be216b38ecb4436e97ef7cc2638e16cb23140a2bf62"
+    },
+    {
+      "path": "sources/wireguard-go/device/timers.go",
+      "type": "file",
+      "bytes": 7052,
+      "sha256": "152f3c50f573db1b24ae1f86e3cc5dcdd5158b71cd20c28339a0e40f908c3a98"
+    },
+    {
+      "path": "sources/wireguard-go/device/tun.go",
+      "type": "file",
+      "bytes": 1223,
+      "sha256": "57c8c2dae665d8373156ed7a4914633eaee00529a50f2f78b79909867d073cb5"
+    },
+    {
+      "path": "sources/wireguard-go/device/uapi.go",
+      "type": "file",
+      "bytes": 11935,
+      "sha256": "8e9634adca851b8d06e945aa63ca7980ce5c49704c1f6ef29443faad0a561245"
+    },
+    {
+      "path": "sources/wireguard-go/format_test.go",
+      "type": "file",
+      "bytes": 1020,
+      "sha256": "f65a560b9738d34c84059feb72df9a189e781c931835ddbc35efd019eb6219b3"
+    },
+    {
+      "path": "sources/wireguard-go/go.mod",
+      "type": "file",
+      "bytes": 278,
+      "sha256": "15bf93186f04159dfe4f1fc0b6fe5a882d9b14d94610175eec947a42351ffd7c"
+    },
+    {
+      "path": "sources/wireguard-go/go.sum",
+      "type": "file",
+      "bytes": 848,
+      "sha256": "8fa23750c7964f5f91b82c12bf738334200308dd8ec46a8b3b54689d5de2a5e4"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/namedpipe/file.go",
+      "type": "file",
+      "bytes": 6686,
+      "sha256": "79430cc0515167dbc848cee73e92918e37cba166672b67bf9a634f15694d7737"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/namedpipe/namedpipe.go",
+      "type": "file",
+      "bytes": 12803,
+      "sha256": "32ee9961851c39d27227fe65fb584b1f79fba9605bec906a77047d443083656b"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/namedpipe/namedpipe_test.go",
+      "type": "file",
+      "bytes": 13594,
+      "sha256": "409fba1975001d150936724fb31697bef616771bf0b8b933420d423659ab0ecb"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/uapi_bsd.go",
+      "type": "file",
+      "bytes": 2606,
+      "sha256": "020878e008d3bd932343c47966bc2ae477cc4cb22eb624fb98c6366ac2bc1fe6"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/uapi_js.go",
+      "type": "file",
+      "bytes": 294,
+      "sha256": "d86418734f05c5b9df22005d7bc175de30d2431a3d4f635c40717684f1a05dc8"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/uapi_linux.go",
+      "type": "file",
+      "bytes": 2283,
+      "sha256": "3c2e2e7867880a726a50d9c24b3125d6c46fd22a69cab276a116df7399a1a13c"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/uapi_unix.go",
+      "type": "file",
+      "bytes": 1428,
+      "sha256": "91d421ad8b4bebf4df1f031b1082d3dcfc70b9119e3f2f29a6fa1b780085e7c8"
+    },
+    {
+      "path": "sources/wireguard-go/ipc/uapi_windows.go",
+      "type": "file",
+      "bytes": 1728,
+      "sha256": "6801e3a1193a77d618c5bdb2d110ad4739db6d573394b77971a6f9ab998d3d3b"
+    },
+    {
+      "path": "sources/wireguard-go/main.go",
+      "type": "file",
+      "bytes": 6111,
+      "sha256": "8c58063f67f63d91d64dec6072cf728a3449a1b263c99074c850db0a630f6058"
+    },
+    {
+      "path": "sources/wireguard-go/main_windows.go",
+      "type": "file",
+      "bytes": 2041,
+      "sha256": "f1bf67a03fdca917c39acd6aff95f7e3946939970d209d594e3ea5bfb457de11"
+    },
+    {
+      "path": "sources/wireguard-go/ratelimiter/ratelimiter.go",
+      "type": "file",
+      "bytes": 2617,
+      "sha256": "666754d66de389244d8943866d1a88878b47d485a64e09265f9c13fb95335356"
+    },
+    {
+      "path": "sources/wireguard-go/ratelimiter/ratelimiter_test.go",
+      "type": "file",
+      "bytes": 2558,
+      "sha256": "339c2ca6d63a0f90c351acda3f5207a7492125a25fd410d6058db5849eed0af6"
+    },
+    {
+      "path": "sources/wireguard-go/replay/replay.go",
+      "type": "file",
+      "bytes": 1720,
+      "sha256": "a83b4f8fc604375507449502d4cf928e0a2014de5e162f3eebacc045336b709a"
+    },
+    {
+      "path": "sources/wireguard-go/replay/replay_test.go",
+      "type": "file",
+      "bytes": 2805,
+      "sha256": "e4e6c177cf2a05cb7962c436ab6a23b71dd971351368c90bdb8922175eb646f4"
+    },
+    {
+      "path": "sources/wireguard-go/rwcancel/rwcancel.go",
+      "type": "file",
+      "bytes": 2248,
+      "sha256": "19538463cd4b3885a8610b98e581591580b9f43620eb4637889694a6c778a353"
+    },
+    {
+      "path": "sources/wireguard-go/rwcancel/rwcancel_stub.go",
+      "type": "file",
+      "bytes": 130,
+      "sha256": "6c1f6d7c2e7758c472e516173131a35f61ceff92733ad2aa80aa0575dce6d1ca"
+    },
+    {
+      "path": "sources/wireguard-go/tai64n/tai64n.go",
+      "type": "file",
+      "bytes": 858,
+      "sha256": "f8a3098b41a86aa72937cbbac0995308a0a305293351990b18e43613107ac353"
+    },
+    {
+      "path": "sources/wireguard-go/tai64n/tai64n_test.go",
+      "type": "file",
+      "bytes": 1187,
+      "sha256": "72660e54b09583d100994576c1cdf170f97ee4f9c187e19bd681484152384eb2"
+    },
+    {
+      "path": "sources/wireguard-go/tests/netns.sh",
+      "type": "file",
+      "bytes": 18704,
+      "sha256": "2ff3d5c34b062721c9d06430c1921d5e3cc677946dba4ab671ecac17a217f60e"
+    },
+    {
+      "path": "sources/wireguard-go/tun/alignment_windows_test.go",
+      "type": "file",
+      "bytes": 1969,
+      "sha256": "ff8630f1100617df9e152296c63fd36b682ab64740a78c3da9b109ce384591c8"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/examples/http_client.go",
+      "type": "file",
+      "bytes": 1181,
+      "sha256": "d6ee66496bb105a6cbcbc6aad47ea039643548149a8ebb34846f8d35b6ba3e99"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/examples/http_server.go",
+      "type": "file",
+      "bytes": 1326,
+      "sha256": "1032452b38e27a4875698e5b2b85eba4785b6392b4b04712934e8895c5600442"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/examples/ping_client.go",
+      "type": "file",
+      "bytes": 1858,
+      "sha256": "c3c0f0a1728bfbb7c94b6978759e07d4c376acaee3842402df9f04dffa2067eb"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/go.mod",
+      "type": "file",
+      "bytes": 567,
+      "sha256": "d6281e0d8abf67d315c6e721ba51b79f3d00d4e2798ca7f5c1b6e5945946a028"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/go.sum",
+      "type": "file",
+      "bytes": 99131,
+      "sha256": "c6adaa2cdce42a327c4ff3a4d6f31e1d2c29e2f4b603652782e1c713dd625ce4"
+    },
+    {
+      "path": "sources/wireguard-go/tun/netstack/tun.go",
+      "type": "file",
+      "bytes": 26867,
+      "sha256": "ae1c4c5d2a240584dc0bb4c5679fbf6a86dbb865f7448aac10b4c6f344b7ca72"
+    },
+    {
+      "path": "sources/wireguard-go/tun/operateonfd.go",
+      "type": "file",
+      "bytes": 510,
+      "sha256": "24068ad325a70af9777153e08f721b4b4a9e457b53a919996b2bc93c27c44d44"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun.go",
+      "type": "file",
+      "bytes": 903,
+      "sha256": "87f95d1d68345ca6692bee0121a809d0aeb7dd51fcf40d684fe7d1424d595b2d"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun_darwin.go",
+      "type": "file",
+      "bytes": 5845,
+      "sha256": "68c0b1662b513ae1306a0fd621717791928c036eb97ddc97251a2ae7a320e276"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun_freebsd.go",
+      "type": "file",
+      "bytes": 9632,
+      "sha256": "7735c67cf4cb1f0f9e00039fc93bec868267c4953246790744ac86105ddb1372"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun_linux.go",
+      "type": "file",
+      "bytes": 10547,
+      "sha256": "523c58039004ac1872d436b8c3917dbd06153b8882006b204a4dfc52c19601db"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun_openbsd.go",
+      "type": "file",
+      "bytes": 5854,
+      "sha256": "64112d419a8f797ca8fa8742daa80a955289faf6fcd4d632fdfbcdacf683c91a"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tun_windows.go",
+      "type": "file",
+      "bytes": 5905,
+      "sha256": "a240d46ec82960f74f822c40436c4e753735111022c715c9e463626298fa1a0e"
+    },
+    {
+      "path": "sources/wireguard-go/tun/tuntest/tuntest.go",
+      "type": "file",
+      "bytes": 3484,
+      "sha256": "f4b61e684c57ba1375911bc1ec79c88abc30040d494269a9fe1e4e38ff0a0753"
+    },
+    {
+      "path": "sources/wireguard-go/version.go",
+      "type": "file",
+      "bytes": 45,
+      "sha256": "a9137ce12d7127ff58f62b0291ca9714e7000f990b70a2892bd37801c88f6032"
+    },
+    {
+      "path": "sources/wireguard-tools/COPYING",
+      "type": "file",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "sources/wireguard-tools/README.md",
+      "type": "file",
+      "bytes": 3422,
+      "sha256": "73ad6c2eb8fae4980650dfdd97ebfd3af146a3894f7948fa3d8859ec77d65c9c"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/dns-hatchet/README",
+      "type": "file",
+      "bytes": 377,
+      "sha256": "8d399fbead9d767b906aaeaad3dff9a282c497a3a517a17217d68a8db0275461"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/dns-hatchet/apply.sh",
+      "type": "file",
+      "bytes": 311,
+      "sha256": "4a5fdc5194978296cfebec25cb9e6864b339b2af56cd3ddfe9067293bf6e3b14"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/dns-hatchet/hatchet.bash",
+      "type": "file",
+      "bytes": 1475,
+      "sha256": "19d747f00237a4651d014bba0e54ae23216c19d0df313a5ae8c5d3caf65f4cb4"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/embeddable-wg-library/Makefile",
+      "type": "file",
+      "bytes": 88,
+      "sha256": "2c9406c616ca823cadea21cda805fc9a6db4679ea98f4865116afa44589101c0"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/embeddable-wg-library/README",
+      "type": "file",
+      "bytes": 607,
+      "sha256": "5c8b4e20152f17748696d10ccfb987cfed8f000456d358f68bf94d6d59850966"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/embeddable-wg-library/test.c",
+      "type": "file",
+      "bytes": 1811,
+      "sha256": "5e1b47baaf3a78fd0a68ab14fdb1d3e6768ff278b9e8121fa6d663bc1c1c4567"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/embeddable-wg-library/wireguard.c",
+      "type": "file",
+      "bytes": 43694,
+      "sha256": "f0fef4992d318808af7150b85e3d071381c40f6ba6b51c95dd9af80fa382ceac"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/embeddable-wg-library/wireguard.h",
+      "type": "file",
+      "bytes": 2829,
+      "sha256": "e7605656fa9ea81188619c0846c9c50ed8471dc4c0b0394305c2d002e9e2e197"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/go/main.go",
+      "type": "file",
+      "bytes": 7075,
+      "sha256": "334a0ebb6ff3a5fab83098f824b98af052edf60c6c85282cfdd98ae35de75ae2"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/haskell/Setup.hs",
+      "type": "file",
+      "bytes": 46,
+      "sha256": "5066653559d4d6134b022d66a634a17fdcf8db35d28b447e581fec284afa4689"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/haskell/package.yaml",
+      "type": "file",
+      "bytes": 619,
+      "sha256": "c6dad7eeb599496cc3ef92ed981f3f1b4497adf15378ee38446a1be0216e4809"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/haskell/src/Data/Time/TAI64.hs",
+      "type": "file",
+      "bytes": 2208,
+      "sha256": "4e058389eb131c894cb08d791889973f559b14cb3321f58c3626bd37db8e4140"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/haskell/src/Main.hs",
+      "type": "file",
+      "bytes": 5444,
+      "sha256": "c734e1dfb8615e32db8ae652f5548456fefd615245f478de1a66579ae16893cf"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/haskell/stack.yaml",
+      "type": "file",
+      "bytes": 84,
+      "sha256": "9bc988a15b5a50c2cdf7266a4e01beb7af3a9524c464545cb8a1f71c2df531b0"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/python/main.py",
+      "type": "file",
+      "bytes": 3101,
+      "sha256": "ca4a0cb4e312f089d7b270f9e105dd8f24df4dba7e9ccb8042261914a36346a4"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/rust/Cargo.toml",
+      "type": "file",
+      "bytes": 263,
+      "sha256": "8fc0742ca87244ebcd8baa03f8d3cad5410da37d51adcaee09fc1d90bd6effaf"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/external-tests/rust/src/main.rs",
+      "type": "file",
+      "bytes": 5705,
+      "sha256": "d05e5285dc30ebbd0f41d48ba7daa2729ea9580ec425a40160519418ca1fa779"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-handshakes/Makefile",
+      "type": "file",
+      "bytes": 525,
+      "sha256": "2e7f353fba4ff28fd2934b7cc1d89908d093977a91747c14ad0e631a8959ceda"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-handshakes/README",
+      "type": "file",
+      "bytes": 673,
+      "sha256": "976b5e212f0e80bbf99caa06c562b6f54e0d3076c82d1403af588ff6b658568f"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-handshakes/extract-handshakes.sh",
+      "type": "file",
+      "bytes": 2222,
+      "sha256": "14b7932c8812a29780217b65e84cca51d5adfe05d515ceca688f6098ccecb637"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-handshakes/offset-finder.c",
+      "type": "file",
+      "bytes": 1266,
+      "sha256": "03f4e705b76d68ac11c53103aa5b33d76f05b400d8663cd2ee7be59729cccf92"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-keys/Makefile",
+      "type": "file",
+      "bytes": 577,
+      "sha256": "d0388cc8691e8954a1932cc5ba32a7387078a7144cf95b4929784ed8443e5699"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-keys/README",
+      "type": "file",
+      "bytes": 583,
+      "sha256": "364a7a2bceeae0e5b69f7cd01426430a65412facc5798db79d9171e6002a3fa4"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-keys/config.c",
+      "type": "file",
+      "bytes": 1471,
+      "sha256": "bf976cbc2cd6e6f8c15059d33c1510775f03eaccfb147c7ce59c912aaacdebe1"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/extract-keys/extract-keys.c",
+      "type": "file",
+      "bytes": 3281,
+      "sha256": "db61c8b20c9c501f8003e1617188af5b32170fd56135b4b1fd7bc8f3d7a20dfe"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/Makefile",
+      "type": "file",
+      "bytes": 477,
+      "sha256": "74c96046dfe5963330cd5f55d7fbb6a2a7c81e018032576256db4dac64e075fb"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/README",
+      "type": "file",
+      "bytes": 618,
+      "sha256": "4be617fe61988a7d8f36e4f7b913ee2bbdab0ef7951ad5147b0ba81b94e80985"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/fuzz.c",
+      "type": "file",
+      "bytes": 512,
+      "sha256": "ccfd357ac13b485288047f68fc64221802b1f207a9885c5f858fa4ccacaf424d"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/gui/highlight.cpp",
+      "type": "file",
+      "bytes": 3033,
+      "sha256": "4d4469f04a014d58ccd73b626847ae1e9e2d89d39754dc0e562495a9c97a2aa4"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/gui/highlight.pro",
+      "type": "file",
+      "bytes": 127,
+      "sha256": "347bec8cb2e82e4b0479adae63eeb080f96db80eac834b2a41159a1ac2f5cd83"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/highlight.c",
+      "type": "file",
+      "bytes": 2618,
+      "sha256": "e26bc62b4b999acc66da02e1e5e06de090a530aa273841aaa9d3b72a85d9543a"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/highlighter.c",
+      "type": "file",
+      "bytes": 16391,
+      "sha256": "1cfcef0b7a556a806b719ceb2bc0980d51248d5d2e5bf9aeca13c80726a0995a"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/highlighter/highlighter.h",
+      "type": "file",
+      "bytes": 700,
+      "sha256": "8dda730065aa27f9bdfdbc66f41b66b435471e09583d721b8aae3f515d546c58"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/json/README",
+      "type": "file",
+      "bytes": 100,
+      "sha256": "44d623cf5e023b4c32e89f69c8212da11439e1ac1b9e0f51d316ffeb3206ac71"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/json/wg-json",
+      "type": "file",
+      "bytes": 2249,
+      "sha256": "741057382d1da57c8cd1c6334db78a1dfffb3945f625880c030d425c3e2c3fb8"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/keygen-html/README",
+      "type": "file",
+      "bytes": 713,
+      "sha256": "757209ef122bdb4845012d40c4399a3c010113e0ead2760fd0a48a7a22ed3b87"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/keygen-html/keygen.html",
+      "type": "file",
+      "bytes": 5385,
+      "sha256": "dd343f13e247d901e893f066dfca3bc73d1970162e52c70a8ea09b9ebe5e1205"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/keygen-html/wireguard.js",
+      "type": "file",
+      "bytes": 4013,
+      "sha256": "fd970df034b8e05abc16068fcf0d75d6d6542bb3747a1cab979ac7e61337c768"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/launchd/README",
+      "type": "file",
+      "bytes": 419,
+      "sha256": "340b26db781ab19ccd174e97a7e5bcbbf0719b3afbe105485f3dae008c507d9b"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/launchd/com.wireguard.wg0.plist",
+      "type": "file",
+      "bytes": 694,
+      "sha256": "edec7487f7d1dc9b59f569255bb1d6582c534a8c1afea13962c07bcaf292cd0a"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/nat-hole-punching/README",
+      "type": "file",
+      "bytes": 1294,
+      "sha256": "7fade270208ea0f734bdf5783884d8f444afeba443a19aad32ee71fb3661f99d"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/nat-hole-punching/nat-punch-client.c",
+      "type": "file",
+      "bytes": 5033,
+      "sha256": "85b01f8012a30671d541157c2150eadc6d5704e31f1812288b57ad42741fb4d5"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/nat-hole-punching/nat-punch-server.c",
+      "type": "file",
+      "bytes": 2499,
+      "sha256": "ae8e06e71c5c5fffdcca30e9774ca2a98fa89bcfe3f949ef2eea5c781243d177"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/ncat-client-server/README",
+      "type": "file",
+      "bytes": 560,
+      "sha256": "ec45bb939931a75d661f92fd8c5d4ee7c9280c222d4033632fd92fe6ec2ebbfb"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/ncat-client-server/client-quick.sh",
+      "type": "file",
+      "bytes": 1072,
+      "sha256": "f154ec515508ebc237d5408cb3a273ed8fe8b12ca5e0430ee99d23b7fbcd4c76"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/ncat-client-server/client.sh",
+      "type": "file",
+      "bytes": 1061,
+      "sha256": "602a5aa549fc068e376d7662a12f3fb25623395728aad49a688bc1d1ce07af9a"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/ncat-client-server/server.sh",
+      "type": "file",
+      "bytes": 896,
+      "sha256": "d40b73021ed2c509f30b531f6bbdb99f5df29fe0080a29aabf58ce06f48134c6"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/reresolve-dns/README",
+      "type": "file",
+      "bytes": 332,
+      "sha256": "e716b01dcc8b62b6c894063189a7a72813698f5fc4dc628412c02efaec85cd45"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/reresolve-dns/reresolve-dns.sh",
+      "type": "file",
+      "bytes": 1349,
+      "sha256": "9e7f2d6ea22c4618c3c24813d72b09324e2a90d274c829b709e264ef35a1a593"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/sticky-sockets/README",
+      "type": "file",
+      "bytes": 159,
+      "sha256": "781324814ba176e3d747dae1a36438c412fa8e477f3ad014c82ba29fdf2408ae"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/sticky-sockets/sticky-sockets.c",
+      "type": "file",
+      "bytes": 7842,
+      "sha256": "a2587f13aead74bf23da6168378f4593d73ea80c26ec8086cd482c4b232a9091"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/synergy/README",
+      "type": "file",
+      "bytes": 181,
+      "sha256": "b04e874baaed09b90f2012e6eb4bbdd3b5b4de2d45b02f97223bccd361ea2ba5"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/synergy/synergy-client.sh",
+      "type": "file",
+      "bytes": 656,
+      "sha256": "3a5790577683a5baac135ae614e310f522b1ac8f7d40fb0a2cd9eda18c5fca66"
+    },
+    {
+      "path": "sources/wireguard-tools/contrib/synergy/synergy-server.sh",
+      "type": "file",
+      "bytes": 626,
+      "sha256": "fbc0863e97e8dfc9800551c29222dd434847fc942abb757581847d8bfd9f12a5"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/NEWS",
+      "type": "file",
+      "bytes": 454,
+      "sha256": "3829140bb915609a5aecb16f9a442886b22e65274a058b41083b9252e5ee5e6c"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/TODO",
+      "type": "file",
+      "bytes": 474,
+      "sha256": "bf87f8da578bb4a00e31f747c1311ec4b29de2b5da3f1e81481933f0ef515fb2"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/changelog",
+      "type": "file",
+      "bytes": 23698,
+      "sha256": "6b3ae9e9e6fd4a0ef42edbcf8ad868e32f0ddce31f7af0dd12bb90293d05fdcc"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/clean",
+      "type": "file",
+      "bytes": 23,
+      "sha256": "0c0e3c7f897626ffcf29d5fc79098598e1bae90683f6de76ed2694ce401b686f"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/control",
+      "type": "file",
+      "bytes": 2176,
+      "sha256": "ed91eaab584461aeeda0469b2229059333c070abd8c2baf586f2469374591275"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/copyright",
+      "type": "file",
+      "bytes": 3682,
+      "sha256": "bcaabc2642bfec84965bacb15ad66d5dd2d7214362c1b0a70063fd4b60f4fbd7"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/gbp.conf",
+      "type": "file",
+      "bytes": 101,
+      "sha256": "b3500b4237843b16ab11939d1e42fa5060ed92a955dbed5b7bb07e72f18713a8"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/patches/0001-Avoid-using-git-during-build.patch",
+      "type": "file",
+      "bytes": 635,
+      "sha256": "6e983f9f11cc1931ae207070f2f0603922497bbfcb688c5fafb79199fa877e2d"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/patches/0002-Avoid-requiring-glibc-2.25-for-wireguard-tools.patch",
+      "type": "file",
+      "bytes": 1411,
+      "sha256": "5ac142946037e0a29897193d230d22f73f307702b5fdd9fe03773501a8e5a556"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/patches/series",
+      "type": "file",
+      "bytes": 98,
+      "sha256": "e63b155ed4115fd72c74a1acf00c5fc980ea0abaa584e801706b667db6fba49a"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/rules",
+      "type": "file",
+      "bytes": 543,
+      "sha256": "342f358a6e3f8f32c5c2661f03ca1d522a4efe2a00d9675ad431f4ebb42aa0b7"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/source/format",
+      "type": "file",
+      "bytes": 12,
+      "sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/tests/control",
+      "type": "file",
+      "bytes": 67,
+      "sha256": "b7ee61b3a4994e5489cbe9b59db5345c54973fb1d405a6f8575414d9efcefb87"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/tests/keygen",
+      "type": "file",
+      "bytes": 158,
+      "sha256": "8e14f570a052fd9c61e8e763370e0fb3e3989f2b3dbd3833e507777daa652bc1"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/upstream/signing-key.asc",
+      "type": "file",
+      "bytes": 3155,
+      "sha256": "980ee8064f37ebda511f45bd2cf81c1c99c388e455826b5b15eab9b685f6b529"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/watch",
+      "type": "file",
+      "bytes": 105,
+      "sha256": "1705b8fc487c6f225a3862f5b8d44dd18ad13970202eb7d9bb4aee3c7c36ac2a"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/wireguard-tools.README.Debian",
+      "type": "file",
+      "bytes": 565,
+      "sha256": "d25b4882155274ec1262dfbd694da4b87a5a208afb93bbcb2045dac8e4b276a8"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/wireguard-tools.examples",
+      "type": "file",
+      "bytes": 10,
+      "sha256": "18c1dc0e9d528455f04420b397f9c6e23a7bb0380a27b8ad38740a85c271c750"
+    },
+    {
+      "path": "sources/wireguard-tools/debian/wireguard-tools.lintian-overrides",
+      "type": "file",
+      "bytes": 610,
+      "sha256": "724cf95ceeaa8b8c5a6858a97a62fe10787bbe0ddac43c1f6ba6fe8d4c7a7dd0"
+    },
+    {
+      "path": "sources/wireguard-tools/src/Makefile",
+      "type": "file",
+      "bytes": 4270,
+      "sha256": "13f8f1e7a347a5931e33b36895a034fa9cd48039cd2e5c0eacd2f74b5ba79691"
+    },
+    {
+      "path": "sources/wireguard-tools/src/completion/wg-quick.bash-completion",
+      "type": "file",
+      "bytes": 1395,
+      "sha256": "e51b671e5eb3ba813860d363e9871c8731a27d30851c2a4b852820df76cf10f0"
+    },
+    {
+      "path": "sources/wireguard-tools/src/completion/wg.bash-completion",
+      "type": "file",
+      "bytes": 3515,
+      "sha256": "cd255e872c1f05f7f8dff1ca81cbc673fa203aa20a56a187ac4ac3f1521adcd1"
+    },
+    {
+      "path": "sources/wireguard-tools/src/config.c",
+      "type": "file",
+      "bytes": 16176,
+      "sha256": "64ad1712bd153fc8df89a1b82a3d1cb912223d84267837c48c2e4251d0807c01"
+    },
+    {
+      "path": "sources/wireguard-tools/src/config.h",
+      "type": "file",
+      "bytes": 657,
+      "sha256": "51ae52a4f6b4eee5e3204a0a34aa61ee7f0689281cac35dc7d88905af6b49b55"
+    },
+    {
+      "path": "sources/wireguard-tools/src/containers.h",
+      "type": "file",
+      "bytes": 2483,
+      "sha256": "7a0c9a92c4e366e2300cd56140c9b773c0da685a8b598bad8c99c4b59c808b16"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ctype.h",
+      "type": "file",
+      "bytes": 669,
+      "sha256": "dbbd0247bb321bacefb0fcbffdff0f7228b69473d3f7efd00b155fba754fc23e"
+    },
+    {
+      "path": "sources/wireguard-tools/src/curve25519-fiat32.h",
+      "type": "file",
+      "bytes": 30164,
+      "sha256": "a518948909aa7e99adad458783a1343a959c3f4010817291bebdf3880fb97438"
+    },
+    {
+      "path": "sources/wireguard-tools/src/curve25519-hacl64.h",
+      "type": "file",
+      "bytes": 17772,
+      "sha256": "18e8106dcfdee7e2d89f7d1df10b5a5d88433f27854d800b3b7b1317efe20c7e"
+    },
+    {
+      "path": "sources/wireguard-tools/src/curve25519.c",
+      "type": "file",
+      "bytes": 2497,
+      "sha256": "8dd9016fbd7edc5fca636f989e87e53a3136940c530ef0daf4702020539e8508"
+    },
+    {
+      "path": "sources/wireguard-tools/src/curve25519.h",
+      "type": "file",
+      "bytes": 723,
+      "sha256": "b90d90dee2a052320c332ea74cf1a7e60bbc9c76baaccf9ba22d55f8b4a88fe4"
+    },
+    {
+      "path": "sources/wireguard-tools/src/encoding.c",
+      "type": "file",
+      "bytes": 3760,
+      "sha256": "8c64c82a66193ae71fd3e6cd8ab02b60d542f79ec545a149e3e69fa238bc5885"
+    },
+    {
+      "path": "sources/wireguard-tools/src/encoding.h",
+      "type": "file",
+      "bytes": 737,
+      "sha256": "aa14076b0021e14b63c7376d7d30bf36ac71189a3e3c415ae401d8cb848efb7a"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/Makefile",
+      "type": "file",
+      "bytes": 931,
+      "sha256": "b08fac77b57edaed805599d4eacb1ce40259968b6454fd88196f918061ed2cd9"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/cmd.c",
+      "type": "file",
+      "bytes": 1715,
+      "sha256": "696e381caa8f1050b9cdcf73a9cd1c5696f28ba4136ffea1385a2b319fd4da9b"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/config.c",
+      "type": "file",
+      "bytes": 1409,
+      "sha256": "389b51a48cc86da80074758f3724e09e007ec3cd8c7796a75df3e2204f74f4de"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/set.c",
+      "type": "file",
+      "bytes": 1236,
+      "sha256": "7b727f9245bb7b254d7b20ca7835d8e59dbdb67ba20063c3aa261221bf976c39"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/setconf.c",
+      "type": "file",
+      "bytes": 1235,
+      "sha256": "9d19a4780e204343694a795851a834f08027f6accd2da007ae2347cfa46e09f8"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/stringlist.c",
+      "type": "file",
+      "bytes": 1304,
+      "sha256": "966fc195f902b120c3ae667e48583c62a0405dc4ec9efacfbd0ee03a93c432d6"
+    },
+    {
+      "path": "sources/wireguard-tools/src/fuzz/uapi.c",
+      "type": "file",
+      "bytes": 1211,
+      "sha256": "e7dac147312772d8542b55fa64aa0a50786fac11c6f8c0a987c0b0aab32b4547"
+    },
+    {
+      "path": "sources/wireguard-tools/src/genkey.c",
+      "type": "file",
+      "bytes": 2313,
+      "sha256": "a7e8fccaedf543025aeea2546ecc0da3628bca3c0636c7cdbc50c6397095ed00"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-freebsd.h",
+      "type": "file",
+      "bytes": 10258,
+      "sha256": "4649e2e644d3cddcd741fe906489c83e50a6a41aacbbb17095fc596902b6b2b5"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-linux.h",
+      "type": "file",
+      "bytes": 15256,
+      "sha256": "f282a1338bedcf0d0e3bd1caf09990d0d87ff919906ab6d5b1886cb1a2cfccc9"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-openbsd.h",
+      "type": "file",
+      "bytes": 7629,
+      "sha256": "18328aacdadd04d1b6235106891aaf2c1faf1a00ac4fb8625b0d2298e47fe764"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-uapi-unix.h",
+      "type": "file",
+      "bytes": 2663,
+      "sha256": "e67bc883c64f3193726e2ee7c5a2a098bdbff5c8b6bd0ab0be8e1acbfb670381"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-uapi-windows.h",
+      "type": "file",
+      "bytes": 2822,
+      "sha256": "47698fd4607264b1b5bc68077fc2ab518e94e5ef3f80aa41833e0a2725c474da"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-uapi.h",
+      "type": "file",
+      "bytes": 8450,
+      "sha256": "5e0252b13f3585e100fbc64fee63ef6ff201578a669fdf110531789a0aa75381"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc-windows.h",
+      "type": "file",
+      "bytes": 14526,
+      "sha256": "2b8a150852d08fd958e2c667a9f6967f44108fa7ad8d59b0b12b35d2c8f36aa6"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc.c",
+      "type": "file",
+      "bytes": 2044,
+      "sha256": "69e0ed493ba79c907fa5c1cbb258f133019dcbf7605322c9dfb3cb39906e91d0"
+    },
+    {
+      "path": "sources/wireguard-tools/src/ipc.h",
+      "type": "file",
+      "bytes": 348,
+      "sha256": "2308e0b87bcf80decb5a355cb708ccb467a50cd4a8b11b53a92f7013c61a16be"
+    },
+    {
+      "path": "sources/wireguard-tools/src/man/wg-quick.8",
+      "type": "file",
+      "bytes": 9249,
+      "sha256": "56f71bab60b155696a9d2e972da958903b925dd95fac306b7282708fb5e52404"
+    },
+    {
+      "path": "sources/wireguard-tools/src/man/wg.8",
+      "type": "file",
+      "bytes": 11065,
+      "sha256": "8bb4e8714cdf7cb8ce1beaac6f7ea3e5a7f27f68962efce92e95bf438b9ac2a8"
+    },
+    {
+      "path": "sources/wireguard-tools/src/netlink.h",
+      "type": "file",
+      "bytes": 18849,
+      "sha256": "70ce026af3a52ea5360d00a561f91ad33912303c0f928929c886d59542f76416"
+    },
+    {
+      "path": "sources/wireguard-tools/src/pubkey.c",
+      "type": "file",
+      "bytes": 1216,
+      "sha256": "b1225c48df63836b78a6bb71385271290e46ad47f8088ce4cfe2a0dd89e5ab3c"
+    },
+    {
+      "path": "sources/wireguard-tools/src/set.c",
+      "type": "file",
+      "bytes": 1032,
+      "sha256": "7697239f234a1e763cc36eed71436dc4e6e8ed7cd377605d90f32bc63be7d77c"
+    },
+    {
+      "path": "sources/wireguard-tools/src/setconf.c",
+      "type": "file",
+      "bytes": 3446,
+      "sha256": "04b823d80fbc2c39fc45edb7db4c42ff1454a9cd3fc98d7f19f519c8e1111247"
+    },
+    {
+      "path": "sources/wireguard-tools/src/show.c",
+      "type": "file",
+      "bytes": 14975,
+      "sha256": "15be4f97d20015f63d9b893acc80165437f4523306e9d12e2e449b10ec3ad908"
+    },
+    {
+      "path": "sources/wireguard-tools/src/showconf.c",
+      "type": "file",
+      "bytes": 2857,
+      "sha256": "fde097771eeae5952690be0d066ec3b5e179a0b4c6ef9c664e5c04cd133165de"
+    },
+    {
+      "path": "sources/wireguard-tools/src/subcommands.h",
+      "type": "file",
+      "bytes": 496,
+      "sha256": "ce59b8c29b67de319b0aabf413e6a9ec17d84905df732b2713e95babb2f1b23e"
+    },
+    {
+      "path": "sources/wireguard-tools/src/systemd/wg-quick.target",
+      "type": "file",
+      "bytes": 53,
+      "sha256": "ce8fe0a884cd68936532dfd882bfdb389f466cf41ebb5d0dd63f540da133b76a"
+    },
+    {
+      "path": "sources/wireguard-tools/src/systemd/wg-quick@.service",
+      "type": "file",
+      "bytes": 755,
+      "sha256": "2a7a894a2f396894d061f260f8373809ade98bb78d6d00c44d3ba305c12152cd"
+    },
+    {
+      "path": "sources/wireguard-tools/src/terminal.c",
+      "type": "file",
+      "bytes": 1366,
+      "sha256": "80fe1c94c8007ce948ac3b88b9d5d53079e812d9cebcc6348c22d294909eb133"
+    },
+    {
+      "path": "sources/wireguard-tools/src/terminal.h",
+      "type": "file",
+      "bytes": 1610,
+      "sha256": "25815e04f36e0e9628f43c1ee89606165f2f18914419b597c10acda8e4d2a5eb"
+    },
+    {
+      "path": "sources/wireguard-tools/src/uapi/freebsd/dev/if_wg/if_wg.h",
+      "type": "file",
+      "bytes": 281,
+      "sha256": "137118d3b524c278543f4de5fe984a29f0eefec909706c90ac968ed3dc0732b5"
+    },
+    {
+      "path": "sources/wireguard-tools/src/uapi/linux/linux/wireguard.h",
+      "type": "file",
+      "bytes": 7748,
+      "sha256": "55ce29202b3b810c942266e67fe8456f207523e99fd8f734af38bbc2c02fb463"
+    },
+    {
+      "path": "sources/wireguard-tools/src/uapi/openbsd/net/if_wg.h",
+      "type": "file",
+      "bytes": 2202,
+      "sha256": "87461925ecc2a351f8c226649ca2e47df462ab6a233cf4f919eb822287dbab8f"
+    },
+    {
+      "path": "sources/wireguard-tools/src/uapi/windows/wireguard.h",
+      "type": "file",
+      "bytes": 2010,
+      "sha256": "48c7785fd2f211d0b9677d37c5883fa3121a5e465cfaf2e2ea2e8df0a4595a16"
+    },
+    {
+      "path": "sources/wireguard-tools/src/version.h",
+      "type": "file",
+      "bytes": 86,
+      "sha256": "dd2d31ead776af52f61ffa479619bb8a7b5eb731f2dfd36a4f41042681e5442f"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/android.c",
+      "type": "file",
+      "bytes": 38427,
+      "sha256": "b65c5e10ebbef120c01d754e35ea42c81f60b3da6db39ebda746adbffd0540c2"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/darwin.bash",
+      "type": "file",
+      "bytes": 16156,
+      "sha256": "a3a6a30f642078f01c23ec9abddb75ae434f73c0991f1b5cb9f14b68ec0ec9f5"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/freebsd.bash",
+      "type": "file",
+      "bytes": 14505,
+      "sha256": "db33ebd08a6ae9bab620a8c2830822f517d7b8d284d7691c1b10d35b5eeefa1c"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/linux.bash",
+      "type": "file",
+      "bytes": 13460,
+      "sha256": "cc50912aab62686e60c4844097163567ae7ee1ccf5bd29680a53379810813edc"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/openbsd.bash",
+      "type": "file",
+      "bytes": 14342,
+      "sha256": "904902373c3bc56e32319705fbf081f2b69be285deb26dcd0c76ac9b10f50a66"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg-quick/wg",
+      "type": "symlink",
+      "target": "../wg"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wg.c",
+      "type": "file",
+      "bytes": 2436,
+      "sha256": "e0f67ecc9c63a04e7ecb61270878a4747f61b131686c045700447cc78e238d47"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/compat.h",
+      "type": "file",
+      "bytes": 599,
+      "sha256": "5e217e6cbd5ffdcfc8c824f2e303fe0efab9d70ce5f32a4cecc93ba619784b4d"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/arpa/inet.h",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/hashtable.h",
+      "type": "file",
+      "bytes": 1393,
+      "sha256": "3256dcea12e56ab173affb7e5e29d99765561fc0352191bdda4de05bb4f0365f"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/net/if.h",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/netdb.h",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/netinet/in.h",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/include/sys/socket.h",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/init.c",
+      "type": "file",
+      "bytes": 1038,
+      "sha256": "80e3acd8225b606bdc3e8937685d0c614d4f85462da5d028fa77137a0e1f0b85"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/libc.c",
+      "type": "file",
+      "bytes": 1254,
+      "sha256": "8446b6245fb2de2d57da8ee9a670165556a4409d126c8d1d086e73e9f2dd942e"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/loader.c",
+      "type": "file",
+      "bytes": 530,
+      "sha256": "64c8d7ca3c95f193164be91b50644bc3093fe972b6d338d0f030a1d78deeb5a0"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/manifest.xml",
+      "type": "file",
+      "bytes": 1071,
+      "sha256": "11ba9aa23be390bc2304bf19b17c3740c3d2432d415695eed2cabb0f19c3a2e7"
+    },
+    {
+      "path": "sources/wireguard-tools/src/wincompat/resources.rc",
+      "type": "file",
+      "bytes": 1099,
+      "sha256": "99eb71c97bc16a7137a8439bdf9f1adf9c0ae82ba8b5257534d65a21d71076c8"
+    }
+  ]
+}

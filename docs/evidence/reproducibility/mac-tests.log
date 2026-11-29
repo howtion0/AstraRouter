@@ -1,0 +1,133 @@
+
+> astra-router@0.1.0 test
+> npm run build && node --test src/router/dist/tests/*.test.js src/agent-worker/dist/tests/*.test.js src/npu-worker/dist/tests/*.test.js src/controller/dist/tests/*.test.js src/tailscaled/dist/tests/*.test.js src/csi-worker/dist/tests/*.test.js
+
+
+> astra-router@0.1.0 build
+> npm run build:router && npm run build:agent && npm run build:npu && npm run build:controller && npm run build:tunnel && npm run build:csi
+
+
+> astra-router@0.1.0 build:router
+> tsc -p src/router/tsconfig.json
+
+
+> astra-router@0.1.0 build:agent
+> tsc -p src/agent-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:npu
+> tsc -p src/npu-worker/tsconfig.json
+
+
+> astra-router@0.1.0 build:controller
+> tsc -p src/controller/tsconfig.json
+
+
+> astra-router@0.1.0 build:tunnel
+> tsc -p src/tailscaled/tsconfig.json
+
+
+> astra-router@0.1.0 build:csi
+> tsc -p src/csi-worker/tsconfig.json
+
+✔ redaction strips the configured key and key-shaped values (0.342917ms)
+✔ missing credentials fail before network access (0.322833ms)
+✔ input and model validation cannot issue an accidental billable request (0.305083ms)
+✔ raw TLS forward fixes SNI and rejects an untrusted certificate before HTTP credentials (32.027916ms)
+✔ proxy configuration is loopback-only and cannot contain credentials (0.778166ms)
+✔ provider transport refuses other origins before sending a request (2.02175ms)
+✔ CONNECT does not expose provider authorization to local proxy (14.710792ms)
+✔ TLS forward and CONNECT proxy are mutually exclusive (0.170792ms)
+✔ API binds loopback, generates private credential, rejects missing/wrong bearer (18.838916ms)
+✔ health is read-only, bypasses handler and exposes no token/runtime details (6.034458ms)
+✔ body limits and JSON errors prevent dispatch; valid JSON stays structured (7.886625ms)
+✔ handler whitelist rejects arbitrary paths and errors do not leak internals (5.3195ms)
+✔ unsafe token permissions fail startup; valid existing token survives restart (3.827042ms)
+✔ event log persists bounded structured records and redacts recursive credentials (11.960542ms)
+✔ untrusted getters are not executed; oversized data is bounded (0.135ms)
+✔ queue overflow and disk failure are contained rather than crashing (31.95175ms)
+✔ rotation and recent limit bound disk and returned records; reads re-redact (1324.191666ms)
+✔ device transport identity overrides claimed producer and routing target (2.488584ms)
+✔ device whitelist rejects command messages, CSI matrices and oversized summary (0.168291ms)
+✔ worker normalization assigns identity, bounded data and only supported event kinds (0.273125ms)
+✔ critical needs two samples; recovery needs three fully healthy samples (5.143291ms)
+✔ RSS thresholds are process-wide and do not act on an external model service (0.491208ms)
+✔ missing core metrics fail closed without inventing zero; recovery is hysteretic (0.445125ms)
+✔ PSI/cgroup unavailable are explicitly reported, but known core readings still determine level (0.230667ms)
+✔ PSI threshold, cgroup events, and unlimited max have distinct representations (0.703083ms)
+✔ malformed core readings and invalid cgroup paths never look like healthy zero usage (0.166583ms)
+✔ overlapping sample calls preserve critical-sample ordering (0.169209ms)
+✔ publish never synchronously invokes consumers; FIFO and snapshot isolation (3.566292ms)
+✔ slow consumer is serial and does not block a different consumer (0.746125ms)
+✔ global byte/delivery limits include active work and fan-out is atomic (0.815541ms)
+✔ malformed, cyclic, oversized and accessor payloads are rejected without invoking accessors (0.440834ms)
+✔ failures retain bounded metadata only; close timeout aborts and rejects new producers (11.926542ms)
+✔ only bounded fresh requests can reach the cloud (0.579375ms)
+✔ cloud budget is bounded even if producer repeats wake messages (0.075416ms)
+✔ shutdown while claim is pending releases without spending budget (1.136209ms)
+✔ pressure while reserving budget never starts cloud and finishes explicitly (0.265666ms)
+✔ unavailable budget releases claim, dispatch failure finishes once without retry (0.254667ms)
+✔ failed controls persistence never changes live state (0.2595ms)
+✔ Worker exit waits for an accepted asynchronous bus result; duplicate result cannot replace it (0.183292ms)
+✔ bus rejection and accepted-but-undelivered timeout are explicit failures (0.111375ms)
+✔ disabling ordinary jobs or pressure never disables essential memory check (7.556458ms)
+✔ interval boundaries and unknown fields are validated before persistence (5.06525ms)
+✔ corrupt or invalid persisted state fails closed while memory job still emits (7.779084ms)
+✔ persisted enable/interval/next deadline recover without replaying missed intervals (2.59475ms)
+✔ failed persistence rolls back state and publisher refusal is counted (0.94525ms)
+✔ explicit native JSONL plugin receives queued input and publishes normalized source (82.31025ms)
+✔ native output rejects malformed JSON and shuts down owned child (31.766958ms)
+✔ native Node and shell launchers are refused; abort reclaims a native child (0.9785ms)
+✔ native output line length and message rate are bounded (87.771666ms)
+✔ enabled registry, messages, env and heap limits; start/enable are idempotent (2.583666ms)
+✔ noncritical workers get only three exponential retries (0.692833ms)
+✔ disable cancels queued retries; rapid enable cannot race an old exit (0.405791ms)
+✔ router/tunnel are always critical; error+exit triggers whole-unit callback once (0.730792ms)
+✔ shutdown deadline terminates worker but reports native cleanup uncertainty and remains bounded (0.79425ms)
+✔ synchronous constructor failure is bounded and critical startup is reported (0.597167ms)
+✔ credential-like keys and proxy userinfo never cross worker env boundary (0.068417ms)
+✔ stdout/stderr use redacted diagnostics and drop oversized lines with bounded accumulation (1.687125ms)
+✔ real Worker runs in one process, routes diagnostics and shuts down gracefully (21.759916ms)
+✔ durable enqueue is idempotent and concurrent claims have one winner (53.165792ms)
+✔ recovery marks processing interrupted without retry; completed receipt survives crash window (41.887083ms)
+✔ rejects expired, corrupt, ID-mismatched producer entries; never reads symlinks (28.084917ms)
+✔ capacity 16, cancellation, and results retention bound storage (1609.39225ms)
+✔ budget is charged durably before call, cooldown/day cap enforced, corruption fails closed (61.304708ms)
+✔ malformed budgets and credential-shaped enqueue are rejected (3.44975ms)
+✔ unexecuted claim can be released without spending budget or changing ID (45.57775ms)
+✔ no PCI card is distinct from missing Wi-Fi PHY/tool (0.349ms)
+✔ normal driver and PHY do not imply CSI/FTM or AP concurrency success (0.072166ms)
+✔ Intel non-wireless PCI devices do not count as wireless hardware (0.047625ms)
+✔ worker rejects capture commands and exits cleanly (25.394458ms)
+✔ Pi adapter avoids /nothink injection and cancels after validated bounded decision (17.643083ms)
+✔ only schema decisions accepted (1.31825ms)
+✔ resource pressure skips (0.171209ms)
+✔ summaries bounded and redact credentials (0.243ms)
+✔ one wrapped JSON can be used but ambiguous objects cannot (0.116041ms)
+✔ failed events retry exponentially with bounded delay (0.172667ms)
+✔ reject control characters and interface injection (1.015375ms)
+✔ no takeover of same LAN/WAN and invalid subnet (0.678584ms)
+✔ private password is retained but not exposed (0.141875ms)
+✔ subnet overlap handles broad and narrow existing networks (0.080875ms)
+✔ offline hotspot has no Internet forwarding flag (0.065ms)
+✔ scoped deny insertion and deletion translate symmetrically (9.80625ms)
+✔ unrelated names and comments are unchanged (2.451625ms)
+✔ unscoped REJECT and reject response options fail closed (8.489792ms)
+✔ backend cannot activate from an empty, injected or unrelated interface config (0.867875ms)
+✔ backend derives only three fixed VPN hosts, not a default route (0.348958ms)
+✔ split routes and placeholder private keys only (1.5045ms)
+✔ reject overlap including remote phone LAN (0.198292ms)
+✔ reject default route, IPv6, command injection and unknown fields (0.09275ms)
+✔ reject repeated or invalid public keys (0.060625ms)
+✔ reject malformed endpoint labels and noncanonical networks (1.894708ms)
+✔ hub forwards phone to board VPN address as well as home LAN (0.118541ms)
+✔ generated firewall shell parses and refuses no-argument activation (14.272167ms)
+✔ worker ready, read-only status, invalid plan and graceful shutdown (17.214709ms)
+ℹ tests 93
+ℹ suites 0
+ℹ pass 93
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1996.155708
