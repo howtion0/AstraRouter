@@ -42,7 +42,9 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭软路由与边�
 
 **验收门槛**：必须在同一次驱动加载中得到持续、可解码的多帧，并同时记录 AP 共存、真实流量和驱动计数。多个重载窗口各取一帧不能合并成“连续流”。详见 [CSI 连续采集状态](docs/evidence/csi-review/CONTINUITY-STATUS.md) 和 [板端原始样本归档](docs/evidence/csi-review/RAW-ARCHIVE.md)。
 
-![18 个真实单帧的 CSI 总览](src/csi-worker/visualization/output/csi-trial-overview.svg)
+![18 个真实单帧的 CSI 总览](src/csi-worker/visualization/output/csi-trial-overview.png)
+
+[PNG 大图](src/csi-worker/visualization/output/csi-trial-overview.png) · [SVG 矢量版](src/csi-worker/visualization/output/csi-trial-overview.svg)
 
 把 26 个窗口里的 18 个单帧画在一起：上 11 行是 NOHT `2×1×52`，下 7 行是 HT `2×2×56`；每行都是一个独立窗口，不是时间序列。NOHT 的 52 个 tone 后 4 列是空位，不是补零。图和数据的生成方式见 [可视化说明](src/csi-worker/visualization/README.md)。
 
