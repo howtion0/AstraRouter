@@ -12,7 +12,7 @@ Node worker 仍是**只读硬件与驱动预检**，不是采集器。它不会�
 
 **但连续采集没有通过，问题也没有修复。** 同一次驱动加载只出现一帧；三次显式 `0→1` rearm 只有第一轮产生事件。纯 monitor（非 AP）对照同样只有一帧，因此不能归因于“AX210 同时当热点”。临时单队列 MSI 在 PNVM/INIT ucode 阶段超时，未进入采集；完整 Intel backport 又会与板内建 `cfg80211`/`mac80211` 注册同名类、Generic Netlink family 冲突。当前没有可部署的连续 CSI 方案。
 
-所有试验都恢复了原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点；没有替换启动分区、持久模块配置或原厂固件。原始样本和有设备标识的日志留在私有诊断目录，Git 里只保留去标识证据。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)。
+所有试验都恢复了原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点；没有替换启动分区、持久模块配置或原厂固件。原始样本和有设备标识的日志留在私有诊断目录，Git 里只保留去标识证据。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)；18 个单帧的总览图在 [csi-trial-overview.svg](visualization/output/csi-trial-overview.svg)。
 
 ## Node 预检 Worker
 

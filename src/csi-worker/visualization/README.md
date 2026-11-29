@@ -34,3 +34,19 @@ MPLCONFIGDIR=/tmp/astra-csi-matplotlib python3 src/csi-worker/visualization/rend
 输出 `output/csi-multi-frame.png/.svg` 和自包含 `output/dashboard.html`（单帧/多帧切换）。两路 RX 使用同一原始幅度色标，热力图每行对应一个实际文件，独立窗口间绘制分隔线；不插值或补帧。下图比较清单最后两个实际文件的幅度差，包含窗口标识，不当作运动检测。`captures-provenance.json` 保存逐帧原件与 CSV 哈希。
 
 多帧横轴将 52 个实际 tone 紧邻排列，`−1 | +1` 是两个存储位置之间的标签，没有填造 DC 样本。未确认的 wall clock 或间隔绝不用于纵轴。
+
+## 板端 18 个单帧总览
+
+`data/trial-samples.json` 汇总 2026-11-28–29 的 18 个去标识单帧：11 个 NOHT `2×1×52`、7 个 HT `2×2×56`。数据来自板端私有原始样本，只保留 I/Q 矩阵、维度、速率和原始 SHA256；不含 MAC、SSID、凭据或原始 header。
+
+```bash
+MPLCONFIGDIR=/tmp/astra-csi-matplotlib python3 src/csi-worker/visualization/render_trials.py
+```
+
+输出：
+
+- `output/csi-trial-overview.png`：3600 × 2400，26 次试验的漏斗 + 18 个样本的两路 RX 热力图。
+- `output/csi-trial-overview.svg`：矢量图，字体转路径。
+- `output/trial-overview-provenance.json`：输入 JSON、18 个原始样本 SHA256 和输出文件哈希。
+
+图中每一行是一个独立驱动加载窗口，不是时间序列；同一色标，不逐行归一化。26 个窗口里 18 个有单帧样本，17 个有计数文件且 `headers=1`，没有连续流。只画 TX0；HT 样本的第二个 TX 流未展开。NOHT/HT 的 tone 映射不同，横轴是存储序号，不做重采样；NOHT 的 52 个 tone 后 4 列为空位，不是补零。未校准，不推断距离、活动或身份。

@@ -1,0 +1,109 @@
+{
+  "figure": "csi-trial-overview",
+  "samples": 18,
+  "groups": {
+    "NOHT": 11,
+    "HT": 7
+  },
+  "outcomes": {
+    "sample": 18,
+    "no_traffic": 2,
+    "no_usable_sample": 4,
+    "init_failure": 1,
+    "busy": 1
+  },
+  "continuousTimeSeries": false,
+  "input": {
+    "trial-samples.json": "f867773acbc89ba492e1f7ff54ece6e6ed1cb4150f8470e6e376c8c2c36ab0cd"
+  },
+  "rawSamples": [
+    {
+      "trial": "coexist-20261128",
+      "rawSha256": "07d1dc2dfc945c95228bbb6a3af42b1387f0eb8681714ac96ca7fefd5e173027"
+    },
+    {
+      "trial": "counteroff-20261128",
+      "rawSha256": "b5ce212d7f6c74fab80fdb5875c1d5895b01910768092e62d33df10e3d2ba73d"
+    },
+    {
+      "trial": "diag-20261128",
+      "rawSha256": "56f647affa635a4bb693e082c99ead56c8f31725fd0ae44a05742ac14b7c17e9"
+    },
+    {
+      "trial": "fw72-20261128",
+      "rawSha256": "a80a862da63f7025494e3f30cc359d4b149ce9f04b5e625c6088c3ba70e5f667"
+    },
+    {
+      "trial": "GzEZrB",
+      "rawSha256": "de65230ad98f01c7b524ed720c41c84213b774511e30a1130f3adfb4e1139d76"
+    },
+    {
+      "trial": "ht20c-20261128",
+      "rawSha256": "265d9d91fb1481abc7440bf8b52a97dd99713148324bb00445cf749a7481dad1"
+    },
+    {
+      "trial": "ht20large-20261128",
+      "rawSha256": "f7fb04446106c0707dbb628a223db8cdcaeeb2be0d2cab20c56ce80dc5e4a3b3"
+    },
+    {
+      "trial": "iaxflags-20261128",
+      "rawSha256": "0a2b49d7c48650214b5e2f8f3be6810928a3165f57c309ecbef01dccef0e1e17"
+    },
+    {
+      "trial": "intervaloff-20261128",
+      "rawSha256": "7e7fb3c2c3fcd96a433eef3fc5db137ff06c4aec7849cd39195af1f63ebb0b1a"
+    },
+    {
+      "trial": "noop-20261128",
+      "rawSha256": "0acaac618a2edeede195e4d01d663daaeb904c996f55810f4820f2cfa41b4673"
+    },
+    {
+      "trial": "rearm-20261128",
+      "rawSha256": "e45fb640c585ce5fb0e51c63383d86dc2266f3945a621c9b76f19425f21744c2"
+    },
+    {
+      "trial": "amsdu-20261128",
+      "rawSha256": "bf53f9a7ac883b031fb339c3758d13777aa6145ef59b839e6aa53bd10249ac24"
+    },
+    {
+      "trial": "combo-20261128",
+      "rawSha256": "da77938bead22d458cb99a099d7b4e3b8003ec058518623c1a8dccb3405dcaa5"
+    },
+    {
+      "trial": "htfilter-20261128",
+      "rawSha256": "c5bd6412822aa88faac1e0d85b95af4e3be61528898e77c8106aaa47d0aa4516"
+    },
+    {
+      "trial": "monitor-20261128",
+      "rawSha256": "c1d3e6c5dd5d50332f9f17ee915636d6d12847de956dd32b9aec377657498825"
+    },
+    {
+      "trial": "phonefilter-20261128",
+      "rawSha256": "875b83afc5125d946d63256299b9c727b5f5d0ead06bc5061853c44129838b75"
+    },
+    {
+      "trial": "puremonitorb-20261129",
+      "rawSha256": "c4d5ba3697e497b87faa950ca72a292a7bb28fad4196a5f0cbe94071b243b861"
+    },
+    {
+      "trial": "rxdiag-20261128",
+      "rawSha256": "17c49b0e0d4f2cced2e8ad97082e9cf7200683f83aa201463bc053e1bc62df77"
+    }
+  ],
+  "outputs": {
+    "png": {
+      "bytes": 331637,
+      "sha256": "be669b84ab14f4d0ddb499c0fcfb313e658fde6f80b82d888010ce26e427b8f8"
+    },
+    "svg": {
+      "bytes": 312960,
+      "sha256": "043c349ae19d5be5748e493b2d73b6003bd6a2e1f7117271087fbb1482bc83b8"
+    }
+  },
+  "limitations": [
+    "No antenna/phase/amplitude calibration",
+    "NOHT and HT use different tone mappings; x axis is storage order, no resampling",
+    "HT samples contain a second TX stream that is not expanded in the overview",
+    "One sample per window does not prove frame rate, sensing, distance or identity"
+  ]
+}

@@ -40,3 +40,7 @@
 26 个窗口里共有 **11 个不同的 `iwlwifi.ko`/`iwlmvm.ko` 构建**。仓库只保留最终的一对 `.ko` 和 `source/`，并另见 [artifacts/README.md](../../../src/csi-worker/native/reviewed-20261128/artifacts/README.md)。其余构建、`.private` MAC 文件、`router-config.json.private`、`hostapd.original.private` 和固件只在私有缓存，不能提交。
 
 原始计数和失败原因摘要见 [CONTINUITY-STATUS.md](CONTINUITY-STATUS.md)；不要用本清单的 18 个样本宣称连续采集通过。
+
+## 可视化
+
+18 个单帧的 RX0/RX1 原始幅度总览（26 个窗口的漏斗 + 每窗口 1 个 header 的计数）在 [csi-trial-overview.svg](../../../src/csi-worker/visualization/output/csi-trial-overview.svg)。每一行是一个独立窗口，不是时间序列；生成脚本和输入 JSON 见 [visualization/README.md](../../../src/csi-worker/visualization/README.md)。
