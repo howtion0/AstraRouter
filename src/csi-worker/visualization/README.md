@@ -50,3 +50,24 @@ MPLCONFIGDIR=/tmp/astra-csi-matplotlib python3 src/csi-worker/visualization/rend
 - `output/trial-overview-provenance.json`：输入 JSON、18 个原始样本 SHA256 和输出文件哈希。
 
 图中每一行是一个独立驱动加载窗口，不是时间序列；同一色标，不逐行归一化。26 个窗口里 18 个有单帧样本，17 个有计数文件且 `headers=1`，没有连续流。只画 TX0；HT 样本的第二个 TX 流未展开。NOHT/HT 的 tone 映射不同，横轴是存储序号，不做重采样；NOHT 的 52 个 tone 后 4 列为空位，不是补零。未校准，不推断距离、活动或身份。
+
+## 同加载连续 CSI 时序热力图与 2×2 归因（2026-12-01）
+
+`data/continuous-fw71.json` 汇总 2026-12-01 在切换至官方 `iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`）后取得的去标识连续样本与 2×2 单变量对照数据（总计 129 个唯一 `.csiraw` 的 I/Q 矩阵与原始文件 SHA256，不含 MAC、IP、SSID 或原始 header）：
+
+- `apfw71ps1`：同一次驱动加载、AP 热点共存下的 **64 个连续帧**（NOHT20 `2×1×52`）；
+- `fw71ps1b`：同一次驱动加载 10.2 秒窗口内的 **48 个连续帧**（HT20 `2×2×56`）；
+- `iso_fw71ps2`：默认 `power_scheme=2` 下 8 秒 AP 窗口内的 **16 个连续帧**（NOHT20 `2×1×52`）；
+- `iso_fw72ps1`：原厂 `72.a764baac.0` + `power_scheme=1` 对照下的 **1 个单帧**（锁死复现）。
+
+```bash
+MPLCONFIGDIR=/tmp/astra-csi-matplotlib python3 src/csi-worker/visualization/render_continuous.py
+```
+
+输出：
+
+- `output/csi-continuous-fw71.png`：3600 × 2480，上方展示 2×2 单变量归因与驱动分发核对指标，下方并排展示 AP 共存 64 帧（RX0/RX1）与 HT20 连续 48 帧（RX0/RX1，TX0）的同加载时序热力图。
+- `output/csi-continuous-fw71.svg`：矢量版，字体转路径。
+- `output/continuous-fw71-provenance.json`：输入 JSON 与输出图像 SHA256 清单。
+
+纵轴严格使用同一次驱动加载内的真实保存帧序号（`#1..#64`、`#1..#48`），不做时间重采样、不补帧、不逐帧归一化；四幅热力图共用同一原始幅度色标。

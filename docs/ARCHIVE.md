@@ -45,15 +45,9 @@ cc -O2 -Wall -Wextra -o /tmp/csi-reassembly-test \
 
 ## 当前无线状态
 
-AX210 已枚举，AP 和手机 DHCP/DNS/HTTPS 曾实测通过。CSI 候选驱动能取得真实单帧，但**同一次加载内没有第二帧，连续采集未通过，原因尚未定位**：
+AX210 已枚举，AP 和手机 DHCP/DNS/HTTPS 曾实测通过。2026-12-01 通过 2×2 单变量对照定位出此前 26 轮“单帧锁死”是 `iwlwifi-ty-a0-gf-a0-72.ucode` 固件内部状态机回归导致；在不改动原厂 `iwlwifi.ko`（保持 `rx_queues=9` MSI-X 多队列）的前提下，受控加载官方 `71.058653f6.0` 固件后，**同一次驱动加载内的连续多帧 CSI 与 AP 热点共存均已实测通过**（AP 共存 64 帧、HT20 48 帧、默认 `ps=2` AP 8s 16 帧，全部唯一解码，`invalid=0`）。
 
-- 纯 monitor 对照同样只有 1 帧，不是 AP 角色特有。
-- 三次 `0→1` rearm 只有第一轮出帧。
-- 单队列 MSI 在 PNVM/INIT ucode 阶段超时，未进入采集。
-- 完整 Intel backport 与内建 `cfg80211`/`mac80211` 存在注册冲突，不能直接并存。
-- 已排除逐帧 ACK 缺失、page 生命周期、PHY 初始化顺序和用户态绘图等候选原因；transport/固件侧仍未排除。
-
-详见 [CSI 连续采集状态](evidence/csi-review/CONTINUITY-STATUS.md) 和 [native/STATUS.md](../src/csi-worker/native/reviewed-20261128/STATUS.md)。所有试验都恢复了原厂模块、固件和热点，没有把实验产物安装为持久配置。
+详见 [CSI 连续采集状态](evidence/csi-review/CONTINUITY-STATUS.md) 和 [native/STATUS.md](../src/csi-worker/native/reviewed-20261128/STATUS.md)。所有试验都恢复了原厂模块、固件和热点，尚未把实验产物写入持久开机配置。
 
 ## 故意不进入 Git
 

@@ -1,10 +1,11 @@
 # CSI 证据索引
 
-更新：2026-11-29。这里保存去标识的板端结果、源码复核和失败对照；原始 CSI 样本、完整内核转储、Wi-Fi 凭据和原始 MAC 留在私有诊断目录。
+更新：2026-12-01。这里保存去标识的板端结果、源码复核和对照记录；原始 CSI 样本、完整内核转储、Wi-Fi 凭据和原始 MAC 留在私有诊断目录。
 
 ## 先读
 
-- [连续采集状态](CONTINUITY-STATUS.md)：当前结论、有效对照、已排除项和恢复边界。
+- [连续采集状态与突破记录](CONTINUITY-STATUS.md)：2026-12-01 `71.058653f6.0` 同加载连续采集（AP 共存 64 帧 + HT20 48 帧）、2×2 单变量归因与恢复边界。
+- [连续 CSI 热力图与归因图](../../../src/csi-worker/visualization/output/csi-continuous-fw71.png)：同一次加载连续帧矩阵与 2×2 对照可视化。
 - [单帧真实样本](real-sample-decode.md)：272 B header + 416 B payload 的独立解码与限制。
 - [三次独立窗口](three-window-comparison.md)：三个窗口各一帧，不能合并成连续流。
 - [板端原始样本归档](RAW-ARCHIVE.md)：26 个试验窗口、18 个 `.csiraw` 和 11 个历史模块构建的私有缓存清单。

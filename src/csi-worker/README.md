@@ -1,18 +1,16 @@
 # CSI / FTM worker
 
-## 当前状态（2026-11-29）
+## 当前状态（2026-12-01）
 
-Node worker 仍是**只读硬件与驱动预检**，不是采集器。它不会把 RSSI、连接列表或 `iw` 能力声明当作 CSI 矩阵，也不会把支持 FTM 的声明当作已测距离；`captureImplemented`、`framesReceived` 和 FTM 计数固定为零。真正的 CSI 采集只在 `native/` 的独立实验栈里，尚未接进 Controller。
+Node worker 仍是**只读硬件与驱动预检**，尚未常驻接入原生连续采集器；它不会把 RSSI、连接列表或 `iw` 能力声明当作 CSI 矩阵，也不会把支持 FTM 的声明当作已测距离，`captureImplemented`、`framesReceived` 和 FTM 计数在 Node 侧仍固定为零。
 
-`native/` 已完成并保留：
+`native/` 原生实验栈已在 RK3576 板端**实机打通同一次驱动加载内的连续多帧 CSI 采集与 AP 热点共存**：
 
-- 厂商 `6.1.99-rk3576` iwlwifi 子树、独立 CSI 补丁、受限构建脚本和真实 ARM64 `.ko`。
-- generic-netlink 采集器 `csi-collect.aarch64`，以及不依赖硬件的重组/边界 C 测试。
-- 板端受控加载后的真实 CSI 单帧：272 B header + 416 B payload，2 RX × 1 TX × 52 tone，已独立解码并绘图。
+- 厂商 `6.1.99-rk3576` iwlwifi 子树、独立 CSI 补丁、受限构建脚本和真实 ARM64 `.ko`；generic-netlink 采集器 `csi-collect.aarch64` 与边界 C 测试。
+- 2026-12-01 通过 2×2 单变量对照定位出此前 26 轮“单帧锁死”的唯一决定性原因：**API 72 固件（`iwlwifi-ty-a0-gf-a0-72.ucode`）内部 CSI 状态机在首帧后锁死**。
+- 在不重编内核、不修改原厂 `iwlwifi.ko`（保持 `rx_queues=9` MSI-X 多队列与 `amsdu_size=0`）的前提下，切换至官方正式分支固件 **`iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，`release/core68::058653f6`）** 后，候选 `iwlmvm.ko` 在 **AP 共存（单次加载打满 64 帧，`2×1×52`）** 与 **HT20 纯监听（10.2s 单次加载 48 帧，`2×2×56`）** 下均连续零错输出并完成全部独立解码。
 
-**但连续采集没有通过，问题也没有修复。** 同一次驱动加载只出现一帧；三次显式 `0→1` rearm 只有第一轮产生事件。纯 monitor（非 AP）对照同样只有一帧，因此不能归因于“AX210 同时当热点”。临时单队列 MSI 在 PNVM/INIT ucode 阶段超时，未进入采集；完整 Intel backport 又会与板内建 `cfg80211`/`mac80211` 注册同名类、Generic Netlink family 冲突。当前没有可部署的连续 CSI 方案。
-
-所有试验都恢复了原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点；没有替换启动分区、持久模块配置或原厂固件。原始样本和有设备标识的日志留在私有诊断目录，Git 里只保留去标识证据。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)；18 个单帧的总览图在 [csi-trial-overview.svg](visualization/output/csi-trial-overview.svg)。
+所有实机试验后均已自动恢复原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点，尚未写入持久开机配置。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)；连续帧时序热力图见 [csi-continuous-fw71.svg](visualization/output/csi-continuous-fw71.svg)，前序 18 个单帧总览保留在 [csi-trial-overview.svg](visualization/output/csi-trial-overview.svg)。
 
 ## Node 预检 Worker
 

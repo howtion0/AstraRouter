@@ -44,3 +44,19 @@
 ## 可视化
 
 18 个单帧的 RX0/RX1 原始幅度总览（26 个窗口的漏斗 + 每窗口 1 个 header 的计数）在 [csi-trial-overview.svg](../../../src/csi-worker/visualization/output/csi-trial-overview.svg)。每一行是一个独立窗口，不是时间序列；生成脚本和输入 JSON 见 [visualization/README.md](../../../src/csi-worker/visualization/README.md)。
+
+## 2026-12-01 补充：fw71 同加载连续样本私有归档
+
+2026-12-01 从 RK3576 取回 `/var/lib/astra-csi-trial.{apfw71ps1-20261201,fw71ps1b-20261201,iso20261201}`，保存在本机 `0700` 私有缓存：
+
+```text
+~/Library/Caches/AstraRouter/board-20261201/fw71-continuity-trials-20261201.tar.gz
+```
+
+共包含 **129 个独立解码校验通过且 SHA256 全部唯一的原始 `.csiraw` 文件**：
+- `apfw71ps1-20261201`：同一次加载 AP 共存连续 **64 帧**（704 B / 帧，`2×1×52`）；
+- `fw71ps1b-20261201`：同一次加载 HT20 纯监听连续 **48 帧**（1184 B / 帧，`2×2×56`）；
+- `iso20261201-fw71ps2`：同一次加载 AP 共存（默认 `power_scheme=2`，8s）连续 **16 帧**（704 B / 帧，`2×1×52`）；
+- `iso20261201-fw72ps1`：原厂 `72.a764baac.0 + power_scheme=1` 对照 **1 帧**（704 B，`headers=1` 锁死）。
+
+完整 129 个样本的 SHA256 清单见 [`fw71-continuity-samples.sha256`](../../../src/csi-worker/native/reviewed-20261128/evidence/fw71-continuity-samples.sha256)，同加载连续时序热力图见 [`csi-continuous-fw71.svg`](../../../src/csi-worker/visualization/output/csi-continuous-fw71.svg)。

@@ -1,0 +1,6 @@
+2026-12-01T22:42:34+08:00
+firmware lookup restore verified; original_empty=True
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko: OK
+/lib/modules/6.1.99-rk3576/kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: OK
+/lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode: OK
+Verified stock firmware 72.a764baac.0, stock core/MVM, and AP restored.

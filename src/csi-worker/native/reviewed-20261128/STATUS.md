@@ -18,3 +18,11 @@
 - 已排查并排除的候选原因：缺少逐帧固件 ACK、page 生命周期/async 释放错误、PHY 初始化顺序（该 AX210 配置下为 no-op）、纯用户态绘图或丢帧。没有证据把原因归咎于 CPU、内存或 AP 共存。
 - 所有试验均恢复原厂模块、固件、`amsdu_size`、MSI-X 和 AP；没有持久改启动/模块配置。**连续采集仍未修复。**
 
+## 2026-12-01 追加：fw71 单变量对照打通同加载连续 CSI 与 AP 共存
+
+- 2×2 单变量对照（`iso20261201`）确认：`72.a764baac.0 + power_scheme=1` 仍为 `headers=1`；切换至官方 `iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，位于原厂 `UCODE_API_MIN=39..MAX=72` 范围）后，`power_scheme=2`（8s AP 窗口 `headers=16`）与 `power_scheme=1` 均恢复同加载连续采集。
+- 同加载连续验收：
+  - `fw71ps1b-20261201`（纯监听 HT20，10.2s）：`headers=48, chunks=192, sent=48, invalid=0, rx_enqueued=240, rx_dispatched=240, rx_queues=9`，48 个 `.csiraw` 全部唯一解码（`2×2×56`）。
+  - `apfw71ps1-20261201`（AP 热点共存，信道 6 真实关联客户端）：单次加载打满采集器上限 `64` 帧，64 个 `.csiraw` 全部唯一解码（`2×1×52`）。
+- 试验结束后均已自动回滚原厂 `72.a764baac.0`、原厂 core/MVM 与 `AstraRouter-Test` AP；尚未配置为开机默认加载。详见 `docs/evidence/csi-review/CONTINUITY-STATUS.md`。
+

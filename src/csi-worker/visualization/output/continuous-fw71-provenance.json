@@ -1,0 +1,29 @@
+{
+  "figure": "csi-continuous-fw71",
+  "continuousTimeSeries": true,
+  "firmwareFixed": "iwlwifi-ty-a0-gf-a0-71.ucode (71.058653f6.0, release/core68::058653f6)",
+  "seriesCounts": {
+    "apfw71ps1": 64,
+    "fw71ps1b": 48,
+    "iso_fw71ps2": 16,
+    "iso_fw72ps1": 1
+  },
+  "input": {
+    "continuous-fw71.json": "ddb852d18ed06b0a72146c7b05064d433186417e49c82b4e3b5afb73190475e2"
+  },
+  "outputs": {
+    "png": {
+      "bytes": 574253,
+      "sha256": "ba533088cdb181294ea4d4956e66c6642598c6086df7fdb4ca77b1f2f6496478"
+    },
+    "svg": {
+      "bytes": 486565,
+      "sha256": "deb155fef60b49d21836d5e62d102380899c12234a4c285b8712ff9bd91ccdc6"
+    }
+  },
+  "limitations": [
+    "No antenna/phase/amplitude calibration or pilot interpolation",
+    "Y-axis is exact capture sequence index within a single module load, not interpolated wall-clock",
+    "AP throughput/latency benchmark under sustained CSI load and multi-hour stability remain separate checks"
+  ]
+}
