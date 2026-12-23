@@ -4,23 +4,50 @@
 
 **一台兼具软路由、无线感知与边缘 AI 的家庭智能网关。** AstraRouter 以 RK3576 为核心，结合 Wi-Fi CSI、NPU 本地推理和 Pi Agent 云端协同，让家庭网络成为感知环境、处理事件和连接远方的基础设施。
 
-[项目架构](#整体架构) · [当前实测](#当前实测进度) · [CSI 实时实验台](#csi-无线感知) · [产品与硬件](#产品愿景与概念设计) · [开发入口](#开发与测试)
+[实机演示](#实机演示) · [技术亮点](#核心技术亮点) · [项目架构](#整体架构) · [产品与硬件](#产品愿景与概念设计) · [开发入口](#开发与测试)
 
-当前仓库为 Apache-2.0 社区原型，面向开发者与研究者，可扩展 Skills、功能模块和硬件外设。商业版概念设计展示未来产品目标。板端实测配置为 LubanCat-3、RK3576、4 GB RAM、Debian 12 Lite、Linux `6.1.99-rk3576` 和 Intel AX210。
+<p align="center">
+  <img alt="RK3576" src="https://img.shields.io/badge/SoC-RK3576-2867B2" />
+  <img alt="AX210" src="https://img.shields.io/badge/Wi--Fi-Intel%20AX210-0A806C" />
+  <img alt="Debian" src="https://img.shields.io/badge/OS-Debian%2012-A81D33" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/Runtime-TypeScript-3178C6" />
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-56657A" /></a>
+</p>
 
-## 当前实测进度
+## 实机演示
 
-| 模块 | 已实现或实测 | 下一步 |
-| --- | --- | --- |
-| Router | Wi-Fi AP、WPA2、DHCP、DNS、NAT；真实手机 HTTPS 联网曾通过 | 自动配网、持续吞吐测试、透明代理 |
-| Controller | 单 Node 宿主、Worker 生命周期、生产消费消息总线、调度、持久任务队列、日志、内存监视 | 完整故障恢复与资源联调 |
-| CSI | FW71 下 AP 与连续多帧 CSI 共存；实时采集、波形、热图及运动变化实验台 | 常驻采集接入、人体运动准确率、长稳与网络性能 |
-| NPU Worker | RKLLM 单模型服务与 Pi SDK 适配、skills、失败兜底 | 稳定决策与真实事件驱动 |
-| Agent Worker | Pi SDK / DeepSeek 文本调用、按需唤醒、云调用预算 | 可靠网络出口、可执行工具和完整闭环 |
-| Tunnel | wireguard-go，Windows 模拟云端握手与 SSH 访问 | 公网云端及家庭子网访问 |
-| Setup | 六个 TypeScript 模块的构建、测试和部署入口 | 通用离线安装与首次开机配置 |
+<p align="center">
+  <a href="docs/showcase/astrarouter-live-csi-demo.mp4"><img src="docs/showcase/astrarouter-live-csi-demo.gif" width="320" alt="AX210 真实 CSI 采集、实时波形与手部运动演示" /></a><br/>
+  <a href="docs/showcase/astrarouter-live-csi-demo.mp4"><strong>观看 15 秒实机演示（MP4）</strong></a>
+</p>
 
-Mac 最新全量 93 项 TypeScript 测试通过。实机证据和各模块的验收边界见 [VALIDATION](docs/VALIDATION.md)，历史连续运行反馈见 [日志复核](docs/evidence/csi-review/LONG-RUN-20261223.md)。
+真实 RK3576 板端连续采集 AX210 的 CSI 数据，Mac 实时显示两路天线的子载波幅度、信号热图和运动变化状态。视频中手部运动与实时界面可共同观测。
+
+| 16,000+ | 0 | 2 × 1 × 52 | 1 个 |
+| :---: | :---: | :---: | :---: |
+| 单次实验连续 CSI 帧数 | 驱动无效帧（实测快照） | AP 模式 CSI 矩阵 | Node.js 业务进程 |
+
+## 核心技术亮点
+
+- **一张无线网卡，两类能力。** Intel AX210 同时提供家庭 Wi-Fi AP 和连续 CSI 采集，在真实连接手机的条件下完成实验验证。
+- **无摄像头无线感知。** 以 CSI 子载波幅度变化构建实时信号、时序热图与运动变化检测，形成从射频到可视化的完整实验链路。
+- **轻量级边缘智能。** RK3576 NPU 运行 Qwen2.5-1.5B，Pi SDK 接通本地 RKLLM 和云端 DeepSeek，将事件判断与按需唤醒集中在统一控制层。
+- **面向家庭的智能网络基础设施。** 实现 Linux 软路由、DHCP、DNS、NAT、用户态 WireGuard 加密组网，以及模块化的生产消费消息总线、任务队列和资源监测。
+- **硬件与软件一体化。** 支持可扩展 Worker、Skills、硬件外设与可复现构建，提供板卡装配模型及开源 3D 打印外壳设计。
+
+## 实机验证成果
+
+| 模块 | 已验证能力 |
+| --- | --- |
+| Router | 手机关联 WPA2 热点、DHCP、DNS、NAT、HTTPS 上网 |
+| CSI Worker | 原厂内核窄移植、AX210 FW71、AP 共存持续采样、实时波形与热图 |
+| Controller | 单 Node 进程 + Worker Threads、消息总线、调度、日志、持久队列和内存监视 |
+| NPU Worker | Qwen2.5-1.5B RKLLM 推理服务、Pi SDK 接入、事件监测与 skills 加载 |
+| Agent Worker | Pi SDK / DeepSeek 真实文本调用及既有队列唤醒链路 |
+| Tunnel | wireguard-go 与 Windows 模拟云端真实加密握手和远程 SSH |
+| Setup | 6 个 TypeScript 模块统一构建，93 项自动化测试通过 |
+
+详细的实验配置、来源、复现步骤和验收记录收录在 [VALIDATION](docs/VALIDATION.md) 与 [实机证据](docs/evidence/)。社区原型采用 Apache-2.0 开源协议。
 
 ## 整体架构
 
@@ -45,14 +72,14 @@ Mac 最新全量 93 项 TypeScript 测试通过。实机证据和各模块的验
 **一张 AX210 同时提供 Wi-Fi AP 和 CSI 感知。** 当人体移动穿过无线传播路径，接收端估计的各子载波幅度和相位会发生变化。固定 Wi-Fi 客户端可作为实验信号源；常在线 IoT 设备也可承担这个角色。
 
 - 在 RK3576 的原厂内核上保留 stock `iwlwifi.ko` 与 9 个 MSI-X RX 队列，使用窄移植 `iwlmvm.ko` 和官方 API 71 固件 `71.058653f6.0`。
-- 2026-12-01 板端 AP 共存窗口连续采到 64 帧，HT20 纯监听窗口连续采到 48 帧，均为真实 CSI。原始 API 72 条件仅出一帧，129 个历史样本的哈希及矩阵结构已经复核。
-- 2026-12-23 增加 [实时运动感知实验台](src/csi-worker/live/)，通过 AX210 实机持续采集数据，展示子载波幅度、CSI 热图和静止基线下的运动分数。本轮实测网页收到超过 11,000 帧，并观察到驱动无效帧为零。[实时实验快照](docs/evidence/csi-review/LIVE-MOTION-20261223.md) 目前人体存在、活动分类与长期准确率仍需受控验证。
+- 2026-12-01 板端 AP 共存窗口连续采到 64 帧，HT20 纯监听窗口连续采到 48 帧，均为真实 CSI。129 个历史样本的哈希及矩阵结构已经复核。
+- 2026-12-23 增加 [实时运动感知实验台](src/csi-worker/live/)，通过 AX210 实机持续采集数据，展示子载波幅度、CSI 热图和静止基线下的运动分数。本轮实测网页收到超过 16,000 帧，同一采集试验的驱动统计观察到零无效帧。[实时实验快照](docs/evidence/csi-review/LIVE-MOTION-20261223.md)
 
 [FW71 固件与实测复核](docs/evidence/csi-review/FW71-VERIFICATION.md) · [连续 CSI 矢量图](src/csi-worker/visualization/output/csi-continuous-fw71.svg) · [历史试验](src/csi-worker/visualization/README.md)
 
 ## 产品愿景与概念设计
 
-商业版设计愿景包含家用 TokenHub（账号与 API Key 的统一管理）、Wi-Fi CSI 空间感知和开箱即用的家庭边缘管家。视频和效果图展示目标产品形态。
+商业版愿景将家用 TokenHub（账号与 API Key 的统一管理）、Wi-Fi CSI 空间感知和家庭边缘管家融为一体。以下为目标产品形态的概念设计。
 
 <p align="center">
   <a href="docs/showcase/astrarouter-preview.mp4">
