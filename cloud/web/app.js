@@ -33,8 +33,8 @@ export function createActivityDetector() {
       positiveWindows=metric>threshold&&above>=3?positiveWindows+1:0;
       if(positiveWindows>=2)lastActivity=now;
     }
-    const active=lastActivity>0&&now-lastActivity<=8000;
-    return active?{state:"activity",title:"疑似有人活动",detail:"连续信道变化超过静止阈值 · 活动提示保留 8 秒"}:
+    const active=lastActivity>0&&now-lastActivity<=2000;
+    return active?{state:"activity",title:"疑似有人活动",detail:"连续信道变化超过静止阈值 · 活动提示保留 2 秒"}:
       {state:"quiet",title:"暂未检测到活动",detail:"信号相对稳定 · 静止人员仍可能存在"};
   }
   return {update,recalibrate:()=>{key=null;},reset:()=>{key=null;baseline=null;threshold=null;lastActivity=0;positiveWindows=0;}};
