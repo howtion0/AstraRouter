@@ -7,7 +7,7 @@ if(parentPort) {
   if(!message || typeof message!=='object')return;
   const m=message as {type?:string;id?:string};
   if(m.type==='shutdown'){abort.abort();parentPort!.postMessage({type:'shutdown',id:m.id,ok:true});parentPort!.close();return;}
-  if(m.type!=='status'&&m.type!=='preflight'){parentPort!.postMessage({type:'error',id:m.id,error:'csi_ftm_capture_not_implemented'});return;}
+  if(m.type!=='status'&&m.type!=='preflight'){parentPort!.postMessage({type:'error',id:m.id,error:'csi_capture_not_implemented'});return;}
   if(busy){parentPort!.postMessage({type:'error',id:m.id,error:'preflight_busy'});return;}
   busy=true;
   try {const data=await preflight(abort.signal);if(!abort.signal.aborted)parentPort!.postMessage({type:'status',id:m.id,data});}

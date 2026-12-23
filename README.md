@@ -36,7 +36,6 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 | AX210 / AP | AX210 已枚举；AP 与真实手机接入通过 | PCIe 曾接触松动；不能据此宣称自动恢复 |
 | AX210 / CSI | **同一次驱动加载连续多帧与 AP 热点共存实测打通**（`71.058653f6.0` 固件：AP 共存 64 帧、HT20 48 帧，`invalid=0`） | 尚未常驻接进 Node `csi-worker`；持续 CSI 下的 AP 吞吐/长稳待测 |
 | 长期使用 | 用户反馈约两周运行无问题；2026-12-23 核心服务 `NRestarts=0`、无线收发错误/丢弃为 0 | 当前启动约 80 分钟，保留日志及板端时钟不足以独立证明完整两周。[日志复核](docs/evidence/csi-review/LONG-RUN-20261223.md) |
-| FTM | 未实现 | 没有距离或对端角色验收 |
 
 ## 整体架构
 
@@ -44,7 +43,7 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 
 [打开可缩放 HTML 图](docs/architecture.html) · [下载 SVG](docs/architecture.svg)
 
-所有已实现的 TypeScript 模块运行在 **一个 Node.js 进程 + Worker Threads** 中。主线程管理生命周期、持久化唤醒队列、API 和内存预算；Router、NPU 监测、隧道状态各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
+所有已实现的 TypeScript 模块运行在 **一个 Node.js 进程 + Worker Threads** 中。主线程管理生命周期、持久化唤醒队列、API 和内存预算；Router、NPU 监测、隧道状态、CSI 预检各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
 
 转发报文不经过 Node、模型或线程消息；控制逻辑失败不能当作真实网络已通过。既有 RKLLM 和原生网络服务是独立进程，不重复加载模型。
 
@@ -84,7 +83,7 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek / Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](src/csi-worker) | CSI/FTM 只读预检；AX210 候选驱动、原生 collector、连续 CSI 可视化与证据 |
+| [src/csi-worker](src/csi-worker) | CSI 只读预检；AX210 候选驱动、原生 collector、连续 CSI 可视化与证据 |
 | [src/setup](src/setup) | 统一构建/部署入口说明；实际安装脚本在 `scripts/` |
 | [docs](docs/) | 架构、运行、网络、复现、上游来源和板端证据 |
 | [hardware/ax210](hardware/ax210/) | LubanCat 3 + AX210 3D 装配、离线查看器、Blender 源文件和渲染 |
@@ -118,16 +117,16 @@ bash scripts/runtime-install.sh
 - 密钥、Wi-Fi 密码、VPN 私钥和云 API key 只放在板外私有配置，不进入源码、Git 或日志。
 - 新服务 `MemoryHigh=192MiB`、`MemoryMax=320MiB`、`Swap=0`，CPU 限制为两个逻辑核、`CPUQuota=200%`；不含既有 RKLLM 服务，整板余量要单独看。
 - **模型只选一个下载，切勿全部下载。** 七个权重合计约 11 GB；文件大小不是推理内存。见 [模型目录](src/npu-worker/models)。
-- CSI/FTM 仍是实验功能。不要在没有维护窗口、自动回滚和有线上网通道的情况下加载候选模块。
+- CSI 常驻采集仍是实验功能。不要在没有维护窗口、自动回滚和有线上网通道的情况下加载候选模块。
 
 ## 证据与继续研究
 
 - 验收规则、历史基线和“什么不算通过”：[VALIDATION](docs/VALIDATION.md)
 - 板端原始日志和失败记录：[docs/evidence](docs/evidence/)
-- CSI 交接 Prompt（范围、约束、验收标准）：[CSI-FTM-HANDOFF](docs/CSI-FTM-HANDOFF.md)
+- CSI 交接 Prompt（范围、约束、验收标准）：[CSI-HANDOFF](docs/CSI-FTM-HANDOFF.md)
 - 源码快照与可复现性：[ARCHIVE](docs/ARCHIVE.md) · [REPRODUCING](docs/REPRODUCING.md) · [UPSTREAM](docs/UPSTREAM.md)
 
-当前下一阶段重点是把已验证的 **`71.ucode` + 候选 `iwlmvm.ko` 连续 CSI 采集流** 受控接入 Node 侧 `src/csi-worker`（有界环形缓冲与事件触发），并补齐持续 CSI 下的 AP 吞吐/时延对照、FTM、24 小时稳定性和公网远控闭环。
+当前下一阶段重点是把已验证的 **`71.ucode` + 候选 `iwlmvm.ko` 连续 CSI 采集流** 受控接入 Node 侧 `src/csi-worker`（有界环形缓冲与事件触发），并补齐持续 CSI 下的 AP 吞吐/时延对照、24 小时稳定性和公网远控闭环。
 
 2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 重新枚举并恢复热点。这次人工重探测不能算自动开机恢复通过。
 

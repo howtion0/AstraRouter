@@ -15,16 +15,18 @@
 
 ## 模块边界
 
+无线感知聚焦无需手机安装测距 App 的 CSI。FTM 已从产品范围和运行时接口移除。
+
 用户定义的目录为 `setup`、`router`、`tailscaled`、`controller`、`csi-worker`、`npu-worker`、`agent-worker`。
 
 当前已整合单Node进程＋Worker线程；详细实现状态以README和VALIDATION为准。模块目录存在不代表硬件功能已通过。
 
 - `router`：linux-router 后端、小型网页管理、配网、DHCP/DNS、NAT 与网络状态。不是整套 OpenWrt/LuCI 移植，也不使用虚拟机。
-- `csi-worker`：AX210 已安装并完成原生连续 CSI 与 AP 共存试验。Node Worker 当前提供预检，连续原生流接入及 FTM 待完成。
+- `csi-worker`：AX210 已安装并完成原生连续 CSI 与 AP 共存试验。Node Worker 当前提供预检，连续原生流接入待完成。
 - `npu-worker`：已通过Pi SDK适配接入现有 RKLLM 服务；不重复加载同一模型。
 - `agent-worker`：Pi Agent Core 与云模型接口；不会复制其他 Pi 实例的认证配置。
 - `tailscaled`：当前提供内核WireGuard能力探测与离线模板；它不是业务消息总线。
 - `controller`：统一管理各模块Worker线程与持久化唤醒队列；不参与家庭上网报文转发。
 - `setup`：初始化与服务安装。systemd 负责进程生命周期。
 
-Router 与 Agent 的验证应分开记录。透明代理、自动配网、真实无线接入与 CSI/FTM 也应分别验收，不能用网页成功代替无线或转发成功。
+Router 与 Agent 的验证应分开记录。透明代理、自动配网、真实无线接入与 CSI 也应分别验收，不能用网页成功代替无线或转发成功。

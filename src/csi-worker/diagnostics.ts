@@ -11,7 +11,6 @@ export function summarize(pci:PciDevice[],phyNames:string[],iwAvailable:boolean)
   state:intelWireless.length===0?'awaiting_pci_device':phyNames.length===0?'awaiting_wireless_phy':!iwAvailable?'awaiting_iw_tool':'backend_not_validated',
   intelWireless,phyNames,
   csi:{captureImplemented:false,collecting:false,framesReceived:0,dataKind:'none',driverValidated:false},
-  ftm:{measurementImplemented:false,measuring:false,measurementsReceived:0,peerCapabilityVerified:false},
   apConcurrentCsiVerified:false,
  };
 }
@@ -36,5 +35,5 @@ export async function preflight(signal?:AbortSignal) {
  const configuration=kernel?await text(`/usr/src/linux-headers-${kernel}/.config`):null;
  const config:Record<string,string>={};
  for(const key of ['CONFIG_PCI','CONFIG_IWLWIFI','CONFIG_IWLMVM','CONFIG_MAC80211','CONFIG_CFG80211','CONFIG_DEBUG_FS'])config[key]=configuration?.match(new RegExp(`^${key}=(.+)$`,'m'))?.[1]??'unknown';
- return {time:new Date().toISOString(),kernel,architecture:arch(),readOnly:true,...summarize(pci,phyNames,Boolean(iwPath)),pci,config,tools:{iw:iwPath??null,feitcsiPresent:await exists('/usr/local/bin/feitcsi')||await exists('/usr/bin/feitcsi')},advertised:{ap:iwOutput===null?null:/^\s*\* AP\s*$/m.test(iwOutput),monitor:iwOutput===null?null:/^\s*\* monitor\s*$/m.test(iwOutput),ftmResponder:iwOutput===null?null:/FTM_RESPONDER/.test(iwOutput)},iwError,notes:['iw capability advertisements are not CSI samples or successful FTM measurements','Frontend binary presence does not prove a compatible patched driver','No interface mode, channel, firmware, module, or network configuration was changed']};
+ return {time:new Date().toISOString(),kernel,architecture:arch(),readOnly:true,...summarize(pci,phyNames,Boolean(iwPath)),pci,config,tools:{iw:iwPath??null,feitcsiPresent:await exists('/usr/local/bin/feitcsi')||await exists('/usr/bin/feitcsi')},advertised:{ap:iwOutput===null?null:/^\s*\* AP\s*$/m.test(iwOutput),monitor:iwOutput===null?null:/^\s*\* monitor\s*$/m.test(iwOutput)},iwError,notes:['iw capability advertisements are not CSI samples','Frontend binary presence does not prove a compatible patched driver','No interface mode, channel, firmware, module, or network configuration was changed']};
 }

@@ -1,8 +1,8 @@
-# CSI / FTM worker
+# CSI worker
 
 ## 当前状态（2026-12-01）
 
-Node worker 仍是**只读硬件与驱动预检**，尚未常驻接入原生连续采集器；它不会把 RSSI、连接列表或 `iw` 能力声明当作 CSI 矩阵，也不会把支持 FTM 的声明当作已测距离，`captureImplemented`、`framesReceived` 和 FTM 计数在 Node 侧仍固定为零。
+Node worker 仍是**只读硬件与驱动预检**，尚未常驻接入原生连续采集器；它不会把 RSSI、连接列表或 `iw` 能力声明当作 CSI 矩阵；`captureImplemented` 和 `framesReceived` 在 Node 侧仍分别为 false 和 0。
 
 `native/` 原生实验栈已在 RK3576 板端**实机打通同一次驱动加载内的连续多帧 CSI 采集与 AP 热点共存**：
 
@@ -29,9 +29,9 @@ Worker 入口：`src/csi-worker/dist/worker.js`。
 | 启动 | `ready`, `module: "csi"`, `role: "diagnostics"`, `captureImplemented: false` |
 | `{type:"status",id}` 或 `{type:"preflight",id}` | `{type:"status",id,data}` |
 | `{type:"shutdown",id}` | `{type:"shutdown",id,ok:true}`，结束线程 |
-| 采集、FTM 等尚未实现的命令 | `error: csi_ftm_capture_not_implemented` |
+| 尚未实现的采集命令 | `error: csi_capture_not_implemented` |
 
-状态依次区分：未枚举 Intel 无线 PCI 设备、尚无无线 PHY、缺少 iw 工具、后端尚未验证。PCI 地址和驱动来自 sysfs；内核配置从当前 headers 的 `.config` 读取，缺失显示 unknown。`advertised` 是所有 PHY 的能力摘要，不能用于选择射频或证明 AP/CSI/FTM 同时可用。仅检查 FeitCSI 可执行文件存在也不代表配套驱动已安装。
+状态依次区分：未枚举 Intel 无线 PCI 设备、尚无无线 PHY、缺少 iw 工具、后端尚未验证。PCI 地址和驱动来自 sysfs；内核配置从当前 headers 的 `.config` 读取，缺失显示 unknown。`advertised` 是所有 PHY 的能力摘要，不能用于选择射频或证明 AP/CSI 同时可用。仅检查 FeitCSI 可执行文件存在也不代表配套驱动已安装。
 
 ## 原生实验组件
 
@@ -40,15 +40,14 @@ Worker 入口：`src/csi-worker/dist/worker.js`。
 - `native/reviewed-20261128/` 是可复现的候选源码、补丁、测试、构建与真实 ARM64 产物，不是完整内核 SDK，也不是已验收功能。
 - `native/collector/` 只保存不透明 header/data；解析和绘图在用户态，不从文件存在推断 CSI 已通过。
 - 控制入口是 `/sys/kernel/debug/iwl-csi/phy*/`，独立于未启用的 `MAC80211_DEBUGFS`；默认关闭、root-only、有 count/timeout 上限。
-- 模块能加载、能出第一帧，都不等于连续采集、AP 共存、FTM 或稳定性通过。
+- 模块能加载、能出第一帧，都不等于连续采集、AP 共存或稳定性通过。
 
 ## 本板路线
 
 运行环境为 Debian 12 / ARM64 / `6.1.99-rk3576`。普通 iwlwifi 与 AX210 枚举成功仅证明基础无线链路；CSI 还依赖改过的驱动/固件和真实帧验证。蓝牙 USB 枚举不能替代 AX210 的 PCIe Wi-Fi 枚举。
 
 - **持续 AP + 已连接设备上行 CSI：IAX 的官方功能最贴近需求。** 该项目的 AX CSI API 基于 Linux 5.15。本板使用厂商 6.1.99 子树的窄移植加官方 API 71 固件，原生连续采集已实测通过。软件集成与长期性能验证仍待完成。[固件来源与复核](../../docs/evidence/csi-review/FW71-VERIFICATION.md)
-- **FeitCSI：适合先研究独立 CSI/FTM 实验链路。** 官方支持 AX210 与 ARM，但仍需自定义 FeitCSI-iwlwifi。不能从 ARM 支持推导出本板内核兼容，也不能从 monitor/FTM 功能推导持续 AP 并发。官方程序构建目前包含 GTKmm 依赖，CLI 使用本身不意味着可省掉所有 GUI 构建依赖。
+- **FeitCSI：适合先研究独立 CSI 实验链路。** 官方支持 AX210 与 ARM，但仍需自定义 FeitCSI-iwlwifi。不能从 ARM 支持推导出本板内核兼容，也不能从 monitor 功能推导持续 AP 并发。官方程序构建目前包含 GTKmm 依赖，CLI 使用本身不意味着可省掉所有 GUI 构建依赖。
 - 标准 iwlwifi 官方说明的 AP 支持是 2.4 GHz；5 GHz AP 受 LAR 限制。高流量 AP 目标必须以本板实际信道/驱动/吞吐测试为准。
-- FTM 需要验证本端发起/响应能力、对端角色和实际测量成功。不能假设每台已连接手机都可充当 FTM responder；CSI 与 FTM 是两种不同的数据来源。
 
 Node 预检不会安装 DKMS、切换 monitor 模式、改信道、加载替代模块或打断 router AP。`native/` 的加载/回滚脚本只用于显式维护窗口，必须先读脚本、保留有线管理通道和原模块/固件恢复方式。来源与固定版本见 [UPSTREAM.md](UPSTREAM.md)。

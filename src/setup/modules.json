@@ -6,6 +6,6 @@
     {"name":"npu-worker","config":"src/npu-worker/tsconfig.json","tests":"src/npu-worker/dist/tests","output":"src/npu-worker/dist","entry":"src/npu-worker/dist/loop.js","role":"本地模型有界判断线程；RKLLM 服务与模型另行准备"},
     {"name":"controller","config":"src/controller/tsconfig.json","tests":"src/controller/dist/tests","output":"src/controller/dist","entry":"src/controller/dist/main.js","role":"唯一 Node 主进程：总线、调度、资源监控与监督"},
     {"name":"tailscaled","config":"src/tailscaled/tsconfig.json","tests":"src/tailscaled/dist/tests","output":"src/tailscaled/dist","entry":"src/tailscaled/dist/worker.js","role":"隧道控制线程；当前实际后端为 WireGuard，目录名保留兼容"},
-    {"name":"csi-worker","config":"src/csi-worker/tsconfig.json","tests":"src/csi-worker/dist/tests","output":"src/csi-worker/dist","entry":"src/csi-worker/dist/worker.js","role":"CSI/FTM 控制线程；内核模块与采集器是独立原生产物"}
+    {"name":"csi-worker","config":"src/csi-worker/tsconfig.json","tests":"src/csi-worker/dist/tests","output":"src/csi-worker/dist","entry":"src/csi-worker/dist/worker.js","role":"CSI 控制线程；内核模块与采集器是独立原生产物"}
   ]
 }

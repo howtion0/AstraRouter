@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AstraRouter 架构白板</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#253a50;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 24px;background:#ffffffeb;border-bottom:1px solid #d8e1eb;backdrop-filter:blur(10px)}nav strong{margin-right:auto}button,a{font:inherit;border:1px solid #c7d4e0;border-radius:9px;background:white;padding:8px 13px;color:#31587c;text-decoration:none;cursor:pointer}main{padding:24px;overflow:auto}figure{margin:0 auto;min-width:950px;max-width:1800px;box-shadow:0 9px 35px #28415a10;border:1px solid #dbe3ec;border-radius:16px;overflow:hidden;background:white}svg{display:block;width:100%;height:auto}body.full figure{width:1800px;max-width:none}@media print{nav{display:none}main{padding:0}figure{border:0;box-shadow:none;min-width:0;max-width:none}@page{size:A3 landscape;margin:8mm}}</style><nav><strong>AstraRouter · 架构白板</strong><button onclick="document.body.classList.toggle('full')">适应宽度 / 原尺寸</button><button onclick="window.print()">打印 / 保存 PDF</button><a href="architecture.svg" download>下载 SVG</a></nav><main><figure><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1420" viewBox="0 0 1800 1420" role="img" aria-labelledby="title desc">
 <title id="title">AstraRouter：软路由与本地 AI 管家的实际架构</title>
-<desc id="desc">一个 Node 进程包含 controller 主线程与 router、npu-worker、tailscaled 状态线程，agent-worker 按需运行。路由数据走独立原生组件，不经过大语言模型。板端已有单份 RKLLM NPU 模型；CSI 候选仅取得单帧、连续采集未通过，FTM 与云端 WireGuard 尚未验证。</desc>
+<desc id="desc">一个 Node 进程包含 controller 主线程与 router、npu-worker、tailscaled 和 csi-worker 线程，agent-worker 按需运行。路由数据走独立原生组件，不经过大语言模型。板端已有单份 RKLLM NPU 模型；原生 CSI 与 AP 共存已连续采集 64 帧，常驻接入仍待完成，公网 WireGuard 尚未验证。</desc>
 <defs>
 <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e8edf3" stroke-width="1"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#63768b" stroke-width="1.5"/></marker>
@@ -82,14 +82,14 @@
 <text x="600" y="1205" font-size="21" fill="#334d67" font-weight="600" text-anchor="middle">上游网络 / Internet</text>
 <text x="470" y="1260" font-size="21" fill="#234c74" font-weight="600" text-anchor="start">路由流量不经过 LLM。</text>
 <rect x="60" y="520" width="280" height="220" rx="20" fill="#f6f7f9" stroke="#a8b0bd" stroke-width="2" stroke-dasharray="8 7"/>
-<text x="85" y="563" font-size="29" fill="#637184" font-weight="700" text-anchor="start">CSI / FTM</text>
+<text x="85" y="563" font-size="29" fill="#637184" font-weight="700" text-anchor="start">CSI 无线感知</text>
 <rect x="230" y="580" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
-<text x="242" y="600" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
-<text x="85" y="605" font-size="22" fill="#637184" font-weight="400" text-anchor="start">csiworker</text>
-<text x="85" y="650" font-size="21" fill="#7a8798" font-weight="400" text-anchor="start">AX210 尚未安装</text>
-<text x="85" y="691" font-size="20" fill="#7a8798" font-weight="400" text-anchor="start">采集与测距尚未实现</text>
+<text x="242" y="600" font-size="16" fill="#657286" font-weight="600" text-anchor="start">部分</text>
+<text x="85" y="605" font-size="22" fill="#637184" font-weight="400" text-anchor="start">csi-worker</text>
+<text x="85" y="650" font-size="21" fill="#7a8798" font-weight="400" text-anchor="start">AX210 · 连续 64 帧</text>
+<text x="85" y="691" font-size="20" fill="#7a8798" font-weight="400" text-anchor="start">常驻采集待接入</text>
 <path d="M200 930V740" fill="none" stroke="#98a2b1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowGray)" stroke-dasharray="8 7"/>
-<text x="216" y="825" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">未来无线感知</text>
+<text x="216" y="825" font-size="18" fill="#7a8798" font-weight="400" text-anchor="start">无线感知</text>
 <path d="M340 560H380V510H770V610H790" fill="none" stroke="#98a2b1" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowGray)"/>
 <text x="85" y="505" font-size="15" fill="#7a8798">观测 → 小模型（规划）</text>
 <text x="1140" y="852" font-size="16" fill="#7d725b">结果写入本地记录</text>
@@ -131,7 +131,7 @@
 <text x="567" y="1360" font-size="16" fill="#926011" font-weight="600" text-anchor="start">部分</text>
 <text x="640" y="1361" font-size="18" fill="#65758a" font-weight="400" text-anchor="start">已实现，仍有阻碍或验收项</text>
 <rect x="1000" y="1340" width="58" height="28" rx="14" fill="#edf0f3" stroke="#edf0f3" stroke-width="2"/>
-<text x="1012" y="1360" font-size="16" fill="#657286" font-weight="600" text-anchor="start">规划</text>
+<text x="1012" y="1360" font-size="16" fill="#657286" font-weight="600" text-anchor="start">部分</text>
 <text x="1085" y="1361" font-size="18" fill="#65758a" font-weight="400" text-anchor="start">虚线：未部署 / 未实现</text>
 <text x="1708" y="1361" font-size="18" fill="#7b8796" font-weight="400" text-anchor="end">不等于整机验收通过</text>
 </g></svg></figure></main></html>

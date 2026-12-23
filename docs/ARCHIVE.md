@@ -11,7 +11,7 @@
 | [src/npu-worker](../src/npu-worker/) | 小模型 Pi SDK 适配、skills、模型清单、RKLLM 候选源码 |
 | [src/agent-worker](../src/agent-worker/) | DeepSeek / Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](../src/tailscaled/) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](../src/csi-worker/) | CSI/FTM 只读预检；AX210 候选驱动、collector、单帧可视化和证据 |
+| [src/csi-worker](../src/csi-worker/) | CSI 只读预检；AX210 候选驱动、collector、单帧可视化和证据 |
 | [src/setup](../src/setup/) | 统一构建/部署入口说明 |
 | [docs](../docs/) | 架构、运行、网络、复现、上游来源和板端证据 |
 | [scripts](../scripts/) | 安装、校验与受控运维脚本 |
@@ -67,4 +67,4 @@ AX210 已枚举，AP 和手机 DHCP/DNS/HTTPS 曾实测通过。2026-12-01 的�
 - [复现指南](REPRODUCING.md)：构建入口、六个模块的源码/产物对应表和原生组件边界。
 - [上游导读](UPSTREAM.md)：固定版本、链接、许可证与快照范围。
 - [验收规则](VALIDATION.md)：什么算通过、哪些只是历史基线。
-- [CSI/FTM 交接 Prompt](CSI-FTM-HANDOFF.md)：继续研究时直接交给新会话的范围、约束和验收标准。
+- [CSI 交接 Prompt](CSI-FTM-HANDOFF.md)：继续研究时直接交给新会话的范围、约束和验收标准。
