@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AstraRouter · 星轨管家</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+ <main>
+  <header><div class="logo"><span class="orbit"></span>AstraRouter</div><span class="label">HOME CONTROL</span></header>
+  <section class="intro"><p class="eyebrow">你的家庭网络终端</p><h1>家中万物，<br>随时连结。</h1><p>在这里管理你的 AstraRouter，了解设备的实时状态。</p></section>
+  <section id="auth" class="panel">
+   <nav><button id="login-tab" class="tab active">登录</button><button id="register-tab" class="tab">注册</button></nav>
+   <form id="auth-form"><label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="32"></label><label>密码<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label><button class="primary" id="submit">登录</button></form>
+  </section>
+  <section id="dashboard" class="panel" hidden>
+   <div class="row"><h2 id="welcome"></h2><button id="logout" class="tab">退出</button></div>
+   <div id="device" hidden><p class="eyebrow">我的设备</p><div class="row"><strong id="device-id"></strong><span id="device-status"></span></div><p id="device-time"></p><pre id="telemetry"></pre><button id="refresh" class="primary">刷新状态</button></div>
+   <form id="bind-form"><p>输入路由器绑定码，将设备关联到你的账号。</p><label>绑定码<input name="code" autocomplete="off" required minlength="32" maxlength="32"></label><button class="primary">绑定设备</button></form>
+  </section>
+  <p id="message" role="status"></p>
+  <footer>ASTRAROUTER · EDGE AI HOME GATEWAY</footer>
+ </main>
+ <script src="./app.js" defer></script>
+</body></html>

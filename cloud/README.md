@@ -6,7 +6,7 @@ An independent, lightweight control plane for AstraRouter. Debian 12, the kernel
 
 The RK3576 initiates WireGuard to the public Linux hub on UDP 51876. The hub has VPN address 10.88.0.1, with the first board assigned 10.88.0.2. The device API binds to 10.88.0.1:18080 and receives requests only over a private route. No default route or general IP forwarding is configured by the hub script.
 
-The next browser-facing layer will implement account registration, login, device binding, and a dashboard. A user can open an HTTPS page in a mobile browser and send actions to the cloud; the board obtains these tasks during synchronization. Browser authentication will be independent of device enrollment. The browser must never obtain the board token or the WireGuard private keys. A public HTTPS listener and domain/certificate are pending. The existing device API is separate and not a public browser registration API.
+The independent browser portal implements account registration, login, device binding and a dashboard with device status. Browser authentication is separate from device enrollment. The browser cannot obtain the board token or the WireGuard private keys. Users can open an HTTPS page in a standard mobile browser. Browser task submission and board execution remain to be integrated.
 
 ## Build and install
 
@@ -71,3 +71,27 @@ sudo systemctl stop wg-quick@astra-hub.service
 ```
 
 Stopping the hub takes its private device network offline. Credentials, configuration and device data remain on disk.
+
+## Browser portal
+
+Build the web TypeScript along with the cloud service using the command above. On the cloud server run `sudo bash cloud/deploy/install-web.sh`. It starts `astrarouter-web.service` on loopback 127.0.0.1:18081, storing account data in `/var/lib/astrarouter-web`. Set `ASTRA_WEB_ORIGIN` in a systemd override for a different public HTTPS origin.
+
+Configure an HTTPS reverse proxy with a dedicated path. For Caddy, insert the following routes in the intended TLS virtual host while preserving existing routes. Validate the complete configuration and reload it. Do not expose the device API on 18080 to the browser.
+
+```caddyfile
+@astraRoot path /astra
+redir @astraRoot /astra/ 308
+handle_path /astra/* {
+    reverse_proxy 127.0.0.1:18081
+}
+```
+
+Accounts use salted scrypt password hashes, expiring server-side sessions, Secure/HttpOnly/SameSite cookies and origin checks. Sessions are memory-resident and expire on service restart. Registration is capped at 128 accounts and login/registration attempts are rate-limited. Once the RK3576 is enrolled, create a private claim code:
+
+```sh
+sudo /opt/astrarouter-web/create-claim.py
+```
+
+Provide the binding code from the mode-0600 file printed by the script to the device owner via a private channel; the cloud web service only receives its hash on disk. Existing claims are preserved. The associated device status is displayed only to the owner. Run `python3 cloud/tests/web-smoke.py` on the deployed server to test registration, login, binding, authentication and logout in an isolated state directory.
+
+Verified 2026-12-23: the production public HTTPS portal and CSS returned HTTP 200, an unauthenticated session request returned HTTP 401, and an isolated test of the deployed web release passed registration, password hashing, session authentication, invalid claim and cross-origin rejection, binding with synthetic device status, logout and login. The real board has not yet enrolled.

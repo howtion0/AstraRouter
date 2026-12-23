@@ -1,0 +1,176 @@
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { randomBytes, scrypt, timingSafeEqual, createHash } from "node:crypto";
+import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { promisify } from "node:util";
+
+const root = process.env.ASTRA_WEB_STATE || "/var/lib/astrarouter-web";
+const deviceRoot = process.env.ASTRA_CLOUD_STATE || "/var/lib/astrarouter-cloud";
+const assets = process.env.ASTRA_WEB_ASSETS || "/opt/astrarouter-web";
+const origin = process.env.ASTRA_WEB_ORIGIN || "https://petanything.net";
+const secureCookie = origin.startsWith("https:");
+const derive = promisify(scrypt);
+const sessionDuration = 8 * 60 * 60 * 1000;
+const usernamePattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]{2,31}$/;
+type Account = { salt: string; passwordHash: string; device?: string };
+type Database = { accounts: Record<string, Account>; bindings: Record<string, string> };
+type Json = Record<string, unknown>;
+class HttpError extends Error { constructor(readonly code: number, message: string) { super(message); } }
+
+mkdirSync(root, { recursive: true, mode: 0o700 });
+const dbFile = join(root, "accounts.json");
+function load(): Database {
+  try { return JSON.parse(readFileSync(dbFile, "utf8")); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return { accounts: {}, bindings: {} };
+    throw error;
+  }
+}
+function save(db: Database) {
+  writeFileSync(dbFile + ".tmp", JSON.stringify(db), { mode: 0o600 });
+  renameSync(dbFile + ".tmp", dbFile);
+}
+async function passwordHash(password: string, salt: string) {
+  return (await derive(password, salt, 64) as Buffer).toString("hex");
+}
+function hash(text: string) { return createHash("sha256").update(text).digest("hex"); }
+function equal(a: string, b: string) { return a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b)); }
+
+const sessions = new Map<string, { username: string; expires: number }>();
+const attempts = new Map<string, { count: number; until: number }>();
+function rate(req: IncomingMessage) {
+  const now = Date.now();
+  const key = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress).split(",").at(-1)!.trim();
+  for (const [id, a] of attempts) if (a.until <= now) attempts.delete(id);
+  if (attempts.size >= 1024 && !attempts.has(key)) throw new HttpError(429, "请稍后再试");
+  const a = attempts.get(key) || { count: 0, until: now + 10 * 60 * 1000 };
+  if (++a.count > 12) throw new HttpError(429, "请求过于频繁，请十分钟后再试");
+  attempts.set(key, a);
+}
+function cookie(req: IncomingMessage) {
+  return /(?:^|;\s*)astra_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie || "")?.[1];
+}
+function account(req: IncomingMessage) {
+  const token = cookie(req);
+  const session = token ? sessions.get(hash(token)) : undefined;
+  if (!session || session.expires <= Date.now()) throw new HttpError(401, "请先登录");
+  return session.username;
+}
+function session(res: ServerResponse, username: string) {
+  for (const [id, value] of sessions) if (value.expires <= Date.now()) sessions.delete(id);
+  if (sessions.size >= 1024) throw new HttpError(503, "请稍后再试");
+  const key = randomBytes(32).toString("hex");
+  sessions.set(hash(key), { username, expires: Date.now() + sessionDuration });
+  res.setHeader("Set-Cookie", `astra_session=${key}; Path=/astra/; HttpOnly; SameSite=Strict; Max-Age=28800${secureCookie ? "; Secure" : ""}`);
+}
+function json(res: ServerResponse, code: number, data: unknown) {
+  res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(JSON.stringify(data));
+}
+async function requestBody(req: IncomingMessage): Promise<Json> {
+  if (!req.headers["content-type"]?.startsWith("application/json")) throw new HttpError(415, "JSON required");
+  const chunks: Buffer[] = [];
+  let n = 0;
+  for await (const data of req) {
+    n += data.length;
+    if (n > 8192) throw new HttpError(413, "请求过大");
+    chunks.push(Buffer.from(data));
+  }
+  try {
+    const value = JSON.parse(Buffer.concat(chunks).toString());
+    if (value && typeof value === "object" && !Array.isArray(value)) return value;
+  } catch { /* reject below */ }
+  throw new HttpError(400, "请求格式错误");
+}
+function credentials(data: Json) {
+  if (typeof data.username !== "string" || !usernamePattern.test(data.username) ||
+      typeof data.password !== "string" || data.password.length < 10 || data.password.length > 128) {
+    throw new HttpError(400, "用户名须为 3–32 位字母、数字或下划线，密码至少 10 位");
+  }
+  return { username: data.username.toLowerCase(), password: data.password };
+}
+function deviceStatus(username: string) {
+  const device = load().accounts[username]?.device;
+  if (!device) return { username, device: null };
+  try {
+    const state = JSON.parse(readFileSync(join(deviceRoot, "state", device + ".json"), "utf8"));
+    const seen = Date.parse(state.lastSeen);
+    return { username, device: { id: device, online: Number.isFinite(seen) && Date.now() - seen < 90_000, lastSeen: state.lastSeen, status: state.status } };
+  } catch { return { username, device: { id: device, online: false } }; }
+}
+function bind(username: string, code: unknown) {
+  if (typeof code !== "string" || !/^[a-f0-9]{32}$/.test(code)) throw new HttpError(400, "请输入设备绑定码");
+  let claim: { id: string; codeHash: string };
+  try { claim = JSON.parse(readFileSync(join(root, "claim.json"), "utf8")); }
+  catch { throw new HttpError(404, "当前没有待绑定设备"); }
+  if (claim.id !== "rk3576" || !equal(hash(code), claim.codeHash)) throw new HttpError(403, "绑定码无效");
+  const db = load();
+  if (!Object.hasOwn(db.accounts, username)) throw new HttpError(401, "请先登录");
+  if (Object.hasOwn(db.bindings, claim.id) && db.bindings[claim.id] !== username) throw new HttpError(409, "设备已绑定");
+  db.bindings[claim.id] = username;
+  db.accounts[username]!.device = claim.id;
+  save(db);
+}
+const staticFiles: Record<string, [string, string]> = {
+  "/": ["index.html", "text/html; charset=utf-8"],
+  "/style.css": ["style.css", "text/css; charset=utf-8"],
+  "/app.js": ["app.js", "text/javascript; charset=utf-8"]
+};
+const server = createServer(async (req, res) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  try {
+    const url = req.url || "/";
+    if (req.method === "GET" && Object.hasOwn(staticFiles, url)) {
+      const file = staticFiles[url]!;
+      res.writeHead(200, {"Content-Type": file[1], "Cache-Control": "no-cache"});
+      res.end(readFileSync(join(assets, file[0])));
+      return;
+    }
+    if (req.method === "GET" && url === "/api/session") {
+      json(res, 200, deviceStatus(account(req)));
+      return;
+    }
+    if (req.method !== "POST" || !["/api/register", "/api/login", "/api/logout", "/api/bind"].includes(url)) throw new HttpError(404, "页面不存在");
+    if (req.headers.origin !== origin) throw new HttpError(403, "Invalid origin");
+    if (url === "/api/logout") {
+      const token = cookie(req);
+      if (token) sessions.delete(hash(token));
+      res.setHeader("Set-Cookie", `astra_session=; Path=/astra/; HttpOnly; SameSite=Strict; Max-Age=0${secureCookie ? "; Secure" : ""}`);
+      json(res, 200, { ok: true }); return;
+    }
+    rate(req);
+    const data = await requestBody(req);
+    if (url === "/api/bind") {
+      bind(account(req), data.code);
+      json(res, 200, deviceStatus(account(req))); return;
+    }
+    const { username, password } = credentials(data);
+    if (url === "/api/register") {
+      const salt = randomBytes(16).toString("hex");
+      const digest = await passwordHash(password, salt);
+      const db = load();
+      if (Object.hasOwn(db.accounts, username)) throw new HttpError(409, "用户名已存在");
+      if (Object.keys(db.accounts).length >= 128) throw new HttpError(503, "注册已暂停");
+      db.accounts[username] = { salt, passwordHash: digest };
+      save(db);
+      session(res, username);
+      json(res, 201, deviceStatus(username));
+    } else {
+      const db = load();
+      const entry = Object.hasOwn(db.accounts, username) ? db.accounts[username] : undefined;
+      const digest = await passwordHash(password, entry?.salt || "00000000000000000000000000000000");
+      if (!entry || !equal(digest, entry.passwordHash)) throw new HttpError(401, "用户名或密码错误");
+      session(res, username);
+      json(res, 200, deviceStatus(username));
+    }
+  } catch (error) {
+    if (error instanceof HttpError) json(res, error.code, { error: error.message });
+    else { console.error("Web request failed"); json(res, 500, {error:"服务器暂时不可用"}); }
+  }
+});
+server.requestTimeout = 10_000;
+server.headersTimeout = 5_000;
+server.maxConnections = 32;
+server.listen(Number(process.env.ASTRA_WEB_PORT || 18081), "127.0.0.1", () => console.log("AstraRouter Web ready"));

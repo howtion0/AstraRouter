@@ -1,0 +1,26 @@
+[Unit]
+Description=AstraRouter independent account and device web portal
+After=network.target
+
+[Service]
+Type=simple
+User=astracloud
+Group=astracloud
+WorkingDirectory=/opt/astrarouter-web
+ExecStart=/usr/bin/node --max-old-space-size=48 /opt/astrarouter-web/server.js
+Environment=UV_THREADPOOL_SIZE=2
+Restart=on-failure
+RestartSec=5
+MemoryMax=128M
+MemorySwapMax=0
+CPUQuota=50%
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/astrarouter-web
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
