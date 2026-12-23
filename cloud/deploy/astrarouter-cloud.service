@@ -1,0 +1,28 @@
+[Unit]
+Description=AstraRouter independent cloud synchronization service
+Requires=wg-quick@astra-hub.service
+After=wg-quick@astra-hub.service
+PartOf=wg-quick@astra-hub.service
+
+[Service]
+Type=simple
+User=astracloud
+Group=astracloud
+WorkingDirectory=/opt/astrarouter-cloud
+ExecStart=/usr/bin/node --max-old-space-size=48 /opt/astrarouter-cloud/server.js
+Environment=ASTRA_CLOUD_STATE=/var/lib/astrarouter-cloud
+Restart=on-failure
+RestartSec=5
+MemoryMax=128M
+MemorySwapMax=0
+CPUQuota=50%
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/astrarouter-cloud/state
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
