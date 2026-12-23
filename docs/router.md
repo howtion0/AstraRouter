@@ -10,7 +10,7 @@ Mac：`ssh -N -L 18001:127.0.0.1:18001 astra-board`，然后打开 `http://127.0
 ## 实现与边界
 
 * 上游代码保持原样，仓库只在 `src/router/UPSTREAM.md` 链接 garywill/linux-router 与固定 commit/哈希。板端 `/opt/astra-router/vendor/lnxrouter` 安装未经修改的原件。
-* 自有 `deploy/run-router.sh` 读取私有密码到非导出 shell 变量，再 source 固定上游原件；不把热点密码放入进程参数。统一服务必须将 root0700 的 `/var/lib/astra-router/shm` 私有绑定到 `/dev/shm`，避免上游生成配置被其他本地用户读取。
+* 自有 `deploy/run-router.sh` 读取私有密码到非导出 shell 变量，再 source 固定上游原件；不把热点密码放入进程参数。统一服务必须将 root0700 的 `/run/astra-router-shm` 私有绑定到 `/dev/shm`，避免上游生成配置被其他本地用户读取。
 * `deploy/bin/iptables` 与 `ip6tables`：本项目专用 legacy 路径。板端内核未支持 nft 后端；不改系统 alternatives。
 * 只管理配置的独立无线 LAN，不允许 LAN=WAN，不接管已有默认路由接口；检查热点网段冲突。
 * 热点开启后，有线上游有链路和默认路由时启动 NAT；否则使用 `lnxrouter -n` 保留离线 AP。这个状态不等于互联网可达。

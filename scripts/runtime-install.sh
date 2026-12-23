@@ -21,7 +21,7 @@ test "$("$NODE" -p 'require("fs").realpathSync(process.execPath)')" = /home/cat/
 test -r /opt/astra-router/vendor/lnxrouter || { echo 'Prepare pinned /opt/astra-router/vendor/lnxrouter before installation; see src/setup/README.md.'; exit 1; }
 sudo cp -a src/router/. /opt/astra-router/
 sudo chown -R root:root /opt/astra-router
-sudo install -d -m700 /var/lib/astra-router/shm /var/lib/astra-router/runtime
+sudo install -d -m700 /var/lib/astra-router/runtime
 sudo install -m644 src/controller/deploy/astra-runtime.service /etc/systemd/system/astra-runtime.service
 sudo systemctl daemon-reload
 sudo systemctl disable --now astra-router.service

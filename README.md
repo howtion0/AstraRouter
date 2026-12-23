@@ -50,7 +50,7 @@ flowchart LR
     I --> H
 ```
 
-首个 TokenHub Demo 已在 RK3576 部署 [Sub2API](https://github.com/Wei-Shaw/sub2api) 模型网关，使用用户自有 DeepSeek API 实际打通统一入口、独立终端 Key、流式生成、请求用量与费用查询。Windows Pi CLI 通过 AstraRouter 分发的 Key 获得真实回复，板端账本记录 454 Token（441 输入、13 输出）及实际网关计费 $0.00007395。用户可以通过 AstraRouter 的 Web 控制台管理上游账户、分发或撤销新 Key、配置内部额度和查看模型与终端的用量。上游 API 凭据由板端网关管理，终端持有独立的访问凭据。
+首个 TokenHub Demo 已在 RK3576 部署 [Sub2API](https://github.com/Wei-Shaw/sub2api) 模型网关，使用用户自有 DeepSeek API 实际打通统一入口、独立终端 Key、流式生成、请求用量与费用查询。Windows Pi CLI 通过 AstraRouter 分发的 Key 获得真实回复，并已在真实 AX210 Wi-Fi 上直连板端 TokenHub。两次实机请求累计 905 Token，网关内部计费 $0.000107568。用户可以通过 AstraRouter 的 Web 控制台管理上游账户、分发或撤销新 Key、配置内部额度和查看模型与终端的用量。上游 API 凭据由板端网关管理，终端持有独立的访问凭据。
 
 目标是构建可复现、可移植的家庭与小团队 AI 入口。预算以网关自身的计费账本为准，价格与上游最终账单另行核对。正式版本将继续完善全局与成员级并发额度预占、加密 Vault、模型权限、审计和多模型策略。
 
@@ -113,7 +113,7 @@ flowchart TB
 | NPU | 13 KiB RKNN 结构化事件分类器在真实 NPU 执行，实测忽略、记录和唤醒三类决策 |
 | Pi Agent | Web 模拟复杂事件经真实 NPU 判断唤醒 Pi SDK，DeepSeek HTTP 200，结果回传 Web |
 | Astra Cloud | 阿里云 WireGuard 真实握手、板端重启自动上线、账号绑定及远程网页控制 |
-| TokenHub | ARM64 Sub2API、独立 Worker、Windows Pi CLI 真实流式调用，Web 发放/暂停/撤销 Key 与用量账本实测通过 |
+| TokenHub | ARM64 Sub2API、独立 Worker、Windows Pi CLI 直连 AX210 AP 真实流式调用，Web 发放/暂停/撤销 Key 与用量账本实测通过 |
 
 [TokenHub 实机验收](src/tokenhub/VALIDATION.md) · [NPU 与 Pi Agent 实机验收](docs/evidence/integration/npu-rknn-20261223.md) · [公开云端联调记录](docs/evidence/integration/cloud-rk3576-20261223.md) · [CSI 实验记录](docs/evidence/csi-review/LIVE-MOTION-20261223.md)
 
@@ -136,7 +136,7 @@ flowchart TB
 
 | 阶段 | 重点 | 验收目标 |
 | --- | --- | --- |
-| 01 · TokenHub Demo（已验证） | Sub2API + DeepSeek、本地统一 API、访问 Key、Web 账本 | Windows Pi CLI 真实调用；Web 查询 454 Token 并验证 Key 发放和撤销 |
+| 01 · TokenHub Demo（已验证） | Sub2API + DeepSeek、本地统一 API、访问 Key、Web 账本 | Windows Pi CLI 直连 AP 真实调用；Web 查询累计 905 Token 并验证 Key 发放和撤销 |
 | 02 · 设备与团队 | 家庭成员、工作室成员、实验课题组身份；模型权限、总预算及每 Key 额度 | 权限隔离、撤销、预算边界及并发压力测试 |
 | 03 · AI 分级路由 | Pi Agent 统一接入 TokenHub，端侧模型与云端按需协同 | 本地处理与云端调用账本关联，失败回退与资源监控 |
 | 04 · 家庭与空间服务 | CSI 持续感知、网络管理、AstraVault、插件接口 | 真实环境覆盖、数据隐私与稳定性验证 |

@@ -18,6 +18,8 @@ TasksMax=48
 KillMode=mixed
 TimeoutStopSec=20
 UMask=0077
-BindPaths=/var/lib/astra-router/shm:/dev/shm
+RuntimeDirectory=astra-router-shm
+RuntimeDirectoryMode=0700
+BindPaths=/run/astra-router-shm:/dev/shm
 [Install]
 WantedBy=multi-user.target
