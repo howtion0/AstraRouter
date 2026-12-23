@@ -3,3 +3,13 @@
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.secondary{font:inherit;border:1px solid var(--line);background:#173043;color:var(--ink);padding:10px;border-radius:8px;cursor:pointer}.secondary:disabled{opacity:.4;cursor:not-allowed}
 
 .csi-panel{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}.csi-mode{font-size:12px;color:var(--accent);white-space:nowrap}.csi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.csi-stats>div{padding:10px 8px;background:#091824;border:1px solid var(--line);border-radius:9px;min-width:0}.csi-stats span{display:block;color:var(--muted);font-size:11px}.csi-stats strong{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.chart{margin:16px 0;background:#091824;border:1px solid var(--line);border-radius:10px;padding:12px}.chart h3{font-size:15px;margin:0}.chart p,.subtle{font-size:12px;margin:6px 0;color:var(--muted)}.chart canvas{display:block;width:100%;height:156px;margin-top:8px}.chart:nth-of-type(4) canvas{height:125px}
+
+.presence-card{display:flex;align-items:center;gap:16px;padding:18px 14px;margin:14px 0 10px;border:1px solid #305063;border-radius:12px;background:#0b1d2a;transition:background .2s,border-color .2s}
+.presence-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:50%;border:1px solid #58778b;background:#172f40}
+.presence-icon span{display:block;width:15px;height:15px;border:2px solid currentColor;border-radius:100%;position:relative;color:#8eacbc;transform:translateY(-7px)}
+.presence-icon span:after{content:"";position:absolute;width:25px;height:14px;border:2px solid currentColor;border-radius:15px 15px 5px 5px;left:50%;top:14px;transform:translateX(-50%)}
+.presence-label{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.presence-card strong{display:block;font-size:23px;font-weight:720;line-height:1.3;margin:4px 0;color:var(--ink)}
+.presence-card p{font-size:12px;margin:0;line-height:1.5}
+.presence-card[data-state=activity]{background:#352719;border-color:#b78548}.presence-card[data-state=activity] strong,.presence-card[data-state=activity] .presence-icon span{color:#ffd29a}.presence-card[data-state=activity] .presence-icon{background:#564023;border-color:#a67c42;box-shadow:0 0 0 5px #9b733225}
+.presence-card[data-state=quiet]{background:#102f2c;border-color:#387568}.presence-card[data-state=quiet] strong,.presence-card[data-state=quiet] .presence-icon span{color:#8be0c1}.presence-card[data-state=calibrating] strong{color:#b6a3ff}
