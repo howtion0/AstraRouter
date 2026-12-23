@@ -2,40 +2,25 @@
 
 > 连接远方，照料身边。 · By **Catnipent**
 
-AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由与边缘管家项目：网络数据面保持独立、尽量简单；**家用 TokenHub 算力分发**、本地小模型与云端大模型按需参与状态判断与全屋协同，但不接管转发报文。
+**一台兼具软路由、无线感知与边缘 AI 的家庭智能网关。** AstraRouter 以 RK3576 为核心，结合 Wi-Fi CSI、NPU 本地推理和 Pi Agent 云端协同，让家庭网络成为感知环境、处理事件和连接远方的基础设施。
 
-> **开源社区版 vs 商业版说明**：本 GitHub 仓库为 **AstraRouter 社区开源原型版（Apache-2.0）**，定位为开放试验场——允许极客与开发者自由魔改固件、接入遵循规范的小程序（Skills/Apps）与硬件外设，不承诺生产级稳定性；下方视频与概念图展示的为 **Catnipent 商业版（目标成品形态）**，聚焦工业级开箱即用体验、7×24 稳定性与质控交付。**当前板端仍处于开发原型阶段，不是 OpenWrt/LuCI 的替代品，也不是开箱即用路由固件。** 板卡实测 4 GB RAM、Debian 12、Linux `6.1.99-rk3576`。
+[项目架构](#整体架构) · [当前实测](#当前实测进度) · [CSI 实时实验台](#csi-无线感知) · [产品与硬件](#产品愿景与概念设计) · [开发入口](#开发与测试)
 
-## 商业版目标形态与概念演示（Concept Preview）
+当前仓库为 Apache-2.0 社区原型，面向开发者与研究者，可扩展 Skills、功能模块和硬件外设。商业版概念设计展示未来产品目标。板端实测配置为 LubanCat-3、RK3576、4 GB RAM、Debian 12 Lite、Linux `6.1.99-rk3576` 和 Intel AX210。
 
-> 以下概念图、爆炸图与预览视频展示 **Catnipent AstraRouter 商业版** 的目标工业设计、**家用 TokenHub（账号反代分发 + API Key 流向追踪）** 与 **Wi-Fi CSI 无摄像头空间守护** 愿景；当前社区仓库开发板的真实进度与验收边界请以紧随其后的「现在能做什么」及 [VALIDATION](docs/VALIDATION.md) 为准。
+## 当前实测进度
 
-<p align="center">
-  <a href="docs/showcase/astrarouter-preview.mp4">
-    <img src="docs/showcase/astrarouter-preview.gif" alt="AstraRouter Apple-Style Concept Video Preview" width="100%" />
-  </a>
-  <br />
-  <sub>点击动图或下载观看：<a href="docs/showcase/astrarouter-preview.mp4">56.6s 完整概念视频（MP4）</a> · <a href="docs/showcase/astrarouter-tokenhub.mp4">11s 家用 TokenHub 核心片段（MP4）</a> · <a href="docs/showcase/astrarouter-features.mp4">38s 功能总篇（MP4）</a></sub>
-</p>
-
-| 《小王子》B-612 概念主视觉 | 苹果风八层精密拆解与正反微距 |
-| --- | --- |
-| ![AstraRouter Concept Hero](docs/showcase/astrarouter-concept-hero.png) | ![AstraRouter Exploded Architecture](docs/showcase/astrarouter-exploded-view.png) |
-
-> **外壳 3D 打印套件**：可直出切片的毫米级 STL / 多色 `.3mf` 文件（含鼠尾草绿主壳、小王子星冕与鲁班猫 3 实装 M2.5 底盘）已同步开源至 [`hardware/enclosure_3d_print/`](hardware/enclosure_3d_print/)。
-
-## 现在能做什么（社区版板端实测基线）
-
-| 方面 | 当前结果 | 边界 |
+| 模块 | 已实现或实测 | 下一步 |
 | --- | --- | --- |
-| Router 数据面 | 手机 WPA2 握手、DHCP、DNS、NAT、HTTPS 实测通过 | AP 吞吐、长期稳定性和重启恢复未测 |
-| 统一宿主 | 一个 Node 进程 + Worker Threads；Mac 当前 93 项、板端此前 93 项测试通过 | 不是 24 小时稳定性认证 |
-| 本地小模型 | 既有 RKLLM 服务可返回文本；Pi SDK 适配已接通 | 完整 skills 决策 15 秒超时，回退为 `record` |
-| 云端 Agent | DeepSeek 文本调用通过；Controller 的预算、鉴权、崩溃拉起已实测 | 没有自动工具执行，未验证完整云端链路 |
-| WireGuard | 用户态 `wireguard-go` 已安装；与 Windows 模拟云端真实握手 | 公网云端、手机完整 VPN、家庭子网转发未验证 |
-| AX210 / AP | AX210 已枚举；AP 与真实手机接入通过 | PCIe 曾接触松动；不能据此宣称自动恢复 |
-| AX210 / CSI | **同一次驱动加载连续多帧与 AP 热点共存实测打通**（`71.058653f6.0` 固件：AP 共存 64 帧、HT20 48 帧，`invalid=0`） | 尚未常驻接进 Node `csi-worker`；持续 CSI 下的 AP 吞吐/长稳待测 |
-| 长期使用 | 用户反馈约两周运行无问题；2026-12-23 核心服务 `NRestarts=0`、无线收发错误/丢弃为 0 | 当前启动约 80 分钟，保留日志及板端时钟不足以独立证明完整两周。[日志复核](docs/evidence/csi-review/LONG-RUN-20261223.md) |
+| Router | Wi-Fi AP、WPA2、DHCP、DNS、NAT；真实手机 HTTPS 联网曾通过 | 自动配网、持续吞吐测试、透明代理 |
+| Controller | 单 Node 宿主、Worker 生命周期、生产消费消息总线、调度、持久任务队列、日志、内存监视 | 完整故障恢复与资源联调 |
+| CSI | FW71 下 AP 与连续多帧 CSI 共存；实时采集、波形、热图及运动变化实验台 | 常驻采集接入、人体运动准确率、长稳与网络性能 |
+| NPU Worker | RKLLM 单模型服务与 Pi SDK 适配、skills、失败兜底 | 稳定决策与真实事件驱动 |
+| Agent Worker | Pi SDK / DeepSeek 文本调用、按需唤醒、云调用预算 | 可靠网络出口、可执行工具和完整闭环 |
+| Tunnel | wireguard-go，Windows 模拟云端握手与 SSH 访问 | 公网云端及家庭子网访问 |
+| Setup | 六个 TypeScript 模块的构建、测试和部署入口 | 通用离线安装与首次开机配置 |
+
+Mac 最新全量 93 项 TypeScript 测试通过。实机证据和各模块的验收边界见 [VALIDATION](docs/VALIDATION.md)，历史连续运行反馈见 [日志复核](docs/evidence/csi-review/LONG-RUN-20261223.md)。
 
 ## 整体架构
 
@@ -43,9 +28,9 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 
 [打开可缩放 HTML 图](docs/architecture.html) · [下载 SVG](docs/architecture.svg)
 
-所有已实现的 TypeScript 模块运行在 **一个 Node.js 进程 + Worker Threads** 中。主线程管理生命周期、持久化唤醒队列、API 和内存预算；Router、NPU 监测、隧道状态、CSI 预检各占一个线程，大 Agent 按需创建线程，完成后退出。线程不是权限隔离边界。
+业务模块运行于一个 Node.js 进程，Controller 主线程负责生命周期、消息总线、调度、持久队列、日志与内存预算。Router、NPU、隧道管理和 CSI 预检分别使用 Worker Threads。云端 Agent 按需创建线程，任务完成后退出。
 
-转发报文不经过 Node、模型或线程消息；控制逻辑失败不能当作真实网络已通过。既有 RKLLM 和原生网络服务是独立进程，不重复加载模型。
+网络报文由 Linux 内核及原生路由组件转发。RKLLM 以单独的原生服务使用板载 NPU，保持一份模型常驻。
 
 ## 硬件与 3D 装配
 
@@ -53,26 +38,35 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 
 [离线交互式 3D 查看器](hardware/ax210/) 可以旋转、切换装配面/主板面/接口视角，并模拟 AX210 插拔。模型是装配示意，不是机械结构图或加工图；尺寸、铜柱、散热器和天线净空仍以实物与厂商文档为准。
 
-## AX210 CSI：同加载连续采集已打通与当前边界
+## CSI 无线感知
 
-![同一次驱动加载连续 CSI 与 2×2 单变量归因](src/csi-worker/visualization/output/csi-continuous-fw71.png)
+![AX210 连续 CSI 实测热图](src/csi-worker/visualization/output/csi-continuous-fw71.png)
 
-[连续 CSI 大图（PNG）](src/csi-worker/visualization/output/csi-continuous-fw71.png) · [连续 CSI 矢量版（SVG）](src/csi-worker/visualization/output/csi-continuous-fw71.svg) · [历史链路诊断图](docs/csi-pipeline.svg)
+**一张 AX210 同时提供 Wi-Fi AP 和 CSI 感知。** 当人体移动穿过无线传播路径，接收端估计的各子载波幅度和相位会发生变化。固定 Wi-Fi 客户端可作为实验信号源；常在线 IoT 设备也可承担这个角色。
 
-2026-12-01 通过板端 **2×2 单变量对照试验** 定位并解决了前序 26 轮“每次加载只出一帧”的卡点：
+- 在 RK3576 的原厂内核上保留 stock `iwlwifi.ko` 与 9 个 MSI-X RX 队列，使用窄移植 `iwlmvm.ko` 和官方 API 71 固件 `71.058653f6.0`。
+- 2026-12-01 板端 AP 共存窗口连续采到 64 帧，HT20 纯监听窗口连续采到 48 帧，均为真实 CSI。原始 API 72 条件仅出一帧，129 个历史样本的哈希及矩阵结构已经复核。
+- 2026-12-23 增加 [实时运动感知实验台](src/csi-worker/live/)，通过 AX210 实机持续采集数据，展示子载波幅度、CSI 热图和静止基线下的运动分数。本轮实测网页收到超过 11,000 帧，并观察到驱动无效帧为零。[实时实验快照](docs/evidence/csi-review/LIVE-MOTION-20261223.md) 目前人体存在、活动分类与长期准确率仍需受控验证。
 
-- **固件版本对照**：API 72（含板载 `72.a764baac.0` 与旧版 `72.daa05125.0`）在本板组合下首帧后停止产生已知 CSI 通知，开启 `power_scheme=1` 后仍只有一帧。API 71 恢复连续采集；闭源微码内部故障机制仍待确认。
-- **零内核重编修复**：在保持原厂 `iwlwifi.ko`（`rx_queues=9` MSI-X 多队列、`amsdu_size=0`）不变的前提下，切换至原厂支持范围内的官方正式分支固件 **`iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，`release/core68::058653f6`）**，窄移植候选 `iwlmvm.ko` 立即恢复同加载连续输出：
-  - **AP 热点共存（`apfw71ps1`）**：`AstraRouter-Test` AP 在线关联客户端期间，单次加载直接打满采集器单轮上限 **64 帧**（`2×1×52` NOHT20，64 个唯一 SHA256）。
-  - **HT20 纯监听（`fw71ps1b`）**：10.2 秒窗口内单次加载连续采集 **48 帧**（`2×2×56` MIMO2，`headers=48, chunks=192, rx_enqueued=240, rx_dispatched=240, invalid=0`）。
-  - **默认节能模式对照（`iso20261201-fw71ps2`）**：`power_scheme=2` 下 8 秒 AP 窗口同样连续采集 **16 帧**（`invalid=0`），证实决定性因素是固件版本而非节能参数。
-- **2026-12-23 复核**：129 个原始样本的 SHA256 和矩阵结构再次核对通过，API 71 官方固件来源已固定至 `8b07c1fb1d8de4259611a0cccaeda893d792cd91`。当前板子已恢复原厂固件和 AP；常驻 CSI Worker 尚待集成。[FW71 复核与下载](docs/evidence/csi-review/FW71-VERIFICATION.md) · [原始样本归档](docs/evidence/csi-review/RAW-ARCHIVE.md)
+[FW71 固件与实测复核](docs/evidence/csi-review/FW71-VERIFICATION.md) · [连续 CSI 矢量图](src/csi-worker/visualization/output/csi-continuous-fw71.svg) · [历史试验](src/csi-worker/visualization/README.md)
 
-![18 个历史单帧试验总览](src/csi-worker/visualization/output/csi-trial-overview.png)
+## 产品愿景与概念设计
 
-[历史单帧总览 PNG](src/csi-worker/visualization/output/csi-trial-overview.png) · [SVG 矢量版](src/csi-worker/visualization/output/csi-trial-overview.svg)
+商业版设计愿景包含家用 TokenHub（账号与 API Key 的统一管理）、Wi-Fi CSI 空间感知和开箱即用的家庭边缘管家。视频和效果图展示目标产品形态。
 
-上图保留 2026-11-28—29 在 `72.ucode` 下的 26 个历史实验窗口归档（上 11 行 NOHT `2×1×52`，下 7 行 HT `2×2×56`，每行一个独立窗口）。生成方式与数据校验见 [可视化说明](src/csi-worker/visualization/README.md)。
+<p align="center">
+  <a href="docs/showcase/astrarouter-preview.mp4">
+    <img src="docs/showcase/astrarouter-preview.gif" alt="AstraRouter Concept Video Preview" width="100%" />
+  </a>
+  <br />
+  <sub>点击动图或下载观看：<a href="docs/showcase/astrarouter-preview.mp4">56.6s 完整概念视频（MP4）</a> · <a href="docs/showcase/astrarouter-tokenhub.mp4">11s 家用 TokenHub 核心片段（MP4）</a> · <a href="docs/showcase/astrarouter-features.mp4">38s 功能总篇（MP4）</a></sub>
+</p>
+
+| 《小王子》B-612 概念主视觉 | 八层拆解与细节展示 |
+| --- | --- |
+| ![AstraRouter Concept Hero](docs/showcase/astrarouter-concept-hero.png) | ![AstraRouter Exploded Architecture](docs/showcase/astrarouter-exploded-view.png) |
+
+**外壳 3D 打印套件**包含 STL、多色 `.3mf` 切片工程与鲁班猫 3 实装底座，见 [`hardware/enclosure_3d_print/`](hardware/enclosure_3d_print/)。
 
 ## 目录
 
@@ -83,12 +77,12 @@ AstraRouter 是一个跑在 **LubanCat-3 / RK3576** 上的家庭智能软路由�
 | [src/npu-worker](src/npu-worker) | 小模型 Pi SDK 适配、skills、事件 loop、模型清单 |
 | [src/agent-worker](src/agent-worker) | DeepSeek / Pi SDK 调用与短生命周期线程 |
 | [src/tailscaled](src/tailscaled) | 用户态 WireGuard 生命周期、状态与离线配置模板 |
-| [src/csi-worker](src/csi-worker) | CSI 只读预检；AX210 候选驱动、原生 collector、连续 CSI 可视化与证据 |
+| [src/csi-worker](src/csi-worker) | AX210 驱动、CSI 预检、原生 collector、实时观测网页与实验记录 |
 | [src/setup](src/setup) | 统一构建/部署入口说明；实际安装脚本在 `scripts/` |
 | [docs](docs/) | 架构、运行、网络、复现、上游来源和板端证据 |
 | [hardware/ax210](hardware/ax210/) | LubanCat 3 + AX210 3D 装配、离线查看器、Blender 源文件和渲染 |
 | [hardware/enclosure_3d_print](hardware/enclosure_3d_print/) | 小王子主题外壳 3D 打印分件 STL、多色 `.3mf` 切片工程与实装底座 |
-| [docs/showcase](docs/showcase/) | Apple 风成品概念视频、家用 TokenHub 演示片段、概念主图与八层爆炸图 |
+| [docs/showcase](docs/showcase/) | 产品概念视频、家用 TokenHub 演示片段、概念主图与八层爆炸图 |
 
 源码、构建入口与产物按模块归档。先读 [归档索引](docs/ARCHIVE.md)、[复现指南](docs/REPRODUCING.md) 和 [上游导读](docs/UPSTREAM.md)。第三方快照保留来源、版本、哈希和许可证；模型权重按需下载，不塞进 Git。
 
@@ -111,25 +105,13 @@ bash scripts/runtime-install.sh
 
 执行前先读 [运行说明](docs/RUNTIME.md)、[Router](docs/router.md) 和 `src/setup/README.md`。安装会改变本机服务；不要直接照搬开发机的绝对路径、接口名或网段到另一台设备。
 
-## 运行边界
+## 运行与复现
 
-- 管理界面默认只监听 `127.0.0.1:18001`，通过 SSH 转发访问。
-- 密钥、Wi-Fi 密码、VPN 私钥和云 API key 只放在板外私有配置，不进入源码、Git 或日志。
-- 新服务 `MemoryHigh=192MiB`、`MemoryMax=320MiB`、`Swap=0`，CPU 限制为两个逻辑核、`CPUQuota=200%`；不含既有 RKLLM 服务，整板余量要单独看。
-- **模型只选一个下载，切勿全部下载。** 七个权重合计约 11 GB；文件大小不是推理内存。见 [模型目录](src/npu-worker/models)。
-- CSI 常驻采集仍是实验功能。不要在没有维护窗口、自动回滚和有线上网通道的情况下加载候选模块。
-
-## 证据与继续研究
-
-- 验收规则、历史基线和“什么不算通过”：[VALIDATION](docs/VALIDATION.md)
-- 板端原始日志和失败记录：[docs/evidence](docs/evidence/)
-- CSI 交接 Prompt（范围、约束、验收标准）：[CSI-HANDOFF](docs/CSI-FTM-HANDOFF.md)
-- 源码快照与可复现性：[ARCHIVE](docs/ARCHIVE.md) · [REPRODUCING](docs/REPRODUCING.md) · [UPSTREAM](docs/UPSTREAM.md)
-
-当前下一阶段重点是把已验证的 **`71.ucode` + 候选 `iwlmvm.ko` 连续 CSI 采集流** 受控接入 Node 侧 `src/csi-worker`（有界环形缓冲与事件触发），并补齐持续 CSI 下的 AP 吞吐/时延对照、24 小时稳定性和公网远控闭环。
-
-2026-11-28 15:25 板子曾异常重启，原因未确认；随后 PCIe 接触松动，用户插回后 15:46 重新枚举并恢复热点。这次人工重探测不能算自动开机恢复通过。
+- [运行说明](docs/RUNTIME.md) · [网络连接](docs/NETWORK.md) · [源码复现与依赖](docs/REPRODUCING.md) · [上游来源](docs/UPSTREAM.md)
+- [CSI 交接](docs/CSI-FTM-HANDOFF.md) · [验证证据](docs/evidence/) · [源码与产物归档](docs/ARCHIVE.md)
+- 板端核心服务使用 320 MiB RAM 上限和 2 核 CPU 配额，独立 RKLLM 服务另计。模型按需选择一个下载，详见 [模型清单](src/npu-worker/models/)。
+- 管理界面默认监听板端 `127.0.0.1:18001`。密码、VPN 私钥和 API Key 由环境私有配置提供。CSI 候选驱动实验需要有线管理通道和自动回滚。
 
 ## 许可证
 
-Apache-2.0 license
+[Apache-2.0](LICENSE)。归档的第三方源码和固件遵循各自的许可证及来源说明。

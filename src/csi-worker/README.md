@@ -12,6 +12,10 @@ Node worker 仍是**只读硬件与驱动预检**，尚未常驻接入原生连�
 
 所有实机试验后均已自动恢复原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点，尚未写入持久开机配置。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)；连续帧时序热力图见 [csi-continuous-fw71.svg](visualization/output/csi-continuous-fw71.svg)，前序 18 个单帧总览保留在 [csi-trial-overview.svg](visualization/output/csi-trial-overview.svg)。
 
+## 实时感知实验台
+
+通过 [live/](live/) 可以在维护窗口中运行实际 AP CSI 采集，在 Mac 查看子载波波形、热图和静止校准后的运动变化分数。该工具与生产 Node Worker 分开，包含时限和自动恢复入口。
+
 ## Node 预检 Worker
 
 与主程序共用一个 Node 进程，通过 Worker thread 接入，无额外端口、轮询计时器或 Node 守护。`iw phy` 为有 3 秒超时、64 KiB 输出上限的只读子进程。调用者可主动刷新状态；shutdown 取消正在运行的查询。

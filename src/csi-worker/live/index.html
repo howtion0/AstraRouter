@@ -1,0 +1,298 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AstraRouter · CSI 实时感知实验台</title><style>
+:root {
+  color-scheme:dark;
+  --bg:#090f1c;
+  --panel:#111b2b;
+  --border:#24334a;
+  --text:#e6eefc;
+  --muted:#8ea1bd;
+  --cyan:#49e3d6;
+  --orange:#ffba69;
+  --violet:#b5a2ff
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,#152e43 0,transparent 48%),var(--bg);
+  color:var(--text);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif
+}
+main {
+  max-width:1380px;
+  margin:auto;
+  padding:30px 36px 40px
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px
+}
+.brand {
+  font-weight:700;
+  letter-spacing:.06em;
+  font-size:17px;
+  color:var(--cyan)
+}
+h1 {
+  font-size:30px;
+  font-weight:630;
+  margin:5px 0 0
+}
+p {
+  margin:5px 0;
+  color:var(--muted)
+}
+.link {
+  font-size:12px;
+  color:var(--cyan);
+  border:1px solid #315b65;
+  padding:8px 13px;
+  border-radius:20px
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:16px
+}
+.card,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px
+}
+.k {
+  font-size:12px;
+  color:var(--muted)
+}
+.value {
+  font-size:30px;
+  font-weight:670;
+  letter-spacing:-.045em;
+  margin:6px 0 0;
+  font-variant-numeric:tabular-nums
+}
+.large {
+  font-size:25px
+}
+.sub {
+  font-size:12px;
+  color:var(--muted)
+}
+.plots {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:16px
+}
+.panel h2 {
+  margin:0 0 2px;
+  font-size:17px;
+  font-weight:600
+}
+.panel canvas {
+  width:100%;
+  height:235px;
+  display:block;
+  margin-top:12px;
+  background:#0b1422;
+  border-radius:8px
+}
+.wide {
+  margin-top:16px
+}
+.wide canvas {
+  height:210px
+}
+.controls {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:14px 0 9px
+}
+button {
+  border:1px solid #3a536c;
+  background:#1a2b40;
+  border-radius:8px;
+  color:var(--text);
+  padding:9px 14px;
+  cursor:pointer;
+  font:inherit
+}
+button.primary {
+  background:#147d78;
+  border-color:#4ac1b7;
+  font-weight:600
+}
+button:hover {
+  filter:brightness(1.2)
+}
+.legend {
+  display:flex;
+  gap:18px;
+  font-size:12px;
+  color:var(--muted)
+}
+.dot {
+  display:inline-block;
+  border-radius:50%;
+  width:8px;
+  height:8px;
+  background:var(--cyan);
+  margin-right:5px
+}
+.violet {
+  background:var(--violet)
+}
+.motion {
+  color:var(--orange)
+}
+.quiet {
+  color:var(--cyan)
+}
+.muted {
+  color:var(--muted)
+}
+.notes {
+  display:flex;
+  justify-content:space-between;
+  gap:12px
+}
+.table {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-top:10px
+}
+.table>div {
+  background:#0b1422;
+  padding:11px;
+  border-radius:7px
+}
+.table strong {
+  display:block;
+  font-size:18px
+}
+.foot {
+  margin-top:18px;
+  font-size:12px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding-top:14px
+}
+@media(max-width:850px) {
+  main {
+  padding:20px 15px
+}
+.grid {
+  grid-template-columns:repeat(2,1fr)
+}
+.plots {
+  grid-template-columns:1fr
+}
+header {
+  align-items:flex-start
+}
+h1 {
+  font-size:24px
+}
+}
+</style></head>
+<body>
+<main>
+<header><div><div class="brand">ASTRAROUTER / SIGNAL LAB</div><h1>Wi-Fi CSI 实时感知</h1><p>RK3576 · AX210 · FW71 · AP 信道 6</p></div><div id="link" class="link">正在连接板子</div></header>
+<section class="grid"><div class="card"><div class="k">运动状态</div><div class="value large muted" id="state">等待数据</div><div class="sub" id="stateSub">需静止校准</div></div><div class="card"><div class="k">接收帧数</div><div class="value" id="count">0</div><div class="sub" id="fps">0 帧/秒</div></div><div class="card"><div class="k">运动分数</div><div class="value" id="score">—</div><div class="sub" id="threshold">尚未建立阈值</div></div><div class="card"><div class="k">信道矩阵</div><div class="value" id="shape">—</div><div class="sub" id="radio">等待真实报文</div></div></section>
+<section class="plots"><article class="panel"><h2>实时子载波幅度</h2><p>最新一帧 · 两路接收天线 · 未校准幅度</p><canvas id="wave"></canvas><div class="legend"><span><i class="dot"></i>RX 1</span><span><i class="dot violet"></i>RX 2</span></div></article>
+<article class="panel"><h2>CSI 时序热图</h2><p>最近 120 个真实帧 · 纵轴为采集顺序</p><canvas id="heat"></canvas><div class="legend"><span>低幅度</span><span style="background:linear-gradient(90deg,#142947,#1b8f92,#f9d16a);width:110px;border-radius:3px"></span><span>高幅度</span></div></article></section>
+<article class="panel wide"><div class="notes"><div><h2>运动变化检测</h2><p>同一速率与矩阵形状的相邻帧差异，约 12 秒静止基线</p></div><div class="legend"><span><i class="dot"></i>分数</span><span style="color:var(--orange)">— 阈值</span></div></div><canvas id="motion"></canvas><div class="controls"><button class="primary" onclick="act('calibrate')">① 静止校准（12 秒）</button><button onclick="act('still')">② 标记静止测试</button><button onclick="act('moving')">③ 标记有人走动</button><button onclick="act('clear-label')">结束标记</button></div><p id="guide">固定手机位置，在手机与路由器之间走动。先静止校准，再标记测试。</p><div class="table"><div><span class="k">静止组 · 判为运动比例</span><strong id="still">—</strong></div><div><span class="k">走动组 · 判为运动比例</span><strong id="moving">—</strong></div></div></article>
+<p class="foot">数据源为板端实际 AX210 CSI。运动分数是实验性信道变化指标；静止人体、设备移动、其他环境变化和多人情形可能无法区分。这里没有人员身份识别或距离测量功能。原始矩阵仅在本机实验窗口使用。</p></main>
+<script>
+const $ = id => document.getElementById(id);
+let seq = 0, history = [], busy = false, last = null;
+const colors = ['#49e3d6', '#b5a2ff', '#ffba69', '#80a7ff'];
+function surface(id) { let el = $(id), r = el.getBoundingClientRect(), d = devicePixelRatio || 1; el.width = Math.round(r.width * d); el.height = Math.round(r.height * d); let c = el.getContext('2d'); c.scale(d, d); return [c, r.width, r.height]; }
+function grid(c, w, h) { c.strokeStyle = '#213149'; c.lineWidth = 1; for (let i = 0; i <= 4; i++) {
+    let y = 12 + (h - 30) * i / 4;
+    c.beginPath();
+    c.moveTo(37, y);
+    c.lineTo(w - 12, y);
+    c.stroke();
+} c.fillStyle = '#8297b1'; c.font = '11px sans-serif'; }
+function empty(c, w, h) { c.fillStyle = '#8297b1'; c.textAlign = 'center'; c.fillText('等待真实 CSI 数据', w / 2, h / 2); }
+function wave(f) { let [c, w, h] = surface('wave'); grid(c, w, h); if (!f) {
+    empty(c, w, h);
+    return;
+} let arrays = f.amplitudes, m = Math.max(1, ...arrays.flat()); arrays.forEach((a, k) => { c.strokeStyle = colors[k % 4]; c.lineWidth = 1.8; c.beginPath(); a.forEach((x, i) => { let xx = 37 + i * (w - 50) / (a.length - 1), yy = h - 18 - x / m * (h - 30); i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }); c.stroke(); }); c.fillStyle = '#8297b1'; c.fillText(m.toFixed(0), 5, 15); c.fillText('0', 17, h - 19); c.fillText('子载波 →', w - 75, h - 4); }
+function heat() { let [c, w, h] = surface('heat'); if (!history.length) {
+    empty(c, w, h);
+    return;
+} let f = history.slice(-120), a = f.map(x => x.amplitudes[0]), max = Math.max(1, ...a.flat()); let dx = w / a[0].length, dy = h / f.length; a.forEach((row, i) => row.forEach((v, j) => { let t = Math.min(1, Math.log1p(v) / Math.log1p(max)), r = Math.round(14 + 230 * t * t), g = Math.round(29 + 171 * t), b = Math.round(60 + 84 * (1 - t)); c.fillStyle = `rgb(${r},${g},${b})`; c.fillRect(j * dx, i * dy, dx + .3, dy + .3); })); }
+function motion(d) { let [c, w, h] = surface('motion'); grid(c, w, h); let a = d.scores; if (!a.length) {
+    empty(c, w, h);
+    return;
+} let max = Math.max(.05, d.threshold || 0, ...a.map(x => x[1])) * 1.12; let x0 = a[0][0], range = Math.max(.1, a.at(-1)[0] - x0); let yy = v => h - 18 - v / max * (h - 30); if (d.threshold) {
+    c.strokeStyle = '#ffba69';
+    c.setLineDash([6, 4]);
+    c.beginPath();
+    c.moveTo(37, yy(d.threshold));
+    c.lineTo(w - 12, yy(d.threshold));
+    c.stroke();
+    c.setLineDash([]);
+} c.strokeStyle = '#49e3d6'; c.lineWidth = 2; c.beginPath(); a.forEach((p, i) => { let x = 37 + (p[0] - x0) / range * (w - 50), y = yy(p[1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.fillStyle = '#8297b1'; c.fillText(max.toFixed(2), 3, 16); c.fillText('0', 18, h - 18); c.fillText('最近 ' + range.toFixed(1) + ' 秒', w - 95, h - 3); }
+async function act(name) { await fetch('/api/' + name, { method: 'POST' }); if (name === 'calibrate')
+    $('guide').textContent = '正在校准，请保持手机和人体位置固定。'; }
+function result(x) { return x.samples ? `${(100 * x.motion / x.samples).toFixed(0)}% · ${x.samples} 样本` : '—'; }
+async function update() { if (busy)
+    return; busy = true; try {
+    let d = await fetch('/api/status?since=' + seq).then(r => r.json());
+    if (d.latest && d.latest.seq < seq) {
+        seq = 0;
+        history = [];
+    }
+    for (let f of d.frames) {
+        if (f.seq > seq) {
+            if (history.length && String(history.at(-1).shape) !== String(f.shape))
+                history = [];
+            history.push(f);
+            seq = f.seq;
+        }
+    }
+    history = history.slice(-120);
+    last = d;
+    $('link').textContent = d.link ? '板子 SSH · 已连接' : 'SSH 断开';
+    $('count').textContent = d.frameCount.toLocaleString();
+    $('fps').textContent = d.fps + ' 帧/秒' + (d.age !== null ? ' · ' + d.age.toFixed(1) + 's 前' : '');
+    let states = { no_data: ['数据不足', 'muted'], calibrating: ['静止校准中', 'muted'], uncalibrated: ['待静止校准', 'muted'], insufficient: ['数据不足', 'muted'], motion: ['检测到运动迹象', 'motion'], quiet: ['未检测到运动', 'quiet'] };
+    let s = states[d.state];
+    $('state').textContent = s[0];
+    $('state').className = 'value large ' + s[1];
+    $('stateSub').textContent = d.state === 'calibrating' ? (d.calibrationSeconds || 0) + ' 秒 · ' + d.calibrationCount + ' 样本' : d.phase === 'waiting_client' ? '等待手机连接' : d.phase === 'multiple_clients' ? '仅保留一个实验终端' : '信道变化实验';
+    $('score').textContent = d.latest?.score?.toFixed(3) ?? '—';
+    $('threshold').textContent = d.threshold ? '运动阈值 ' + d.threshold.toFixed(3) : '尚未建立阈值';
+    $('shape').textContent = d.latest?.shape.join(' × ') ?? '—';
+    $('radio').textContent = d.latest ? d.latest.rate + ' · ' + d.latest.bandwidth + ' MHz' : '等待报文';
+    $('still').textContent = result(d.validation.still);
+    $('moving').textContent = result(d.validation.moving);
+    $('guide').textContent = d.label === 'still' ? '正在记录静止对照；保持环境稳定。' : d.label === 'moving' ? '正在记录走动对照；保持手机固定，人在信号路径中走动。' : d.state === 'calibrating' ? '正在校准，请保持手机和人体位置固定。' : '固定手机位置，静止校准后分别标记静止和走动测试。';
+    wave(d.latest);
+    heat();
+    motion(d);
+}
+catch (e) {
+    $('link').textContent = '数据连接异常';
+}
+finally {
+    busy = false;
+} }
+setInterval(update, 400);
+update();
+window.addEventListener('resize', () => { if (last) {
+    wave(last.latest);
+    heat();
+    motion(last);
+} });
+</script>
+</body>
+</html>
