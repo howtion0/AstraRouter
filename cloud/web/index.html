@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AstraRouter · 星轨管家</title><link rel="stylesheet" href="./style.css">
+  <title>AstraRouter · 星轨管家</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./tokenhub.css">
 </head>
 <body>
   <header class="topbar"><a class="logo" href="./"><span class="orbit"></span>AstraRouter</a><span class="label">家庭智能网络控制台</span><button id="logout" class="tab" hidden>退出登录</button></header>
@@ -16,7 +16,7 @@
       <div class="dashboard-head"><div><p class="eyebrow">AstraRouter 控制中心</p><h1 id="welcome"></h1><p id="device-time"></p></div><div class="head-actions"><span id="device-status" class="status-pill">待绑定</span><button id="refresh" class="secondary">刷新数据</button></div></div>
       <form id="bind-form" class="panel"><h2>添加你的设备</h2><p>输入路由器绑定码，将设备关联到你的账号。</p><label>绑定码<input name="code" autocomplete="off" required minlength="32" maxlength="32"></label><button class="primary">绑定设备</button></form>
       <div id="device" class="console-grid" hidden>
-        <aside class="sidebar panel"><p class="eyebrow">设备</p><strong id="device-id"></strong><a href="#overview">总览</a><a href="#network">网络与隧道</a><a href="#csi-panel">CSI 感知</a><a href="#ai">AI 管家</a><a href="#controller">调度与进程</a><a href="#logs">日志与汇报</a><p class="subtle">通过阿里云访问你的设备</p></aside>
+        <aside class="sidebar panel"><p class="eyebrow">设备</p><strong id="device-id"></strong><a href="#overview">总览</a><a href="#network">网络与隧道</a><a href="#csi-panel">CSI 感知</a><a href="#tokenhub">TokenHub</a><a href="#ai">AI 管家</a><a href="#controller">调度与进程</a><a href="#logs">日志与汇报</a><p class="subtle">通过阿里云访问你的设备</p></aside>
         <div class="content">
           <section id="overview">
             <div class="metric-grid">
@@ -42,6 +42,7 @@
               <div class="chart wide"><h3>信道变化趋势</h3><p>相邻帧归一化幅度差异</p><canvas id="csi-motion" aria-label="信道变化趋势"></canvas></div></div>
             <p class="subtle">实时帧经 WireGuard 连续上传，网页使用 SSE 更新。静止人员可能无法识别。</p>
           </section>
+          <section id="tokenhub" class="panel section"><p>正在加载 TokenHub...</p></section>
           <section id="ai" class="panel section">
             <div class="section-head"><div><h2>Astra AI 管家</h2><p>本地 NPU、决策记录、云端 Pi Agent 与任务响应</p></div><span id="agent-state" class="status-pill">—</span></div>
             <div class="split"><div class="inner"><h3>边缘小模型</h3><dl id="npu-details" class="kv"></dl><div id="npu-decision" class="report">等待本地模型决策记录</div></div>
@@ -69,5 +70,5 @@
     <p id="message" role="status" class="notice"></p>
     <footer>ASTRAROUTER · EDGE AI HOME GATEWAY</footer>
   </main>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js"></script><script type="module" src="./tokenhub.js"></script>
 </body></html>

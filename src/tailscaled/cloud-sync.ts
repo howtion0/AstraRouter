@@ -86,7 +86,7 @@ export class CloudSync {
         const m=await local('modules');
         const memory=await readFile('/proc/meminfo','utf8');
         const modules:Record<string,string>={};
-        for(const worker of m.workers??[])if(['router','npu','csi','tunnel'].includes(worker.name))modules[worker.name]=String(worker.phase).slice(0,64);
+        for(const worker of m.workers??[])if(['router','npu','csi','tunnel','tokenhub'].includes(worker.name))modules[worker.name]=String(worker.phase).slice(0,64);
         return {version:'0.1.0',uptimeSeconds:Math.floor(uptime()),memoryAvailableBytes:Number(/MemAvailable:\s+(\d+)/.exec(memory)?.[1]??0)*1024,modules,csi:await csiSnapshot(),details:this.details??undefined};
       };
       const sync=async()=>jsonRequest(enrollment.cloudUrl+'/v1/sync',{method:'POST',token:enrollment.token,localAddress:enrollment.address,

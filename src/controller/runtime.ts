@@ -39,6 +39,7 @@ for(const [name,entry,heap,essential,enabled] of [
  ['router','../../router/dist/server.js',24,true,true],['npu','../../npu-worker/dist/loop.js',64,false,true],
  ['tunnel','../../tailscaled/dist/worker.js',24,true,process.env.ASTRA_TUNNEL_THREAD==='true'],
  ['csi','../../csi-worker/dist/worker.js',16,false,process.env.ASTRA_CSI_THREAD==='true'],
+ ['tokenhub','../../tokenhub/dist/worker.js',32,false,process.env.ASTRA_TOKENHUB_THREAD==='true'],
 ] as const)registry.register({name,kind:'worker',entry:new URL(entry,import.meta.url),heapMb:heap,essential,enabled,description:name+' worker',consumes:['status','shutdown'],produces:['worker.ready','worker.status','worker.diagnostic',...(name==='npu'?['worker.wake']:[])]});
 try{const saved=JSON.parse(await readFile(join(state,'module-controls.json'),'utf8'));if(typeof saved.npu!=='boolean'||typeof saved.csi!=='boolean'||typeof saved.cloudEnabled!=='boolean')throw Error('invalid_controls');desired.set('npu',saved.npu);desired.set('csi',saved.csi);cloudEnabled=saved.cloudEnabled&&process.env.ASTRA_ALLOW_CLOUD==='true';}
 catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT'){desired.set('npu',false);desired.set('csi',false);cloudEnabled=false;audit('invalid_controls',{},'error');}}
@@ -49,7 +50,7 @@ for(const m of registry.definitions()){if(!desired.has(m.name))desired.set(m.nam
 bus.subscribe('worker-state',['worker.ready','worker.status','worker.wake'],async m=>{
  const name=m.source.replace(/^worker:/,'');const p=m.payload as {data?:unknown};
  if(m.type==='worker.ready'&&name==='npu')supervisor.send('npu',{type:'pressure',blocked:sample.level!=='normal'||stopping});
- if(m.type==='worker.ready'&&['csi','tunnel'].includes(name))supervisor.send(name,{type:'status',id:m.id});
+ if(m.type==='worker.ready'&&['csi','tunnel','tokenhub'].includes(name))supervisor.send(name,{type:'status',id:m.id});
  if(m.type==='worker.status')status.set(name,p.data);
  if(m.type==='worker.wake')emit('scheduler.tick',{name:'queue'},'jobs');
 });
@@ -92,7 +93,7 @@ async function checkMemory(){if(stopping)return;const previous=sample.level;samp
  if(sample.actions.includes('stop_agent_npu')){memoryPaused=true;await supervisor.enable('npu',false);if(cloudWorker)await cloudWorker.terminate();audit('memory_shed',{stopped:['npu','agent'],preserved:['router','tunnel','rkllm-chat']},'warn');}
  if(sample.level==='normal'&&memoryPaused){memoryPaused=false;if(desired.get('npu'))await supervisor.enable('npu',true);audit('memory_recovered');}
 }
-bus.subscribe('jobs',['scheduler.tick'],async m=>{const name=(m.payload as {name:string}).name;if(name==='queue'){void consume();return;}if(name==='memory')await checkMemory();if(name==='snapshot')await atomic(join(state,'runtime.json'),runtime());if(name==='module-status')for(const name of ['csi','tunnel'])supervisor.send(name,{type:'status',id:m.id});if(name==='watchdog'&&process.env.NOTIFY_SOCKET)execFile('/usr/bin/systemd-notify',['WATCHDOG=1'],{timeout:2000},error=>{if(error)audit('watchdog_notify_failed',{},'warn');});});
+bus.subscribe('jobs',['scheduler.tick'],async m=>{const name=(m.payload as {name:string}).name;if(name==='queue'){void consume();return;}if(name==='memory')await checkMemory();if(name==='snapshot')await atomic(join(state,'runtime.json'),runtime());if(name==='module-status')for(const name of ['csi','tunnel','tokenhub'])supervisor.send(name,{type:'status',id:m.id});if(name==='watchdog'&&process.env.NOTIFY_SOCKET)execFile('/usr/bin/systemd-notify',['WATCHDOG=1'],{timeout:2000},error=>{if(error)audit('watchdog_notify_failed',{},'warn');});});
 
 async function execute(r:ApiRequest):Promise<unknown>{
  if(stopping)throw new ApiError('shutting_down',503);

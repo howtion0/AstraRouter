@@ -10,7 +10,7 @@ const command=process.argv[2]??'test';
 if(process.argv.length>3||!['build','test','list','help'].includes(command)){
   console.error('Usage: node src/setup/build.mjs [build|test|list|help]');process.exit(2);
 }
-if(command==='help'){console.log('build: compile all six TypeScript modules; test: build then run local tests; list: print module paths. No downloads, installs, model calls, or service changes.');process.exit(0);}
+if(command==='help'){console.log('build: compile all registered TypeScript modules; test: build then run local tests; list: print module paths. No downloads, installs, model calls, or service changes.');process.exit(0);}
 function local(path){
   if(typeof path!=='string'||isAbsolute(path)||path.split(/[\\/]/).includes('..'))throw Error('Invalid manifest path');
   const full=resolve(root,path);if(relative(root,full).startsWith('..'))throw Error('Path outside repository');

@@ -1,0 +1,26 @@
+[Unit]
+Description=AstraRouter TokenHub Sub2API upstream gateway
+After=network-online.target postgresql@15-main.service redis-server.service
+Requires=postgresql@15-main.service redis-server.service
+[Service]
+Type=simple
+User=astra-tokenhub
+Group=astra-tokenhub
+Slice=astra-tokenhub.slice
+WorkingDirectory=/var/lib/astrarouter-tokenhub/sub2api
+EnvironmentFile=/etc/astrarouter-tokenhub/sub2api.env
+ExecStart=/opt/astrarouter-tokenhub/sub2api
+Restart=on-failure
+RestartSec=5
+MemoryHigh=256M
+MemoryMax=384M
+MemorySwapMax=0
+TasksMax=64
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/astrarouter-tokenhub/sub2api
+UMask=0077
+[Install]
+WantedBy=multi-user.target

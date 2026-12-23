@@ -1,0 +1,8 @@
+[Unit]
+Description=AstraRouter TokenHub native backend resource budget
+[Slice]
+MemoryHigh=512M
+MemoryMax=768M
+MemorySwapMax=0
+CPUQuota=150%
+TasksMax=128

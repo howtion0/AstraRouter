@@ -174,7 +174,10 @@ function csiStream(req:IncomingMessage,res:ServerResponse){
 const staticFiles: Record<string, [string, string]> = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
-  "/app.js": ["app.js", "text/javascript; charset=utf-8"]
+  "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/tokenhub.js": ["tokenhub.js", "text/javascript; charset=utf-8"],
+  "/tokenhub.css": ["tokenhub.css", "text/css; charset=utf-8"],
+  "/tokenhub.html": ["tokenhub.html", "text/html; charset=utf-8"]
 };
 const server = createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -187,6 +190,16 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, {"Content-Type": file[1], "Cache-Control": "no-cache"});
       res.end(readFileSync(join(assets, file[0])));
       return;
+    }
+    if (url === "/api/tokenhub" && ["GET","POST"].includes(req.method||"")) {
+      const username=account(req);
+      if(load().accounts[username]?.device!=="rk3576")throw new HttpError(403,"请先绑定自己的路由器");
+      if(req.method=== "POST" && req.headers.origin!==origin)throw new HttpError(403,"Invalid origin");
+      const payload=req.method==="POST"?await requestBody(req):undefined;
+      let secret:string;try{secret=readFileSync(process.env.ASTRA_TOKENHUB_RELAY_FILE||"/var/lib/astrarouter-web/tokenhub-relay", "utf8").trim();}catch{throw new HttpError(503,"TokenHub 尚未部署");}
+      if(!/^[a-f0-9]{64}$/.test(secret))throw new HttpError(503,"TokenHub 配置不可用");
+      try{const reply=await fetch("http://10.88.0.2:18083/tokenhub",{method:req.method,headers:{Authorization:"Bearer "+secret,...(payload?{"Content-Type":"application/json"}:{})},body:payload?JSON.stringify(payload):undefined,signal:AbortSignal.timeout(20000)});const result=await reply.json();json(res,reply.status,result);}
+      catch{throw new HttpError(503,"板端 TokenHub 暂时不可用");}return;
     }
     if (req.method === "GET" && url === "/api/csi-stream") { csiStream(req,res); return; }
     if (req.method === "GET" && url === "/api/session") {
