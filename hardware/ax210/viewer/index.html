@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b10" />
+    <title>LubanCat 3 + AX210 · 3D 交互查看</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="viewport-shell">
+      <canvas id="board-canvas" aria-label="LubanCat 3 三维板卡模型"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="kicker">INTERACTIVE ASSEMBLY VIEW</p>
+            <h1>LubanCat 3 <span>+ AX210</span></h1>
+          </div>
+        </div>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">载入模型</span>
+        </div>
+      </header>
+
+      <aside class="control-panel" aria-label="视图控制">
+        <div class="panel-heading">
+          <span>视角</span>
+          <span class="panel-hint">拖动旋转</span>
+        </div>
+
+        <div class="view-grid" id="view-grid">
+          <button class="view-button is-active" data-view="assembly">
+            <span class="view-icon icon-front"></span>
+            装配面
+          </button>
+          <button class="view-button" data-view="board">
+            <span class="view-icon icon-back"></span>
+            主板面
+          </button>
+          <button class="view-button" data-view="hero">
+            <span class="view-icon icon-iso"></span>
+            三分之四
+          </button>
+          <button class="view-button" data-view="ports">
+            <span class="view-icon icon-side"></span>
+            右侧接口
+          </button>
+        </div>
+
+        <div class="separator"></div>
+
+        <button class="card-toggle" id="card-toggle" type="button" aria-pressed="true">
+          <span class="card-toggle-led" aria-hidden="true"></span>
+          <span class="card-toggle-copy">
+            <strong id="card-state">AX210 已插入</strong>
+            <small id="card-hint">点击拔出网卡</small>
+          </span>
+          <span class="card-toggle-action" id="card-action">拔出</span>
+        </button>
+
+        <label class="toggle-row">
+          <span>
+            <strong>线框叠加</strong>
+            <small>检查网格与接口轮廓</small>
+          </span>
+          <input id="wire-toggle" type="checkbox" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>自动旋转</strong>
+            <small>松手后缓慢转动</small>
+          </span>
+          <input id="spin-toggle" type="checkbox" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+
+        <button class="reset-button" id="reset-view">
+          重置视角
+          <span>R</span>
+        </button>
+      </aside>
+
+      <section class="spec-card" aria-label="模型信息">
+        <p class="kicker">BOARD SIZE</p>
+        <div class="dimension">
+          <strong>85</strong><span>×</span><strong>56</strong><span>mm</span>
+        </div>
+        <div class="spec-meta">
+          <span>RK3576 + AX210HMW</span>
+          <i></i>
+          <span id="mesh-stat">网格载入中</span>
+        </div>
+      </section>
+
+      <div class="help-strip">
+        <span><b>左键拖动</b> 旋转</span>
+        <span><b>滚轮</b> 缩放</span>
+        <span><b>右键拖动</b> 平移</span>
+      </div>
+
+      <div class="loading-screen" id="loading-screen">
+        <div class="loader-ring"></div>
+        <p>正在载入板卡与网卡</p>
+        <span id="loading-detail">读取装配 GLB 与贴图</span>
+        <div class="loading-track"><i id="loading-bar"></i></div>
+      </div>
+
+      <div class="view-label" id="view-label" aria-live="polite">装配面</div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

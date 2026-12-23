@@ -7,11 +7,13 @@
 | 项目 | 状态 | 范围 |
 | --- | --- | --- |
 | Mac → Kali → RK3576 SSH | 通过 | 本次重新登录 |
+| Mac → RK3576 直接 SSH（2026-12-23） | 通过 | 使用板端附加 LAN 地址，Kali 转发 IP 数据包，板端 `SSH_CONNECTION` 确认 Mac 源地址；未使用 SSH 跳板。 |
 | Windows → Kali → RK3576 SSH | 前序通过 | 同一开发会话已有真实结果 |
 | 板卡系统与内存核查 | 通过 | 见 BOARD.md |
 | 既有模型服务 `/api/version` | 通过 | HTTP 元信息请求，非新增推理验收 |
 | 既有模型服务 | 已恢复运行 | 原生诊断期间曾受控停止并自动恢复；见 integration/NPU-RESULT.md，不再沿用旧 PID |
 | AX210 / AP / CSI / FTM | **AX210 枚举、AP、同加载连续 CSI（AP 共存 64 帧 + HT20 48 帧）通过**；FTM 未通过 | `71.058653f6.0` 官方固件解决 `72.ucode` 首帧后锁死，保持 `rx_queues=9` 原厂 core；持续 CSI 下 AP 吞吐与 FTM 仍未验证 |
+| 长期使用反馈与日志复核（2026-12-23） | 用户反馈约两周运行无问题；当前两项核心服务 active、NRestarts=0，当前无线错误/丢弃为 0 | 板端时间错误，当前 uptime 约 80 分钟，历史保留记录不足以独立验证完整两周。[日志复核](evidence/csi-review/LONG-RUN-20261223.md) |
 | Router | 板端8项测试/API通过；真实手机Wi-Fi、DHCP、DNS、NAT及HTTPS通过 | iPhone DHCP 通过；出口修复后小米 ADB 实测10.77.0.105，蜂窝关闭且绑定Wi-Fi源地址，Example/百度HTTPS200、TLS校验0，网关3次ping零丢包 |
 | Pi SDK / DeepSeek | 板端文本调用通过 | HTTP200，ASTRA_OK；非工具执行 |
 | NPU | 构建/策略测试通过；推理决策未通过 | 完整 skills 超时，原生复测出现 unknown shape；保留记录兜底 |

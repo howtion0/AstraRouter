@@ -24,6 +24,9 @@
 - **AX210 CSI**：[csi-worker/native](../src/csi-worker/native/)，厂商 6.1.99-rk3576 iwlwifi 子树、独立补丁、C 测试、构建脚本、ARM64 `.ko`、generic-netlink collector。
 - **RKLLM 候选**：[npu-worker/native/rkllm-chat](../src/npu-worker/native/rkllm-chat/)，板端回传 C# 源码、补丁、受限构建产物和 MIT 许可；原工程 commit 未知，已如实标注。2026-11-29 又从板端补回未打补丁的完整原工程（含 Angular UI、Dockerfile、packaging）到 `original/`。
 - **linux-router**：[router/upstream/linux-router](../src/router/upstream/linux-router/)，固定原文件、哈希和许可证。
+- **硬件 3D**：[hardware/ax210](../hardware/ax210/)，用户提供的 LubanCat 3 + AX210 离线 Three.js 查看器、GLB、Blender 源文件和渲染；模型是装配示意，不是结构图。
+- **概念展示与打印件**：[docs/showcase](showcase/)、[hardware/enclosure_3d_print](../hardware/enclosure_3d_print/)，包含成品概念图、视频、整机 GLB/Blender 源文件和 STL/3MF 切片资料。
+- **CSI 最新复核**：[FW71 固件与连续采集](evidence/csi-review/FW71-VERIFICATION.md)、[长期使用反馈与日志复核](evidence/csi-review/LONG-RUN-20261223.md)，固定固件来源、129 个样本的实算校验和板端运行状态。
 - **板端证据**：[docs/evidence](../docs/evidence/)，包含构建/测试日志、无线实验、PCIe 失联、控制器和网络验收记录。
 - **板端私有缓存**：`~/Library/Caches/AstraRouter/board-20261129/`，26 个 CSI 试验窗口、18 个原始 `.csiraw`、11 个历史模块构建、固件和 Wi-Fi 配置。权限 `0700`，不进入 Git；清单见 [RAW-ARCHIVE](evidence/csi-review/RAW-ARCHIVE.md)。
 
@@ -45,7 +48,7 @@ cc -O2 -Wall -Wextra -o /tmp/csi-reassembly-test \
 
 ## 当前无线状态
 
-AX210 已枚举，AP 和手机 DHCP/DNS/HTTPS 曾实测通过。2026-12-01 通过 2×2 单变量对照定位出此前 26 轮“单帧锁死”是 `iwlwifi-ty-a0-gf-a0-72.ucode` 固件内部状态机回归导致；在不改动原厂 `iwlwifi.ko`（保持 `rx_queues=9` MSI-X 多队列）的前提下，受控加载官方 `71.058653f6.0` 固件后，**同一次驱动加载内的连续多帧 CSI 与 AP 热点共存均已实测通过**（AP 共存 64 帧、HT20 48 帧、默认 `ps=2` AP 8s 16 帧，全部唯一解码，`invalid=0`）。
+AX210 已枚举，AP 和手机 DHCP/DNS/HTTPS 曾实测通过。2026-12-01 的对照确认在本板驱动组合中 API 72 只出一帧，保持原厂 `iwlwifi.ko`（`rx_queues=9` MSI-X 多队列）并受控加载官方 `71.058653f6.0` 后，**同一次驱动加载内的连续多帧 CSI 与 AP 热点共存均已实测通过**（AP 共存 64 帧、HT20 48 帧、默认 `ps=2` AP 8s 16 帧）。2026-12-23 再次确认 129 个样本的哈希及解码，固件内部具体故障机制待进一步证实。
 
 详见 [CSI 连续采集状态](evidence/csi-review/CONTINUITY-STATUS.md) 和 [native/STATUS.md](../src/csi-worker/native/reviewed-20261128/STATUS.md)。所有试验都恢复了原厂模块、固件和热点，尚未把实验产物写入持久开机配置。
 

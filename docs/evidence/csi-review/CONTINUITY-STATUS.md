@@ -1,6 +1,6 @@
 # CSI 连续采集诊断与突破记录
 
-更新：2026-12-01。当前结论：**同一次驱动加载内的连续多帧 CSI 采集与 AP 热点共存均已实机打通**，单帧锁死根因已由 2×2 单变量对照锁定为 **AX210 API 72 固件（`iwlwifi-ty-a0-gf-a0-72.ucode`）的内部 CSI 状态机回归问题**；切换至官方 **`iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，`release/core68::058653f6`）** 后，无需重编内核、无需改动原厂 `iwlwifi.ko`（保持 `rx_queues=9` MSI-X 多队列与 `amsdu_size=0`），在 **AP 共存** 与 **HT20 纯监听** 两种模式下均取得零重组错误的连续可解码 CSI 流。
+更新：2026-12-23 复核 12 月 1 日突破结果。**同一次驱动加载内的连续多帧 CSI 采集与 AP 热点共存均已实机打通**。对照确认 API 72 固件在现有驱动组合下只能采集一帧，切换至官方 **`iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，`release/core68::058653f6`）** 后，保持原厂 `iwlwifi.ko`、`rx_queues=9` 与 `amsdu_size=0`，AP 与 HT20 monitor 均取得连续可解码 CSI 流。129 个样本已重新解码确认。[固定来源与复核报告](FW71-VERIFICATION.md)
 
 ## 2026-12-01 单变量 2×2 归因与连续采集实测矩阵
 
@@ -21,14 +21,13 @@
 - [`fw71-continuity-samples.sha256`](../../../src/csi-worker/native/reviewed-20261128/evidence/fw71-continuity-samples.sha256)
 - 连续帧时序热力图与 2×2 归因可视化：[`csi-continuous-fw71.png`](../../../src/csi-worker/visualization/output/csi-continuous-fw71.png) · [`csi-continuous-fw71.svg`](../../../src/csi-worker/visualization/output/csi-continuous-fw71.svg)
 
-## 已确认的根因与代码级解释
+## 固件版本对照与机制分析
 
 1. **为什么此前只有 `rmmod iwlmvm && insmod iwlmvm.ko` 才能再出 1 帧，而 `enabled 0→1` 无效**：
    - 首帧发出后，后续 `CHEST_COLLECTOR_FILTER_CONFIG_CMD` 同步应答（`last_rc=0`）仍经同一默认队列 `rxq[0]` 正常返回，同时段普通 Wi-Fi 收发零丢包、`rx_enqueued == rx_dispatched`，证明主机侧 PCIe DMA 环、MSI-X 中断、`rxb_steal_page` 页回收与 `mvm->mutex` 均未卡死。
-   - `72.ucode` 固件内部的 CHEST/CSI 状态机在发出首帧通知后未能释放内部槽位；写入 `enabled 0→1` 只更新过滤位而不复位固件微码状态，只有重载 `iwlmvm` 触发 `iwl_trans_stop_device() → iwl_trans_start_fw()` 冷启动微码才重新归零。
+   - 实验观察是 `72.ucode` 在首帧后停止产生已知 CSI 通知，重新写入 `enabled 0→1` 无效，而重载 MVM 后可以再获得一帧。CHEST/CSI 固件内部槽位或状态机异常是可能解释，尚无闭源微码内部状态证据确认具体故障点。
    - 换用官方 `71.058653f6.0`（`release/core68::058653f6`，TLV 同样声明 `capability91=true`、`CSI_CHUNKS_NOTIFICATION` 版本 `2`）后，同一候选 `iwlmvm.ko` 在 `power_scheme=2` 与 `power_scheme=1` 下均立即恢复连续多帧输出，且硬件 `ftm` 320 MHz 计数在单次会话内连续单调递增。
-2. **前序“单队列 MSI 试验（`msi-20261129`）”PNVM `-110` 超时的源码原因**：
-   - 核查 `mvm/fw.c:397-404` 与 `pcie/rx.c:1012-1018, 2024-2071` 确认：LubanCat 6.1.99 在 `iwl_trans_fw_alive()` 之前调用 `iwl_pnvm_load()`；非 MSI-X 模式下 `UCODE_ALIVE` 走完 NAPI 时 `STATUS_INT_ENABLED` 仍为 `0`，导致 `CSR_INT_MASK` 保持 `0`（中断屏蔽），并非 RK3576 PCIe 硬件故障。由于 `71.ucode` 在原厂 9 队列 MSI-X 下已正常连续采集，无需启用 `disable_msix`。
+2. **前序单队列 MSI 试验（`msi-20261129`）**：PNVM 加载超时，未到达实际采集。`mvm/fw.c` 和 `pcie/rx.c` 的初始化与中断处理顺序提供可能的代码解释，未执行专门的板端验证。API 71 已在原厂 9 队列 MSI-X 下通过连续采集，因此后续沿用 MSI-X。
 
 ## 前序历史排除项（2026-11-29 记录保留）
 

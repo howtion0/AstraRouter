@@ -20,7 +20,7 @@
 当前已整合单Node进程＋Worker线程；详细实现状态以README和VALIDATION为准。模块目录存在不代表硬件功能已通过。
 
 - `router`：linux-router 后端、小型网页管理、配网、DHCP/DNS、NAT 与网络状态。不是整套 OpenWrt/LuCI 移植，也不使用虚拟机。
-- `csi-worker`：以后统一负责 CSI 与 FTM；AX210 尚未安装。
+- `csi-worker`：AX210 已安装并完成原生连续 CSI 与 AP 共存试验。Node Worker 当前提供预检，连续原生流接入及 FTM 待完成。
 - `npu-worker`：已通过Pi SDK适配接入现有 RKLLM 服务；不重复加载同一模型。
 - `agent-worker`：Pi Agent Core 与云模型接口；不会复制其他 Pi 实例的认证配置。
 - `tailscaled`：当前提供内核WireGuard能力探测与离线模板；它不是业务消息总线。

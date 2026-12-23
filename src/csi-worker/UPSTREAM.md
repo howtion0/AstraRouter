@@ -1,6 +1,6 @@
 # CSI / FTM upstream provenance
 
-访问与固定版本核查：2026-11-28。Node 预检代码只保留自己的实现和链接；`native/` 另存固定厂商 iwlwifi 子树、独立 CSI 补丁和构建产物，来源、修改与许可见该目录。当前已完成候选编译和真实单帧采集，**连续采集未通过**，详见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)。
+访问与固定版本核查：2026-11-28，2026-12-23 补充。Node 预检代码与原生采集器分别归档。`native/` 保存固定厂商 iwlwifi 子树、CSI 补丁和构建产物。12 月 1 日官方 API 71 固件已通过连续采集实验，固定 firmware commit 与哈希见 [FW71 复核](../../docs/evidence/csi-review/FW71-VERIFICATION.md)。
 
 | 项目 | 固定版本 | 许可与用途 |
 | --- | --- | --- |

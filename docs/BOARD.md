@@ -1,5 +1,11 @@
 # 板卡实测基线
 
+## 2026-12-23 最新复核
+
+通过 Mac 直接 SSH 重新登录板端，`uname -r` 仍为 `6.1.99-rk3576`，`MemTotal=3988672 KiB`、`MemAvailable=2497280 KiB`、SwapTotal=0。AX210 已安装且 `wlan0` 运行 2.4 GHz 信道 6 / NOHT20 AP，原厂固件 `72.a764baac.0`，`amsdu_size=0`，`astra-runtime.service` active。12 月 1 日连续采集试验的候选模块、API 71 固件及三组恢复标记仍存在。板端时钟本次显示 2025-05-30，联网 TLS、跨设备日志时间比较前应重新校时。[FW71 复核](evidence/csi-review/FW71-VERIFICATION.md)
+
+## 2026-11-28 历史基线
+
 核查时间：2026-11-28 00:04（UTC+08:00）。通过 `ssh astra-board` 只读核查。
 
 | 项目 | 实测值 |

@@ -7,7 +7,7 @@ Node worker 仍是**只读硬件与驱动预检**，尚未常驻接入原生连�
 `native/` 原生实验栈已在 RK3576 板端**实机打通同一次驱动加载内的连续多帧 CSI 采集与 AP 热点共存**：
 
 - 厂商 `6.1.99-rk3576` iwlwifi 子树、独立 CSI 补丁、受限构建脚本和真实 ARM64 `.ko`；generic-netlink 采集器 `csi-collect.aarch64` 与边界 C 测试。
-- 2026-12-01 通过 2×2 单变量对照定位出此前 26 轮“单帧锁死”的唯一决定性原因：**API 72 固件（`iwlwifi-ty-a0-gf-a0-72.ucode`）内部 CSI 状态机在首帧后锁死**。
+- 2026-12-01 的固件与节能参数对照确认：在已测试的 AX210/驱动组合中，API 72 只出一帧，API 71 可以连续出帧。固件版本是已验证的修复条件，固件内部具体故障机制尚未确认。
 - 在不重编内核、不修改原厂 `iwlwifi.ko`（保持 `rx_queues=9` MSI-X 多队列与 `amsdu_size=0`）的前提下，切换至官方正式分支固件 **`iwlwifi-ty-a0-gf-a0-71.ucode`（`71.058653f6.0`，`release/core68::058653f6`）** 后，候选 `iwlmvm.ko` 在 **AP 共存（单次加载打满 64 帧，`2×1×52`）** 与 **HT20 纯监听（10.2s 单次加载 48 帧，`2×2×56`）** 下均连续零错输出并完成全部独立解码。
 
 所有实机试验后均已自动恢复原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点，尚未写入持久开机配置。详细对照见 [连续采集状态](../../docs/evidence/csi-review/CONTINUITY-STATUS.md)；连续帧时序热力图见 [csi-continuous-fw71.svg](visualization/output/csi-continuous-fw71.svg)，前序 18 个单帧总览保留在 [csi-trial-overview.svg](visualization/output/csi-trial-overview.svg)。
@@ -46,7 +46,7 @@ Worker 入口：`src/csi-worker/dist/worker.js`。
 
 运行环境为 Debian 12 / ARM64 / `6.1.99-rk3576`。普通 iwlwifi 与 AX210 枚举成功仅证明基础无线链路；CSI 还依赖改过的驱动/固件和真实帧验证。蓝牙 USB 枚举不能替代 AX210 的 PCIe Wi-Fi 枚举。
 
-- **持续 AP + 已连接设备上行 CSI：IAX 的官方功能最贴近需求。** 但其 AX CSI API 基于 Linux 5.15，不能直接给本板 6.1.99 安装。当前做法是把必要数据路径移植到匹配的厂商 iwlwifi 子树上；已能编译和出单帧，连续路径仍未打通。
+- **持续 AP + 已连接设备上行 CSI：IAX 的官方功能最贴近需求。** 该项目的 AX CSI API 基于 Linux 5.15。本板使用厂商 6.1.99 子树的窄移植加官方 API 71 固件，原生连续采集已实测通过。软件集成与长期性能验证仍待完成。[固件来源与复核](../../docs/evidence/csi-review/FW71-VERIFICATION.md)
 - **FeitCSI：适合先研究独立 CSI/FTM 实验链路。** 官方支持 AX210 与 ARM，但仍需自定义 FeitCSI-iwlwifi。不能从 ARM 支持推导出本板内核兼容，也不能从 monitor/FTM 功能推导持续 AP 并发。官方程序构建目前包含 GTKmm 依赖，CLI 使用本身不意味着可省掉所有 GUI 构建依赖。
 - 标准 iwlwifi 官方说明的 AP 支持是 2.4 GHz；5 GHz AP 受 LAR 限制。高流量 AP 目标必须以本板实际信道/驱动/吞吐测试为准。
 - FTM 需要验证本端发起/响应能力、对端角色和实际测量成功。不能假设每台已连接手机都可充当 FTM responder；CSI 与 FTM 是两种不同的数据来源。

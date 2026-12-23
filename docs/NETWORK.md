@@ -2,6 +2,14 @@
 
 记录日期：2026-11-28（UTC+08:00）。地址来自当前 DHCP/本地配置，后续可能变化。
 
+## 2026-12-23 开发网络更新
+
+Mac 和 Kali 连接同一个家庭 LAN，RK3576 仍通过 Kali 的 `eth0` 有线连接。板端 NetworkManager 的 `Wired connection 1` 增加了一个与家庭 LAN 同段的 `/32` 地址，保留原有 DHCP 地址及默认网关。Kali 通过指向板端的 `/32` 主机路由、`wlan0` 的单地址 proxy ARP 及仅允许开发 Mac 与板端之间转发的防火墙规则实现直接访问。
+
+Mac 的 `ssh astra-board` 现为直接连接，`ssh astra-board-via-kali` 保留跳板入口。实际从板端 `SSH_CONNECTION` 确认源地址是 Mac 本机。本地连接配置及地址见私人开发交接记录。Kali 新增 `/etc/NetworkManager/dispatcher.d/91-astra-board-lan`，仅在指定有线和 WLAN 连接及原网段匹配时恢复上述规则。若 DHCP 地址或家庭网段改变，需要更新该局部配置。已实测实时应用及重新 SSH，整机重启恢复待验证。
+
+## 2026-11-28 历史网络
+
 ```text
 家庭 LAN 192.168.1.0/24
   ├─ Mac      192.168.1.194

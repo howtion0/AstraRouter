@@ -1,6 +1,6 @@
 # IAX → RK3576 CSI 局部移植研究任务
 
-2026-11-28。状态：已形成候选补丁、完成交叉编译和受控加载，能取到真实 CSI 单帧；**同一加载内的连续采集未通过，仍未定为可部署方案**（2026-11-29 更新）。持续 AP 是必须保持的产品目标。不得运行上游 setup、remake-csi-iwlwifi、update-firmware，不运行 make install / modules_install / depmod，不卸载正在工作的 iwlwifi，不重启板。
+历史研究任务建立于 2026-11-28。2026-12-01 已以 API 71 固件通过有界连续 CSI 和 AP 共存试验，当前进度及复现依据见 [FW71 复核](../../docs/evidence/csi-review/FW71-VERIFICATION.md)。以下保留早期移植计划和历史约束，供追溯研究路径。持续 AP 是产品目标。
 
 ## 固定输入和空间
 

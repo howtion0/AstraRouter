@@ -1,8 +1,8 @@
 # AX210 CSI 原生实验组件
 
-这是厂商 6.1.99-rk3576 上的有界 CSI 移植，不替换整个无线栈，不修改监管限制。当前不能称为 CSI 已通过：候选 C、ARM64 模块、collector 和坏包测试已完成；板端受控加载后能取到真实 CSI 单帧（272 B header + 416 B payload，2 RX × 1 TX × 52 tone），但**同一次加载内没有第二帧，连续采集未通过**。
+这是厂商 6.1.99-rk3576 上的有界 CSI 移植。2026-12-01 在原厂 `iwlwifi.ko`、候选 `iwlmvm.ko` 和官方 `71.058653f6.0` 固件组合下，同一次驱动加载获得 AP 共存 64 帧、HT20 纯监听 48 帧和默认节能模式 AP 16 帧。此前 API 72 的单帧现象可在该组合下复现，切换固件版本后恢复连续输出。
 
-2026-11-29 的对照结果：三次显式 `0→1` rearm 只有第一轮产生事件；纯 monitor（非 AP）同样只有一帧，因此不是“AX210 同时当热点”特有；临时单队列 MSI 在 PNVM/INIT ucode 阶段超时，未进入采集。完整 Intel backport 不能与板内建 `cfg80211`/`mac80211` 并存。原因尚未定位，当前没有可部署的连续 CSI 方案。每次试验都恢复了原厂 core/MVM、固件 `72.a764baac.0`、`amsdu_size=0` 和原热点。详细证据与边界见 [reviewed-20261128/STATUS.md](reviewed-20261128/STATUS.md) 和 [连续采集状态](../../../docs/evidence/csi-review/CONTINUITY-STATUS.md)。
+2026-12-23 再次核对板端和 129 个原始样本，确认全部样本哈希和矩阵结构正确。历史试验均恢复原厂模块与固件，当前 AP 运行在 `72.a764baac.0`，连续 CSI 尚未接入常驻 Worker。固定固件来源、真实产物哈希、加载时的文件名差异和接力步骤见 [FW71 复核](../../../docs/evidence/csi-review/FW71-VERIFICATION.md)。此前 MSI 初始化失败和 backport 冲突记录仍见 [连续采集状态](../../../docs/evidence/csi-review/CONTINUITY-STATUS.md)。
 
 - `reviewed-20261128/source/`：完整 iwlwifi 子树的可复现候选源码；不是完整内核 SDK。
 - `reviewed-20261128/patches/`：相对固定厂商 commit 的独立补丁。

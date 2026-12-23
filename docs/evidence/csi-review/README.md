@@ -4,6 +4,8 @@
 
 ## 先读
 
+- [FW71 复核](FW71-VERIFICATION.md)：2026-12-23 独立校验 129 个原始样本、板端状态、官方固件固定提交和产物哈希。
+- [长期使用反馈与日志复核](LONG-RUN-20261223.md)：用户两周使用反馈、当前 uptime、核心服务状态、无线计数及日志覆盖范围。
 - [连续采集状态与突破记录](CONTINUITY-STATUS.md)：2026-12-01 `71.058653f6.0` 同加载连续采集（AP 共存 64 帧 + HT20 48 帧）、2×2 单变量归因与恢复边界。
 - [连续 CSI 热力图与归因图](../../../src/csi-worker/visualization/output/csi-continuous-fw71.png)：同一次加载连续帧矩阵与 2×2 对照可视化。
 - [单帧真实样本](real-sample-decode.md)：272 B header + 416 B payload 的独立解码与限制。
