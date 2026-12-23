@@ -18,16 +18,17 @@ export function validateForwardPort(value: string): number {
 }
 
 class LocalTlsAgent extends HttpsAgent {
-  constructor(private readonly forwardPort: number) { super({keepAlive:false}); }
+  constructor(private readonly forwardPort: number, private readonly forwardHost: string) { super({keepAlive:false}); }
   override createConnection() {
-    return connect({host:'127.0.0.1',port:this.forwardPort,servername:'api.deepseek.com',rejectUnauthorized:true,checkServerIdentity:(_hostname,cert)=>checkServerIdentity('api.deepseek.com',cert),ALPNProtocols:['http/1.1']});
+    return connect({host:this.forwardHost,port:this.forwardPort,servername:'api.deepseek.com',rejectUnauthorized:true,checkServerIdentity:(_hostname,cert)=>checkServerIdentity('api.deepseek.com',cert),ALPNProtocols:['http/1.1']});
   }
 }
 
-export function createTransport(proxy = process.env.ASTRA_DEEPSEEK_PROXY_URL, tlsPort = process.env.ASTRA_DEEPSEEK_TLS_FORWARD_PORT): { fetch: typeof fetch; close: () => void } {
+export function createTransport(proxy = process.env.ASTRA_DEEPSEEK_PROXY_URL, tlsPort = process.env.ASTRA_DEEPSEEK_TLS_FORWARD_PORT, tlsHost = process.env.ASTRA_DEEPSEEK_TLS_FORWARD_HOST ?? "127.0.0.1"): { fetch: typeof fetch; close: () => void } {
   if (proxy && tlsPort) throw new Error('Choose either CONNECT proxy or TLS forward, not both');
   if (!proxy && !tlsPort) return {fetch:globalThis.fetch,close:()=>{}};
-  const agent = tlsPort ? new LocalTlsAgent(validateForwardPort(tlsPort)) : new HttpsProxyAgent(validateProxy(proxy!), {keepAlive:false});
+  if(tlsPort&&!["127.0.0.1","10.88.0.1"].includes(tlsHost))throw new Error("DeepSeek TLS forward host must be loopback or the enrolled WireGuard hub");
+  const agent = tlsPort ? new LocalTlsAgent(validateForwardPort(tlsPort),tlsHost) : new HttpsProxyAgent(validateProxy(proxy!), {keepAlive:false});
   const scopedFetch: typeof fetch = async (input, init) => {
     const request = new Request(input,init), target = new URL(request.url);
     if (target.origin !== 'https://api.deepseek.com' || target.username || target.password) throw new Error('Transport only permits the DeepSeek API origin');

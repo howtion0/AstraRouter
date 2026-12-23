@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { uptime } from 'node:os';
 import { request } from 'node:http';
 import { csiSnapshot } from './csi-snapshot.js';
+import { collectBoardDetails } from './board-telemetry.js';
+import { CsiEvents } from './csi-events.js';
 
 type Ack = {id: string; outcome: 'completed' | 'failed'};
 type Task = {id: string; type: string; payload: Record<string, unknown>; expiresAt: number};
@@ -33,7 +35,10 @@ export class CloudSync {
   private nextAt=0;
   private running=false;
   private streamRunning=false;
+  private localEvents=new CsiEvents();
   private streamRetryAt=0;
+  private detailsAt=0;
+  private details:unknown;
   private streamCursor={capture:'',source:-1,seq:0};
   private summary={state:'waiting',lastSync:null as string|null,lastError:''};
   constructor(readonly directory:string, readonly controllerDirectory='/var/lib/astra-router/runtime'){}
@@ -43,6 +48,11 @@ export class CloudSync {
     this.streamRunning=true;
     try{
       const snapshot=await csiSnapshot('/var/lib',40,42*1024,true);
+      const event=this.localEvents.update(snapshot);
+      if(event){
+        const token=(await readFile(join(this.controllerDirectory,'controller-api.token'),'utf8')).trim();
+        await jsonRequest('http://127.0.0.1:18002/v1/messages',{method:'POST',token,data:event,timeout:4000}).catch(()=>{});
+      }
       if(snapshot.state!=='live'||!snapshot.captureId||snapshot.sourceId===undefined||!snapshot.frames.length)return;
       const same=this.streamCursor.capture===snapshot.captureId&&this.streamCursor.source===snapshot.sourceId;
       const frames=snapshot.frames.filter(f=>!same||f.seq>this.streamCursor.seq);
@@ -72,11 +82,12 @@ export class CloudSync {
       catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
       const persist=async()=>{await writeFile(ledgerPath+'.tmp',JSON.stringify(ledger),{mode:0o600});await rename(ledgerPath+'.tmp',ledgerPath);};
       const telemetry=async()=>{
+        if(!this.details||Date.now()-this.detailsAt>=15000){this.details=await collectBoardDetails(local,this.controllerDirectory).catch(()=>null);this.detailsAt=Date.now();}
         const m=await local('modules');
         const memory=await readFile('/proc/meminfo','utf8');
         const modules:Record<string,string>={};
         for(const worker of m.workers??[])if(['router','npu','csi','tunnel'].includes(worker.name))modules[worker.name]=String(worker.phase).slice(0,64);
-        return {version:'0.1.0',uptimeSeconds:Math.floor(uptime()),memoryAvailableBytes:Number(/MemAvailable:\s+(\d+)/.exec(memory)?.[1]??0)*1024,modules,csi:await csiSnapshot()};
+        return {version:'0.1.0',uptimeSeconds:Math.floor(uptime()),memoryAvailableBytes:Number(/MemAvailable:\s+(\d+)/.exec(memory)?.[1]??0)*1024,modules,csi:await csiSnapshot(),details:this.details??undefined};
       };
       const sync=async()=>jsonRequest(enrollment.cloudUrl+'/v1/sync',{method:'POST',token:enrollment.token,localAddress:enrollment.address,
         data:{deviceId:enrollment.deviceId,bootId,status:await telemetry(),acknowledgements:ledger}});
@@ -93,15 +104,25 @@ export class CloudSync {
         let outcome:Ack['outcome']='failed';
         try{
           if(task.type==='status.read'){await local('modules');outcome='completed';}
-          else if(task.type==='module.set'&&task.payload?.module==='csi'&&typeof task.payload.enabled==='boolean'){
+          else if(task.type==='module.set'&&['csi','npu','cloud'].includes(String(task.payload?.module))&&typeof task.payload.enabled==='boolean'){
             const enabled=task.payload.enabled;
-            await local('modules/csi','PUT',{enabled});
-            const current=await local('modules');
-            if(current.desired?.csi===enabled&&current.workers?.some((w:any)=>w.name==='csi'&&w.enabled===enabled))outcome='completed';
+            const name=String(task.payload.module);
+            const result=await local('modules/'+name,'PUT',{enabled});
+            if(result.name===name&&result.enabled===enabled)outcome='completed';
+          } else if(task.type==='scheduler.set'&&typeof task.payload?.enabled==='boolean'){
+            const result=await local('scheduler','PUT',{job:'queue',enabled:task.payload.enabled});
+            if(result.jobs?.some((j:any)=>j.name==='queue'&&j.enabled===task.payload.enabled))outcome='completed';
+          } else if(task.type==='agent.request'&&typeof task.payload?.text==='string'&&task.payload.text.length<=1000){
+            const now=Date.now();
+            const result=await local('tasks','POST',{id:task.id,createdAt:new Date(now).toISOString(),expiresAt:new Date(now+1800000).toISOString(),reason:'Web 用户请求',context:task.payload.text});
+            if(result.id===task.id)outcome='completed';
+          } else if(task.type==='event.test'){
+            await local('messages','POST',{type:'device.alert',payload:{kind:'demo-review',summary:'明确标记的 Web 演示事件：请审阅一次模拟复杂网络异常。事件 '+task.id,severity:'critical'}});
+            outcome='completed';
           }
         }catch{ /* failed is reported to the cloud, never arbitrary shell execution */ }
         ledger=[...ledger,{id:task.id,outcome}].slice(-64);await persist();
-        await sync();
+        this.detailsAt=0;await sync();
       }
     }catch(e){this.summary={...this.summary,state:'waiting',lastError:(e as NodeJS.ErrnoException).code==='ENOENT'?'not_enrolled':'sync_unavailable'};}
     finally{this.running=false;}

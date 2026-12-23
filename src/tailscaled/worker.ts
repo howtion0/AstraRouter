@@ -61,4 +61,4 @@ if (parentPort) {
   });
 }
 
-if(managed && parentPort) {await mkdir(directory,{recursive:true,mode:0o700});timer=setInterval(()=>void tick(),10000);streamTimer=setInterval(()=>{if(cloudReady&&!stopping)void cloudSync.streamTick();},500);void tick();}
+if(managed && parentPort) {await mkdir(directory,{recursive:true,mode:0o700});timer=setInterval(()=>void tick(),10000);streamTimer=setInterval(()=>{if(!stopping)void cloudSync.streamTick();},500);void tick();}

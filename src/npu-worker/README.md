@@ -26,3 +26,7 @@ node src/npu-worker/dist/loop.js --self-test
 统一进程 `new Worker(.../dist/loop.js)` 启动。ready 事件 `{type:'ready',worker:'npu'}`；向 worker 发送 `{type:'shutdown'}` 停止。不要另启独立常驻 NPU service。Pi SDK 来自 npm 锁定 1.6.1，未修改第三方源码：[官方 Pi 源码](https://github.com/earendil-works/pi)。本服务不加载第二个模型，复用 localhost:8080 的 rkllm-chat.service。
 
 源码复现入口：[共用 Pi SDK 源码](../agent-worker/upstream/README.md)、[板端 C# 候选源码与 DLL](native/rkllm-chat/README.md)。原生候选只编译通过，未替换当前服务；不要把候选存在当作决策质量修好。
+
+## Structured event triage
+
+`triage.ts` maps structured controller observations to bounded features and selects the local RKNN policy classifier when a validated native executable and RKNN model are installed. It can fall back to the explicitly labelled conservative rule policy when the classifier is absent or fails; the original RKLLM text path is opt-in. A critical event is allowed to wake the cloud agent via the existing durable task queue and its rate limits. The last decision records engine, action, stage, time and optional confidence; the controller delivers environment-update notifications to the existing Node Worker. The Web portal displays this report and the eventual real Pi result. See the [native classifier](native/rknn-decision/README.md) for the conversion procedure.

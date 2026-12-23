@@ -3,8 +3,9 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { readFileSync, renameSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { startDeepSeekRelay } from "./deepseek-relay.js";
 
-const MAX_BODY = 16 * 1024;
+const MAX_BODY = 64 * 1024;
 const MAX_STATE = 128 * 1024;
 const DEVICE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TASK_ID = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -79,7 +80,7 @@ function loadState(file: string): DeviceState {
 }
 function parseStatus(value: unknown, maxCsiFrames=12): JsonObject {
   if (value === undefined) return {};
-  if (!object(value) || Object.keys(value).some(key => !["version", "uptimeSeconds", "memoryAvailableBytes", "modules", "csi"].includes(key))) {
+  if (!object(value) || Object.keys(value).some(key => !["version", "uptimeSeconds", "memoryAvailableBytes", "modules", "csi", "details"].includes(key))) {
     throw new RequestError(400, "invalid_status");
   }
   if (value.version !== undefined && (typeof value.version !== "string" || value.version.length > 80)) throw new RequestError(400,"invalid_status");
@@ -108,6 +109,7 @@ function parseStatus(value: unknown, maxCsiFrames=12): JsonObject {
     if(c.frameCount!==undefined&&(!Number.isSafeInteger(c.frameCount)||Number(c.frameCount)<0))throw new RequestError(400,"invalid_csi");
     if(c.fps!==undefined&&(!Number.isSafeInteger(c.fps)||Number(c.fps)<0))throw new RequestError(400,"invalid_csi");
   }
+  if(value.details!==undefined&&(!object(value.details)||Buffer.byteLength(JSON.stringify(value.details))>48*1024))throw new RequestError(400,"invalid_details");
   return value;
 }
 function parseAcks(value: unknown): Ack[] {
@@ -165,7 +167,7 @@ export function createCloudServer(root: string) {
       try {
         const value = readJson(join(stateDir, "commands", device.id + ".json"));
         if (!Array.isArray(value) || value.length > 16 || !value.every(t => object(t) && typeof t.id === "string" && TASK_ID.test(t.id) &&
-            ["status.read","module.set"].includes(String(t.type)) && object(t.payload) && Number.isSafeInteger(t.expiresAt))) throw Error("invalid_command_queue");
+            ["status.read","module.set","scheduler.set","agent.request","event.test"].includes(String(t.type)) && object(t.payload) && Number.isSafeInteger(t.expiresAt))) throw Error("invalid_command_queue");
         commands = value as Task[];
       } catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
       const allTasks = [...device.tasks, ...commands];
@@ -203,5 +205,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const root = process.env.ASTRA_CLOUD_STATE ?? "/var/lib/astrarouter-cloud";
   const server = createCloudServer(root);
   server.listen(18080, "10.88.0.1", () => console.log("AstraRouter cloud ready on WireGuard"));
-  for (const signal of ["SIGTERM", "SIGINT"] as const) process.on(signal, () => server.close(() => process.exit(0)));
+  const relay=startDeepSeekRelay();
+  for (const signal of ["SIGTERM", "SIGINT"] as const) process.on(signal, () => {relay.close();server.close(() => process.exit(0));});
 }

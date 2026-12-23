@@ -57,6 +57,7 @@ bus.subscribe('journal',['worker.ready','worker.status','worker.diagnostic','dev
 bus.subscribe('environment',['device.status','csi.summary','device.alert'],async m=>{
  const p=m.payload as {kind?:string;summary?:string};await mkdir(join(state,'npu'),{recursive:true,mode:0o700});
  await atomic(join(state,'npu/environment.json'),{kind:p.kind||m.type,summary:JSON.stringify(redact({source:m.source,...p})).slice(0,800)});
+ supervisor.send('npu',{type:'environment'});
 });
 const resultWaiters=new Map<string,(value:unknown)=>void>();
 bus.subscribe('cloud-results',['worker.result'],async m=>{const resolve=resultWaiters.get(m.correlationId??'');if(resolve){resultWaiters.delete(m.correlationId!);resolve(m.payload);}});

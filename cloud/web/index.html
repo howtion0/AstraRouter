@@ -1,31 +1,73 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AstraRouter · 星轨管家</title><link rel="stylesheet" href="./style.css"></head>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AstraRouter · 星轨管家</title><link rel="stylesheet" href="./style.css">
+</head>
 <body>
- <main>
-  <header><div class="logo"><span class="orbit"></span>AstraRouter</div><span class="label">HOME CONTROL</span></header>
-  <section class="intro"><p class="eyebrow">你的家庭网络终端</p><h1>家中万物，<br>随时连结。</h1><p>在这里管理你的 AstraRouter，了解设备的实时状态。</p></section>
-  <section id="auth" class="panel">
-   <nav><button id="login-tab" class="tab active">登录</button><button id="register-tab" class="tab">注册</button></nav>
-   <form id="auth-form"><label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="32"></label><label>密码<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label><button class="primary" id="submit">登录</button></form>
-  </section>
-  <section id="dashboard" class="panel" hidden>
-   <div class="row"><h2 id="welcome"></h2><button id="logout" class="tab">退出</button></div>
-   <div id="device" hidden><p class="eyebrow">我的设备</p><div class="row"><strong id="device-id"></strong><span id="device-status"></span></div><p id="device-time"></p><pre id="telemetry"></pre><button id="refresh" class="primary">刷新显示</button><div class="controls"><button id="csi-on" class="secondary">启动 CSI 状态线程</button><button id="csi-off" class="secondary">停止 CSI 状态线程</button><button id="probe" class="secondary">板端状态检查</button></div><p id="command-status"></p></div>
-   <section id="csi-panel" class="csi-panel" hidden>
-     <div class="row"><h2>CSI 实时感知</h2><span id="csi-mode" class="csi-mode">等待数据</span></div>
-     <div id="presence-card" class="presence-card" data-state="waiting" role="status"><div class="presence-icon" aria-hidden="true"><span></span></div><div><span class="presence-label">人员活动检测</span><strong id="presence-title">等待实时数据</strong><p id="csi-detection">CSI 未连续采集，暂无法判断人员活动。</p></div></div>
-     <div class="csi-stats"><div><span>采集序号</span><strong id="csi-count">—</strong></div><div><span>采样率</span><strong id="csi-fps">—</strong></div><div><span>信道变化</span><strong id="csi-score">—</strong></div></div>
-     <p id="csi-time" class="subtle"></p><button id="csi-calibrate" class="secondary">重新静止校准</button>
-     <div class="chart"><h3>多帧子载波幅度</h3><p>两个接收通道 · 实际 CSI 幅度曲线</p><canvas id="csi-wave" aria-label="多帧子载波幅度曲线"></canvas></div>
-     <div class="chart"><h3>时频热力图</h3><p>横向为子载波，纵向为采集帧</p><canvas id="csi-heat" aria-label="CSI 时频热力图"></canvas></div>
-     <div class="chart"><h3>信道变化趋势</h3><p>相邻帧归一化幅度差异</p><canvas id="csi-motion" aria-label="信道变化趋势"></canvas></div>
-     <p class="subtle">实时帧经 WireGuard 连续上传，网页使用 SSE 更新。未校准的变化分数仅表示信号波动。</p>
-   </section>
-   <form id="bind-form"><p>输入路由器绑定码，将设备关联到你的账号。</p><label>绑定码<input name="code" autocomplete="off" required minlength="32" maxlength="32"></label><button class="primary">绑定设备</button></form>
-  </section>
-  <p id="message" role="status"></p>
-  <footer>ASTRAROUTER · EDGE AI HOME GATEWAY</footer>
- </main>
- <script type="module" src="./app.js"></script>
+  <header class="topbar"><a class="logo" href="./"><span class="orbit"></span>AstraRouter</a><span class="label">家庭智能网络控制台</span><button id="logout" class="tab" hidden>退出登录</button></header>
+  <main class="shell">
+    <section id="auth" class="auth panel">
+      <div class="intro"><p class="eyebrow">家庭智能网络</p><h1>家中万物，<br>随时连结。</h1><p>登录即访问你的设备、Wi-Fi 状态、CSI 感知与 AI 管家。</p></div>
+      <nav class="auth-tabs"><button id="login-tab" class="tab active">登录</button><button id="register-tab" class="tab">注册</button></nav>
+      <form id="auth-form"><label>用户名<input name="username" autocomplete="username" required minlength="3" maxlength="32"></label><label>密码<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label><button class="primary" id="submit">登录</button></form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-head"><div><p class="eyebrow">AstraRouter 控制中心</p><h1 id="welcome"></h1><p id="device-time"></p></div><div class="head-actions"><span id="device-status" class="status-pill">待绑定</span><button id="refresh" class="secondary">刷新数据</button></div></div>
+      <form id="bind-form" class="panel"><h2>添加你的设备</h2><p>输入路由器绑定码，将设备关联到你的账号。</p><label>绑定码<input name="code" autocomplete="off" required minlength="32" maxlength="32"></label><button class="primary">绑定设备</button></form>
+      <div id="device" class="console-grid" hidden>
+        <aside class="sidebar panel"><p class="eyebrow">设备</p><strong id="device-id"></strong><a href="#overview">总览</a><a href="#network">网络与隧道</a><a href="#csi-panel">CSI 感知</a><a href="#ai">AI 管家</a><a href="#controller">调度与进程</a><a href="#logs">日志与汇报</a><p class="subtle">通过阿里云访问你的设备</p></aside>
+        <div class="content">
+          <section id="overview">
+            <div class="metric-grid">
+              <article class="metric panel"><span>设备在线时长</span><strong id="overview-uptime">—</strong><small id="overview-board">等待设备数据</small></article>
+              <article class="metric panel"><span>可用内存</span><strong id="overview-memory">—</strong><small id="overview-mem-total">RAM</small></article>
+              <article class="metric panel"><span>CPU 温度</span><strong id="overview-temp">—</strong><small id="overview-cpu">—</small></article>
+              <article class="metric panel"><span>剩余存储</span><strong id="overview-disk">—</strong><small id="overview-load">—</small></article>
+            </div>
+          </section>
+          <section id="network" class="panel section">
+            <div class="section-head"><div><h2>网络与 WireGuard</h2><p>上联网口、热点、客户端与加密连接</p></div><span class="status-pill" id="wg-status">—</span></div>
+            <div class="split"><div><h3>Wi-Fi 热点</h3><dl id="ap-details" class="kv"></dl></div><div><h3>远程隧道</h3><dl id="wg-details" class="kv"></dl></div></div>
+            <h3>网络接口</h3><div class="table-wrap" id="network-table"></div>
+            <h3>已关联无线终端</h3><div class="table-wrap" id="client-table"></div>
+          </section>
+          <section id="csi-panel" class="panel section csi-panel">
+            <div class="section-head"><div><h2>CSI 实时感知</h2><p>无线信道变化与人员活动检测</p></div><span id="csi-mode" class="status-pill">等待数据</span></div>
+            <div id="presence-card" class="presence-card" data-state="waiting" role="status"><div class="presence-icon" aria-hidden="true"><span></span></div><div><span class="presence-label">人员活动检测</span><strong id="presence-title">等待实时数据</strong><p id="csi-detection">CSI 未连续采集，暂无法判断人员活动。</p></div></div>
+            <div class="csi-stats"><div><span>采集序号</span><strong id="csi-count">—</strong></div><div><span>采样率</span><strong id="csi-fps">—</strong></div><div><span>信道变化</span><strong id="csi-score">—</strong></div></div>
+            <div class="row"><p id="csi-time" class="subtle"></p><button id="csi-calibrate" class="secondary">重新静止校准</button></div>
+            <div class="chart-grid"><div class="chart"><h3>多帧子载波幅度</h3><p>两个接收通道 · 实际 CSI 幅度曲线</p><canvas id="csi-wave" aria-label="多帧子载波幅度曲线"></canvas></div>
+              <div class="chart"><h3>时频热力图</h3><p>横向子载波，纵向采集帧</p><canvas id="csi-heat" aria-label="CSI 时频热力图"></canvas></div>
+              <div class="chart wide"><h3>信道变化趋势</h3><p>相邻帧归一化幅度差异</p><canvas id="csi-motion" aria-label="信道变化趋势"></canvas></div></div>
+            <p class="subtle">实时帧经 WireGuard 连续上传，网页使用 SSE 更新。静止人员可能无法识别。</p>
+          </section>
+          <section id="ai" class="panel section">
+            <div class="section-head"><div><h2>Astra AI 管家</h2><p>本地 NPU、决策记录、云端 Pi Agent 与任务响应</p></div><span id="agent-state" class="status-pill">—</span></div>
+            <div class="split"><div class="inner"><h3>边缘小模型</h3><dl id="npu-details" class="kv"></dl><div id="npu-decision" class="report">等待本地模型决策记录</div></div>
+            <div class="inner"><h3>Pi Agent</h3><dl id="agent-details" class="kv"></dl><div id="environment-state" class="report">等待事件</div></div></div>
+            <form id="agent-form"><label for="agent-input">向 Astra 提问或请求分析</label><textarea id="agent-input" maxlength="1000" required placeholder="例如：分析家庭网络当前状态，给出处理建议。"></textarea><button class="primary" id="agent-send">提交给 Pi Agent</button><p class="subtle">通过板端队列执行，受现有 API 预算和内存策略保护。</p></form>
+            <div class="row"><h3>AI 任务与回复</h3><button id="event-test" class="secondary">发送模拟异常事件</button></div>
+            <div id="task-list" class="reports"></div>
+          </section>
+          <section id="controller" class="panel section">
+            <div class="section-head"><div><h2>Controller 调度中心</h2><p>单 Node 进程、Worker 线程、任务与资源监控</p></div><button id="probe" class="secondary">板端状态检查</button></div>
+            <div class="metric-grid small"><article class="metric inner"><span>Node PID</span><strong id="controller-pid">—</strong></article><article class="metric inner"><span>Node RSS</span><strong id="controller-rss">—</strong></article><article class="metric inner"><span>消息已处理</span><strong id="controller-bus">—</strong></article><article class="metric inner"><span>资源压力</span><strong id="controller-pressure">—</strong></article></div>
+            <h3>功能与控制</h3><div id="worker-table" class="table-wrap"></div>
+            <div class="controls"><button id="csi-on" class="secondary">启动 CSI 状态线程</button><button id="csi-off" class="secondary">停止 CSI 状态线程</button><button data-module="npu" data-enabled="true" class="secondary">启动 NPU</button><button data-module="npu" data-enabled="false" class="secondary">停止 NPU</button><button data-module="cloud" data-enabled="true" class="secondary">启用 Pi Agent</button><button data-module="cloud" data-enabled="false" class="secondary">暂停 Pi Agent</button><button data-scheduler="true" class="secondary">恢复任务消费</button><button data-scheduler="false" class="secondary">暂停任务消费</button></div>
+            <h3>调度任务</h3><div id="scheduler-table" class="table-wrap"></div>
+            <h3>远程命令回执</h3><p id="command-status"></p><div id="command-table" class="table-wrap"></div>
+          </section>
+          <section id="logs" class="panel section">
+            <div class="section-head"><div><h2>日志与汇报</h2><p>板端最近事件、模型调用与错误记录</p></div><select id="log-filter" aria-label="日志级别"><option value="all">全部级别</option><option value="warn">警告</option><option value="error">错误</option><option value="info">信息</option></select></div>
+            <div id="event-list" class="events"></div>
+            <details><summary>结构化设备状态</summary><pre id="telemetry"></pre></details>
+          </section>
+        </div>
+      </div>
+    </section>
+    <p id="message" role="status" class="notice"></p>
+    <footer>ASTRAROUTER · EDGE AI HOME GATEWAY</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
 </body></html>

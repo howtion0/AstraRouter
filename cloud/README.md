@@ -105,3 +105,13 @@ The page renders per-antenna amplitude curves, a time-frequency heatmap, adjacen
 Use only the existing authorized, bounded hardware capture procedure in [CSI live lab](../src/csi-worker/live/README.md), with its stock driver rollback. The cloud page does not start a driver experiment automatically. The time-sensitive driver trial still has its original 20-minute limit; the normal WireGuard device service continues independently.
 
 [Physical board and CSI streaming verification](../docs/evidence/integration/cloud-rk3576-20261223.md).
+
+## Web control center and AI
+
+The account-bound Web console provides device/uplink/AP/peer information, WireGuard counters, CSI, model and decision status, cloud task results, controller resource metrics, worker controls, scheduler controls and recent redacted runtime logs. Access is available from an ordinary mobile or desktop browser. The device API now carries bounded, curated diagnostic detail in its normal sync response. Raw credentials and arbitrary shell execution are excluded.
+
+The cloud device service also listens on the WireGuard-only address `10.88.0.1:18443` for a fixed-destination opaque TCP relay to `api.deepseek.com:443`. The board verifies the original DeepSeek TLS certificate with SNI. The relay accepts only the enrolled board IP. Use the private board service override `ASTRA_DEEPSEEK_TLS_FORWARD_HOST=10.88.0.1` and port 18443; never publish that port to the Internet.
+
+The portal can queue a user question for the Pi SDK or send a clearly marked simulated critical event to the actual controller message bus. Cloud requests remain subject to the existing durable rate/budget rules. AI output and command acknowledgements are displayed separately.
+
+On 2026-12-23 an isolated authorized account sent the simulated critical event through the real Web control handler. The board's local **rule-fallback** classified it as wake, persisted and announced the wake task, and the real Pi SDK called DeepSeek Flash over WireGuard. The result recorded status pass, HTTP 200 and 2720 ms. This verifies the wake path but does not establish successful NPU reasoning for this event.

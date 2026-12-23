@@ -9,7 +9,7 @@ fi
 install -d -m 0755 /opt/astrarouter-cloud
 install -d -o root -g astracloud -m 0750 /var/lib/astrarouter-cloud /var/lib/astrarouter-cloud/devices
 install -d -o astracloud -g astracloud -m 0700 /var/lib/astrarouter-cloud/state
-install -m 0644 dist/server.js /opt/astrarouter-cloud/server.js
+install -m 0644 dist/server.js dist/deepseek-relay.js /opt/astrarouter-cloud/
 printf '{"type":"module"}\n' > /opt/astrarouter-cloud/package.json
 install -m 0755 deploy/enroll-board.py /opt/astrarouter-cloud/enroll-board.py
 install -m 0644 deploy/astrarouter-cloud.service /etc/systemd/system/astrarouter-cloud.service

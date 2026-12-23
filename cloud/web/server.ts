@@ -112,8 +112,10 @@ function queueControl(username:string, data:Json) {
   if(!current.device||!current.device.online)throw new HttpError(409,"设备离线");
   const type=data.action;
   let payload:Json={};
-  if(type==="module.set"&&data.module==="csi"&&typeof data.enabled==="boolean")payload={module:"csi",enabled:data.enabled};
-  else if(type!=="status.read")throw new HttpError(400,"不支持的控制操作");
+  if(type==="module.set"&&["csi","npu","cloud"].includes(String(data.module))&&typeof data.enabled==="boolean")payload={module:data.module,enabled:data.enabled};
+  else if(type==="scheduler.set"&&typeof data.enabled==="boolean")payload={enabled:data.enabled};
+  else if(type==="agent.request"&&typeof data.text==="string"&&data.text.trim().length>0&&data.text.length<=1000)payload={text:data.text.trim()};
+  else if(!["status.read","event.test"].includes(String(type)))throw new HttpError(400,"不支持的控制操作");
   const existing=commands(current.device.id);
   const summary=current.device.commands??[];
   const pending=existing.filter(c=>summary.some(v=>v.id===c.id&&v.outcome==="pending"));
