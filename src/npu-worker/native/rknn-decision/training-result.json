@@ -1,0 +1,16 @@
+{
+  "seed": 3576,
+  "trainingCount": 4096,
+  "syntheticHoldoutCount": 768,
+  "syntheticAccuracy": 1.0,
+  "features": [
+    "routine",
+    "observation",
+    "alert",
+    "complexity",
+    "severity",
+    "motion",
+    "repeated",
+    "unknown"
+  ]
+}

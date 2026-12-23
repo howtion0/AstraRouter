@@ -183,9 +183,9 @@ function renderDashboard(device){
   table("network-table",["接口","状态","IPv4","RX","TX"],(net.interfaces||[]).map(i=>[i.name,i.state,(i.addresses||[]).join(", "),fmtSize(i.rxBytes),fmtSize(i.txBytes)]));
   table("client-table",["终端","内网 IP","RSSI","RX","TX"],(net.clients||[]).map(i=>[i.id,i.address||"—",i.signalDbm!=null?i.signalDbm+" dBm":"—",fmtSize(i.rxBytes),fmtSize(i.txBytes)]));
   const models=ai.models||[];
-  kv("npu-details",[["RKLLM 服务",phase(ai.nativeStatus)],["当前模型",models[0]?.name||"—"],["模型大小",fmtSize(models[0]?.sizeBytes)],["服务内存",fmtSize(ai.nativeMemoryBytes)],["NPU Worker",phase(status.modules?.npu)]]);
+  kv("npu-details",[["RKLLM 服务",phase(ai.nativeStatus)],["RKLLM 当前模型",models[0]?.name||"—"],["模型大小",fmtSize(models[0]?.sizeBytes)],["服务内存",fmtSize(ai.nativeMemoryBytes)],["NPU Worker",phase(status.modules?.npu)]]);
   const decision=ai.decision;
-  $("npu-decision").textContent=decision?[({"rknn-npu":"RKNN 硬件推理","rkllm":"RKLLM 语言模型","rule-fallback":"规则兜底"}[decision.engine]||decision.engine||"本地决策"),actionName(decision.action),decision.stage||"",decision.confidence!=null?"置信度 "+(decision.confidence*100).toFixed(1)+"%":"",decision.reason||"",fmtDate(decision.at)].filter(Boolean).join(" · "):"等待本地小模型决策记录";
+  $("npu-decision").textContent=decision?[({"rknn-npu":"RKNN 硬件推理","rkllm":"RKLLM 语言模型","rule-fallback":"规则兜底"}[decision.engine]||decision.engine||"本地决策"),actionName(decision.action),decision.stage||"",decision.confidence!=null?"置信度 "+(decision.confidence*100).toFixed(1)+"%":"",decision.runMicros!=null?"NPU "+decision.runMicros+" µs":"",decision.reason||"",fmtDate(decision.at)].filter(Boolean).join(" · "):"等待本地小模型决策记录";
   $("agent-state").textContent=ctrl.agentBusy?"● 正在推理":ctrl.cloudEnabled?"可按需唤醒":"已暂停";
   kv("agent-details",[["云端调用",yes(ctrl.cloudEnabled)],["当前工作",ctrl.agentBusy?"推理中":"空闲"],["待执行任务",numberOrDash((ai.tasks||[]).filter(t=>["pending","processing"].includes(t.status)).length)]]);
   $("environment-state").textContent=ai.environment?[ai.environment.kind,ai.environment.summary].join(" · "):"等待环境事件";

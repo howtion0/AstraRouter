@@ -14,13 +14,18 @@ int main(int argc,char **argv){
     rknn_context ctx=0;
     int ret=rknn_init(&ctx,argv[1],0,0,NULL);
     if(ret!=RKNN_SUCC){fprintf(stderr,"rknn_init=%d\n",ret);return 3;}
-    rknn_sdk_version version;
-    memset(&version,0,sizeof(version));
-    rknn_query(ctx,RKNN_QUERY_SDK_VERSION,&version,sizeof(version));
+    rknn_tensor_attr attr;
+    memset(&attr,0,sizeof(attr));
+    ret=rknn_query(ctx,RKNN_QUERY_INPUT_ATTR,&attr,sizeof(attr));
+    if(ret!=RKNN_SUCC||attr.n_dims!=4||attr.fmt!=RKNN_TENSOR_NHWC||
+       attr.dims[0]!=1||attr.dims[1]!=1||attr.dims[2]!=1||attr.dims[3]!=8){
+        fprintf(stderr,"unexpected RKNN input shape or format\n");rknn_destroy(ctx);return 4;
+    }
     rknn_input input;
     memset(&input,0,sizeof(input));
-    input.index=0;input.buf=features;input.size=sizeof(features);input.type=RKNN_TENSOR_FLOAT32;input.fmt=RKNN_TENSOR_NCHW;
-    if((ret=rknn_inputs_set(ctx,1,&input))!=RKNN_SUCC||(ret=rknn_run(ctx,NULL))!=RKNN_SUCC){
+    input.index=0;input.buf=features;input.size=sizeof(features);input.type=RKNN_TENSOR_FLOAT32;input.fmt=RKNN_TENSOR_NHWC;
+    ret=rknn_inputs_set(ctx,1,&input);
+    if(ret!=RKNN_SUCC||(ret=rknn_run(ctx,NULL))!=RKNN_SUCC){
         fprintf(stderr,"rknn_run=%d\n",ret);rknn_destroy(ctx);return 4;
     }
     rknn_output output;
