@@ -6,7 +6,7 @@ An independent, lightweight control plane for AstraRouter. Debian 12, the kernel
 
 The RK3576 initiates WireGuard to the public Linux hub on UDP 51876. The hub has VPN address 10.88.0.1, with the first board assigned 10.88.0.2. The device API binds to 10.88.0.1:18080 and receives requests only over a private route. No default route or general IP forwarding is configured by the hub script.
 
-The independent browser portal implements account registration, login, device binding and a dashboard with device status. Browser authentication is separate from device enrollment. The browser cannot obtain the board token or the WireGuard private keys. Users can open an HTTPS page in a standard mobile browser. Browser task submission and board execution remain to be integrated.
+The independent browser portal implements account registration, login, device binding and a dashboard with device status. Browser authentication is separate from device enrollment. The browser cannot obtain the board token or the WireGuard private keys. Users can open an HTTPS page in a standard mobile browser. The owner can submit a board status check or start/stop the existing CSI diagnostics Worker; commands are queued, delivered through the WireGuard device API and acknowledged after controller execution. The browser also displays a separate live CSI frame stream from the active, bounded hardware experiment.
 
 ## Build and install
 
@@ -32,7 +32,7 @@ To enroll the board, obtain only its public key from the board and run on the cl
 sudo /opt/astrarouter-cloud/enroll-board.py BOARD_PUBLIC_KEY YOUR_HUB_HOST:51876
 ```
 
-This creates an enrollment file at `/root/astrarouter-cloud-enrollment/rk3576.json`. It contains the private device API token and must be securely transmitted to the board, never committed. Existing enrollment and keys are preserved. The server stores only a token hash. The board client must configure the new endpoint and hub public key in its existing managed WireGuard backend, then use the separate API token. The board-side automatic synchronization loop remains to be integrated.
+This creates an enrollment file at `/root/astrarouter-cloud-enrollment/rk3576.json`. It contains the private device API token and must be securely transmitted to the board, never committed. Existing enrollment and keys are preserved. The server stores only a token hash. The board client must configure the new endpoint and hub public key in its existing managed WireGuard backend, then use the separate API token. The board-side synchronization loop is in `src/tailscaled/cloud-sync.ts` and runs within the existing tunnel Worker. Copy the private enrollment record to `/var/lib/astra-router/tunnel/cloud.json` with mode 0600 and set the existing managed backend endpoint and hub public key. It polls automatically when the tunnel is running, persists the desired revision and command acknowledgements, and uses the controller API for idempotent operations.
 
 ## Protocol v1
 
@@ -47,7 +47,7 @@ This creates an enrollment file at `/root/astrarouter-cloud-enrollment/rk3576.js
 }
 ```
 
-The response includes `revision`, `desired`, pending `tasks`, `pollAfterMs` (30000), and `serverTime`. The server accepts acknowledgements with a task ID and outcome `completed` or `failed`. The server records acknowledgements and excludes completed/expired tasks. The device should persist completed task IDs before reporting acknowledgements to avoid repeating actions after a restart. Desired configuration and task payloads must be validated by the board before application. Device IDs, task IDs, status fields, body size, queue length and connection counts are bounded. An operator can edit the root-owned device configuration JSON by atomic replacement while preserving IDs and incrementing the revision for changes to desired configuration; a browser administration API is planned.
+The response includes `revision`, `desired`, pending `tasks`, `pollAfterMs` (10000), and `serverTime`. The server accepts acknowledgements with a task ID and outcome `completed` or `failed`. The server records acknowledgements and excludes completed/expired tasks. The device should persist completed task IDs before reporting acknowledgements to avoid repeating actions after a restart. Desired configuration and task payloads must be validated by the board before application. Device IDs, task IDs, status fields, body size, queue length and connection counts are bounded. An operator can edit the root-owned device configuration JSON by atomic replacement while preserving IDs and incrementing the revision for changes to desired configuration; a browser administration API is planned.
 
 ## Verification
 
@@ -94,4 +94,14 @@ sudo /opt/astrarouter-web/create-claim.py
 
 Provide the binding code from the mode-0600 file printed by the script to the device owner via a private channel; the cloud web service only receives its hash on disk. Existing claims are preserved. The associated device status is displayed only to the owner. Run `python3 cloud/tests/web-smoke.py` on the deployed server to test registration, login, binding, authentication and logout in an isolated state directory.
 
-Verified 2026-12-23: the production public HTTPS portal and CSS returned HTTP 200, an unauthenticated session request returned HTTP 401, and an isolated test of the deployed web release passed registration, password hashing, session authentication, invalid claim and cross-origin rejection, binding with synthetic device status, logout and login. The real board has not yet enrolled.
+Verified 2026-12-23: the production public HTTPS portal and CSS returned HTTP 200, an unauthenticated session request returned HTTP 401, and an isolated test of the deployed web release passed registration, password hashing, session authentication, invalid claim and cross-origin rejection, binding with synthetic device status, logout and login. The physical RK3576 was subsequently enrolled and verified through the public UDP WireGuard endpoint. After a full board reboot a new boot ID appeared in cloud telemetry without manual tunnel startup. The device retains its existing default route and Node process architecture. A separately registered test account sent a status query and disabled/re-enabled the actual CSI diagnostics Worker through the cloud, with completed acknowledgements and final running state. A user account also bound the physical board and issued completed control commands.
+
+## Live CSI
+
+The tunnel Worker uses a 500 ms timer to upload newly captured, de-identified amplitude matrices through `POST /v1/csi`. The device API authenticates the VPN IP and token, accepts bounded batches of up to 40 frames, and maintains the most recent 64 frames in the cloud service's tmpfs runtime directory. The browser portal authorizes its owner session and streams fresh batches through Server-Sent Events (`GET /api/csi-stream`), closing slow clients after bounded backpressure. The ordinary device status and control synchronization stays at about ten seconds.
+
+The page renders per-antenna amplitude curves, a time-frequency heatmap, adjacent-frame normalized change score and an optional still-environment calibration. The score describes channel change; it is not a validated human-presence classifier. When the hardware experiment stops, the browser changes to a historical snapshot or waiting state. The CSI diagnostics Worker switches are distinct from the experimental capture service.
+
+Use only the existing authorized, bounded hardware capture procedure in [CSI live lab](../src/csi-worker/live/README.md), with its stock driver rollback. The cloud page does not start a driver experiment automatically. The time-sensitive driver trial still has its original 20-minute limit; the normal WireGuard device service continues independently.
+
+[Physical board and CSI streaming verification](../docs/evidence/integration/cloud-rk3576-20261223.md).

@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { randomBytes, scrypt, timingSafeEqual, createHash } from "node:crypto";
+import { randomBytes, randomUUID, scrypt, timingSafeEqual, createHash } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -9,6 +9,8 @@ const deviceRoot = process.env.ASTRA_CLOUD_STATE || "/var/lib/astrarouter-cloud"
 const assets = process.env.ASTRA_WEB_ASSETS || "/opt/astrarouter-web";
 const origin = process.env.ASTRA_WEB_ORIGIN || "https://petanything.net";
 const secureCookie = origin.startsWith("https:");
+const streamDir=process.env.ASTRA_CSI_STREAM_DIR||join(deviceRoot,"state","csi-stream");
+let streams=0;
 const derive = promisify(scrypt);
 const sessionDuration = 8 * 60 * 60 * 1000;
 const usernamePattern = /^[a-zA-Z0-9][a-zA-Z0-9_-]{2,31}$/;
@@ -89,14 +91,40 @@ function credentials(data: Json) {
   }
   return { username: data.username.toLowerCase(), password: data.password };
 }
+type Command = {id:string; type:string; payload:Json; expiresAt:number};
+function commands(device:string): Command[] {
+  try { return JSON.parse(readFileSync(join(deviceRoot,"state","commands",device+".json"),"utf8")); }
+  catch(error) { if((error as NodeJS.ErrnoException).code==="ENOENT")return []; throw error; }
+}
 function deviceStatus(username: string) {
   const device = load().accounts[username]?.device;
   if (!device) return { username, device: null };
   try {
     const state = JSON.parse(readFileSync(join(deviceRoot, "state", device + ".json"), "utf8"));
     const seen = Date.parse(state.lastSeen);
-    return { username, device: { id: device, online: Number.isFinite(seen) && Date.now() - seen < 90_000, lastSeen: state.lastSeen, status: state.status } };
-  } catch { return { username, device: { id: device, online: false } }; }
+    const recent = commands(device).map(c=>({id:c.id,type:c.type,payload:c.payload,
+      outcome:state.acknowledgements?.[c.id]||(c.expiresAt<Date.now()?"expired":"pending")}));
+    return { username, device: { id: device, online: Number.isFinite(seen) && Date.now() - seen < 90_000, lastSeen: state.lastSeen, status: state.status, commands:recent } };
+  } catch { return { username, device: { id: device, online: false, commands:[] } }; }
+}
+function queueControl(username:string, data:Json) {
+  const current=deviceStatus(username);
+  if(!current.device||!current.device.online)throw new HttpError(409,"设备离线");
+  const type=data.action;
+  let payload:Json={};
+  if(type==="module.set"&&data.module==="csi"&&typeof data.enabled==="boolean")payload={module:"csi",enabled:data.enabled};
+  else if(type!=="status.read")throw new HttpError(400,"不支持的控制操作");
+  const existing=commands(current.device.id);
+  const summary=current.device.commands??[];
+  const pending=existing.filter(c=>summary.some(v=>v.id===c.id&&v.outcome==="pending"));
+  if(pending.length>=4)throw new HttpError(429,"等待现有命令执行");
+  if(pending.some(c=>c.type===type&&JSON.stringify(c.payload)===JSON.stringify(payload)))throw new HttpError(409,"相同命令正在执行");
+  const command:Command={id:randomUUID(),type:String(type),payload,expiresAt:Date.now()+120000};
+  const recent=existing.filter(c=>!pending.some(p=>p.id===c.id)).slice(-(15-pending.length));
+  const path=join(deviceRoot,"state","commands",current.device.id+".json");
+  writeFileSync(path+".tmp",JSON.stringify([...recent,...pending,command]),{mode:0o600});
+  renameSync(path+".tmp",path);
+  return {id:command.id,outcome:"pending"};
 }
 function bind(username: string, code: unknown) {
   if (typeof code !== "string" || !/^[a-f0-9]{32}$/.test(code)) throw new HttpError(400, "请输入设备绑定码");
@@ -110,6 +138,36 @@ function bind(username: string, code: unknown) {
   db.bindings[claim.id] = username;
   db.accounts[username]!.device = claim.id;
   save(db);
+}
+function csiStream(req:IncomingMessage,res:ServerResponse){
+  const username=account(req),device=load().accounts[username]?.device;
+  if(!device||!usernamePattern.test(device))throw new HttpError(403,"请先绑定设备");
+  if(streams>=8)throw new HttpError(429,"实时连接数已满");
+  streams++;
+  res.writeHead(200,{"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-cache, no-transform","X-Accel-Buffering":"no","Connection":"keep-alive"});
+  res.flushHeaders();
+  res.write("retry: 1500\n\n");
+  let last=0,heartbeat=Date.now(),closed=false,offlineSent=false,blockedSince=0;
+  const send=(data:string)=>{if(!res.write(data))blockedSince=Date.now();};
+  res.on("drain",()=>{blockedSince=0;});
+  const timer=setInterval(()=>{
+    try{
+      if(blockedSince){if(Date.now()-blockedSince>3000)res.destroy();return;}
+      if(account(req)!==username||load().accounts[username]?.device!==device){res.end();return;}
+      let snapshot:Json|undefined;
+      try{snapshot=JSON.parse(readFileSync(join(streamDir,device+".json"),"utf8"));}catch(error){if((error as NodeJS.ErrnoException).code!=="ENOENT")throw error;}
+      const received=Number(snapshot?.receivedAt??0);
+      if(snapshot&&received>last&&Date.now()-received<3000){
+        last=received;offlineSent=false;
+        send("event: csi\ndata: "+JSON.stringify(snapshot)+"\n\n");
+      }else if(Date.now()-received>=3000&&!offlineSent){
+        offlineSent=true;
+        send("event: waiting\ndata: {}\n\n");
+      }
+      if(Date.now()-heartbeat>=10000){heartbeat=Date.now();send(": heartbeat\n\n");}
+    }catch{res.end();}
+  },250);
+  res.on("close",()=>{if(!closed){closed=true;clearInterval(timer);streams--;}});
 }
 const staticFiles: Record<string, [string, string]> = {
   "/": ["index.html", "text/html; charset=utf-8"],
@@ -128,11 +186,12 @@ const server = createServer(async (req, res) => {
       res.end(readFileSync(join(assets, file[0])));
       return;
     }
+    if (req.method === "GET" && url === "/api/csi-stream") { csiStream(req,res); return; }
     if (req.method === "GET" && url === "/api/session") {
       json(res, 200, deviceStatus(account(req)));
       return;
     }
-    if (req.method !== "POST" || !["/api/register", "/api/login", "/api/logout", "/api/bind"].includes(url)) throw new HttpError(404, "页面不存在");
+    if (req.method !== "POST" || !["/api/register", "/api/login", "/api/logout", "/api/bind", "/api/control"].includes(url)) throw new HttpError(404, "页面不存在");
     if (req.headers.origin !== origin) throw new HttpError(403, "Invalid origin");
     if (url === "/api/logout") {
       const token = cookie(req);
@@ -142,6 +201,7 @@ const server = createServer(async (req, res) => {
     }
     rate(req);
     const data = await requestBody(req);
+    if (url === "/api/control") { json(res,202,queueControl(account(req),data)); return; }
     if (url === "/api/bind") {
       bind(account(req), data.code);
       json(res, 200, deviceStatus(account(req))); return;

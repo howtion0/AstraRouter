@@ -11,7 +11,16 @@
   </section>
   <section id="dashboard" class="panel" hidden>
    <div class="row"><h2 id="welcome"></h2><button id="logout" class="tab">退出</button></div>
-   <div id="device" hidden><p class="eyebrow">我的设备</p><div class="row"><strong id="device-id"></strong><span id="device-status"></span></div><p id="device-time"></p><pre id="telemetry"></pre><button id="refresh" class="primary">刷新状态</button></div>
+   <div id="device" hidden><p class="eyebrow">我的设备</p><div class="row"><strong id="device-id"></strong><span id="device-status"></span></div><p id="device-time"></p><pre id="telemetry"></pre><button id="refresh" class="primary">刷新显示</button><div class="controls"><button id="csi-on" class="secondary">启动 CSI 状态线程</button><button id="csi-off" class="secondary">停止 CSI 状态线程</button><button id="probe" class="secondary">板端状态检查</button></div><p id="command-status"></p></div>
+   <section id="csi-panel" class="csi-panel" hidden>
+     <div class="row"><h2>CSI 实时感知</h2><span id="csi-mode" class="csi-mode">等待数据</span></div>
+     <div class="csi-stats"><div><span>采集序号</span><strong id="csi-count">—</strong></div><div><span>采样率</span><strong id="csi-fps">—</strong></div><div><span>信道变化</span><strong id="csi-score">—</strong></div></div>
+     <p id="csi-time" class="subtle"></p><button id="csi-calibrate" class="secondary">静止校准</button><p id="csi-detection" class="subtle">等待校准</p>
+     <div class="chart"><h3>多帧子载波幅度</h3><p>两个接收通道 · 实际 CSI 幅度曲线</p><canvas id="csi-wave" aria-label="多帧子载波幅度曲线"></canvas></div>
+     <div class="chart"><h3>时频热力图</h3><p>横向为子载波，纵向为采集帧</p><canvas id="csi-heat" aria-label="CSI 时频热力图"></canvas></div>
+     <div class="chart"><h3>信道变化趋势</h3><p>相邻帧归一化幅度差异</p><canvas id="csi-motion" aria-label="信道变化趋势"></canvas></div>
+     <p class="subtle">实时帧经 WireGuard 连续上传，网页使用 SSE 更新。未校准的变化分数仅表示信号波动。</p>
+   </section>
    <form id="bind-form"><p>输入路由器绑定码，将设备关联到你的账号。</p><label>绑定码<input name="code" autocomplete="off" required minlength="32" maxlength="32"></label><button class="primary">绑定设备</button></form>
   </section>
   <p id="message" role="status"></p>

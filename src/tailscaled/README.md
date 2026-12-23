@@ -12,7 +12,7 @@
 - 本目录已跟踪的控制源码、配置脚本和测试与板端逐文件 SHA256 一致。最新证据：[current-installation.json](evidence/current-installation.json)。旧 preflight 日志保留安装前状态，不代表当前未安装。
 - 本次进程 RSS 约 6 MiB，仅为采样值；不是满负载预算。TypeScript 隧道 worker 在 Controller 的同一个 Node 进程中；原生 `wireguard-go` 是独立子进程。
 
-尚未验证公网阿里云、手机完整 VPN、家庭子网转发、吞吐和长期稳定性。当前代码不会自动改默认路由或开启家庭转发。
+2026-12-23 已验证真实阿里云公网 WireGuard、板端重启自动连接、网页注册绑定和控制回执。云端通过 HTTPS 网页呈现设备状态及实时 CSI 流，手机无需加入 VPN。手机完整 VPN、家庭子网转发、吞吐和长期稳定性仍待验收。当前代码不会自动改默认路由或开启家庭转发。
 
 ## 文件入口
 
@@ -57,3 +57,5 @@ ps -C wireguard-go -o pid,rss,etime,comm
 ```
 
 不要公开 `wg showconf`、私钥文件或完整私有配置。模块由 `astra-runtime.service` 统一管理，不另启动第二套 `wg-quick` 服务争用同一接口。
+
+云端设备同步和 CSI 帧流入口见 [cloud-sync.ts](cloud-sync.ts) 和 [csi-snapshot.ts](csi-snapshot.ts)。云端部署说明见 [cloud](../../cloud/README.md)。

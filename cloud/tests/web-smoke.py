@@ -25,6 +25,7 @@ def main():
         state.mkdir()
         devices = root / "device/state"
         devices.mkdir(parents=True)
+        (devices / "commands").mkdir()
         code = secrets.token_hex(16)
         (state / "claim.json").write_text(json.dumps({"id":"rk3576","codeHash":hashlib.sha256(code.encode()).hexdigest()}))
         (devices / "rk3576.json").write_text(json.dumps({"lastSeen":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"status":{"version":"test"}}))
@@ -72,6 +73,10 @@ def main():
             assert call("/api/bind",{"code":code},client=client,csrf="http://invalid")[0]==403
             status, result=call("/api/bind",{"code":code},client=client)
             assert status==200 and result["device"]["online"]
+            status, command = call("/api/control",{"action":"status.read"},client=client)
+            assert status==202 and command["id"]
+            assert call("/api/control",{"action":"module.set","module":"tunnel","enabled":False},client=client)[0]==400
+            assert call("/api/session",client=client)[1]["device"]["commands"][0]["outcome"]=="pending"
             assert call("/api/logout",{},client=client)[0]==200
             assert call("/api/session",client=client)[0]==401
             assert call("/api/login",{"username":"smoke-user","password":"wrong-password"})[0]==401

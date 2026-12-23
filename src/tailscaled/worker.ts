@@ -5,10 +5,12 @@ import { promisify } from 'node:util';
 import { templates } from './plan.js';
 import { UserspaceBackend, validateBackendConfig } from './backend.js';
 import { join } from 'node:path';
+import { CloudSync } from './cloud-sync.js';
 const directory=process.env.ASTRA_TUNNEL_STATE || '/var/lib/astra-router/tunnel';
 const backend=new UserspaceBackend(directory);
+const cloudSync=new CloudSync(directory);
 const managed=process.env.ASTRA_TUNNEL_MANAGED==='true';
-let inFlight:Promise<void>|undefined, timer:NodeJS.Timeout|undefined, stopping=false, lastConfig='', attempts=0, retryAt=0, configurationError='';
+let inFlight:Promise<void>|undefined, timer:NodeJS.Timeout|undefined, streamTimer:NodeJS.Timeout|undefined, cloudReady=false, stopping=false, lastConfig='', attempts=0, retryAt=0, configurationError='';
 async function reconcile() {
  if(stopping)return;
  const file=join(directory,'backend.json');
@@ -17,18 +19,18 @@ async function reconcile() {
   const raw=await readFile(file,'utf8'), config=validateBackendConfig(JSON.parse(raw));
   if(raw!==lastConfig) {await backend.stop();lastConfig=raw;attempts=0;retryAt=0;}
   if(!config.enabled) {await backend.stop();configurationError='';return;}
-  if((await backend.status()).state!=='running' && attempts<3 && Date.now()>=retryAt) {
-   attempts++;retryAt=Date.now()+60000;await backend.start(config.plan);
+  if((await backend.status()).state!=='running' && Date.now()>=retryAt) {
+   attempts=Math.min(attempts+1,6);retryAt=Date.now()+Math.min(300000,10000*2**(attempts-1));await backend.start(config.plan);attempts=0;
   }
   configurationError='';
  } catch(error) {const e=error as NodeJS.ErrnoException;configurationError=e.code==='ENOENT'?'not_configured':/^[a-z_]{1,50}$/.test(e.message)?e.message:'configuration_unavailable';}
 }
 async function tick() {
  if(inFlight)return;
- inFlight=(async()=>{await reconcile();const data=await status();await writeFile(join(directory,'status.json.tmp'),JSON.stringify(data,null,2),{mode:0o600});await rename(join(directory,'status.json.tmp'),join(directory,'status.json'));parentPort?.postMessage({type:'status',id:'periodic',data});})().catch(()=>{}).finally(()=>{inFlight=undefined;});
+ inFlight=(async()=>{await reconcile();cloudReady=(await backend.status()).state==='running';if(cloudReady)void cloudSync.tick();const data=await status();await writeFile(join(directory,'status.json.tmp'),JSON.stringify(data,null,2),{mode:0o600});await rename(join(directory,'status.json.tmp'),join(directory,'status.json'));parentPort?.postMessage({type:'status',id:'periodic',data});})().catch(()=>{}).finally(()=>{inFlight=undefined;});
  await inFlight;
 }
-async function shutdown(id?:string) {stopping=true;clearInterval(timer);await inFlight;await backend.stop();parentPort?.postMessage({type:'shutdown',id,ok:true});parentPort?.close();}
+async function shutdown(id?:string) {stopping=true;clearInterval(timer);clearInterval(streamTimer);await inFlight;await backend.stop();parentPort?.postMessage({type:'shutdown',id,ok:true});parentPort?.close();}
 const exec = promisify(execFile);
 export async function status() {
   const kernel = (await readFile('/proc/sys/kernel/osrelease','utf8').catch(()=>'' )).trim();
@@ -43,7 +45,7 @@ export async function status() {
   const userspaceCandidate = { backend:'wireguard-go', tunDevicePresent, tunConfigured:/^CONFIG_TUN=[ym]$/m.test(config), installed:wireguardGoInstalled, toolsInstalled:Boolean(wgPath), requiresKernelRebuild:false, runtimeVerified:false, deployed:false };
   const runtime=await backend.status();
   userspaceCandidate.runtimeVerified=runtime.lastHandshake>0;userspaceCandidate.deployed=runtime.state==='running';
-  return { runtime, configurationError, userspaceCandidate, backend:wireguardGoInstalled?'wireguard-go':'kernel-wireguard', kernel, kernelSupport:disabled ? 'disabled' : moduleAvailable ? 'available' : moduleConfigured ? 'module-missing' : 'unknown', toolsInstalled:Boolean(wgPath), ready:Boolean(wgPath) && (moduleAvailable || (wireguardGoInstalled && tunDevicePresent)), deployed:runtime.state==='running', ipv6Supported:false };
+  return { runtime, cloudSync:cloudSync.status(), configurationError, userspaceCandidate, backend:wireguardGoInstalled?'wireguard-go':'kernel-wireguard', kernel, kernelSupport:disabled ? 'disabled' : moduleAvailable ? 'available' : moduleConfigured ? 'module-missing' : 'unknown', toolsInstalled:Boolean(wgPath), ready:Boolean(wgPath) && (moduleAvailable || (wireguardGoInstalled && tunDevicePresent)), deployed:runtime.state==='running', ipv6Supported:false };
 }
 if (parentPort) {
   parentPort.postMessage({ type:'ready', module:'tailscaled', backend:'wireguard-go', protocol:2 });
@@ -59,4 +61,4 @@ if (parentPort) {
   });
 }
 
-if(managed && parentPort) {await mkdir(directory,{recursive:true,mode:0o700});timer=setInterval(()=>void tick(),10000);void tick();}
+if(managed && parentPort) {await mkdir(directory,{recursive:true,mode:0o700});timer=setInterval(()=>void tick(),10000);streamTimer=setInterval(()=>{if(cloudReady&&!stopping)void cloudSync.streamTick();},500);void tick();}

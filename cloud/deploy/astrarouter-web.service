@@ -9,6 +9,7 @@ Group=astracloud
 WorkingDirectory=/opt/astrarouter-web
 ExecStart=/usr/bin/node --max-old-space-size=48 /opt/astrarouter-web/server.js
 Environment=UV_THREADPOOL_SIZE=2
+Environment=ASTRA_CSI_STREAM_DIR=/run/astrarouter-csi
 Restart=on-failure
 RestartSec=5
 MemoryMax=128M
@@ -19,7 +20,7 @@ NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-ReadWritePaths=/var/lib/astrarouter-web
+ReadWritePaths=/var/lib/astrarouter-web /var/lib/astrarouter-cloud/state/commands
 UMask=0077
 
 [Install]

@@ -11,6 +11,9 @@ Group=astracloud
 WorkingDirectory=/opt/astrarouter-cloud
 ExecStart=/usr/bin/node --max-old-space-size=48 /opt/astrarouter-cloud/server.js
 Environment=ASTRA_CLOUD_STATE=/var/lib/astrarouter-cloud
+Environment=ASTRA_CSI_STREAM_DIR=/run/astrarouter-csi
+RuntimeDirectory=astrarouter-csi
+RuntimeDirectoryMode=0700
 Restart=on-failure
 RestartSec=5
 MemoryMax=128M
