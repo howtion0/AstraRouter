@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 archive="${1:?Pass the verified official sub2api_0.2.32_linux_arm64.tar.gz}"
 [[ $(id -u) = 0 && $(uname -m) = aarch64 ]] || { echo 'Use root on ARM64 Debian' >&2; exit 1; }
-[[ $(sha256sum "$archive" | cut -d' ' -f1) = 34ba642c7490214ad1af63e429ce3f814f1a5db7a6b99e7680487fd2b5af381 ]] || { echo 'Sub2API archive hash mismatch' >&2; exit 1; }
+[[ $(sha256sum "$archive" | cut -d' ' -f1) = 34ba642c7490214ad1af63e429ce73c814f1a5db7a6b99e7680487fd2b5af381 ]] || { echo 'Sub2API archive hash mismatch' >&2; exit 1; }
 id astra-tokenhub >/dev/null 2>&1 || useradd --system --home-dir /var/lib/astrarouter-tokenhub/sub2api --shell /usr/sbin/nologin astra-tokenhub
 install -d -m700 /etc/astrarouter-tokenhub
 install -d -m755 /opt/astrarouter-tokenhub

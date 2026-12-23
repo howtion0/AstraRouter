@@ -1,10 +1,10 @@
-param([Parameter(Mandatory=$true)][string]$Endpoint)
+param([Parameter(Mandatory=$true)][string]$Endpoint,[string]$KeyFile)
 $ErrorActionPreference='Stop'
 # The independently issued Key arrives on stdin; never put a Key into a process argument.
-$key=[Console]::ReadLine()
+if($KeyFile){$key=(Get-Content -LiteralPath $KeyFile -Raw).Trim();Remove-Item -LiteralPath $KeyFile -Force}else{$key=[Console]::ReadLine()}
 if ($key -notmatch '^sk-astra-[a-f0-9]{48}$') { throw 'Invalid AstraRouter Key' }
 $uri=[uri]$Endpoint
-if ($uri.Scheme -ne 'http' -or $uri.Port -ne 18084 -or $uri.AbsolutePath.TrimEnd('/') -ne '/v1' -or $uri.Host -notmatch '^10\.(77\.0|42\.76|88\.0)\.\d+$') { throw 'Expected AstraRouter private API URL' }
+if ($uri.Scheme -ne 'http' -or $uri.Port -ne 18084 -or $uri.AbsolutePath.TrimEnd('/') -ne '/v1' -or $uri.Host -notmatch '^(10\.(77\.0|42\.76|88\.0)\.\d+|192\.168\.1\.192)$') { throw 'Expected AstraRouter private API URL' }
 $root=Join-Path $env:USERPROFILE '.pi\agent'
 if(!(Test-Path (Join-Path $root 'settings.json'))){throw 'Pi CLI configuration missing'}
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss'

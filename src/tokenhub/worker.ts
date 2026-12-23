@@ -2,7 +2,7 @@ import {parentPort} from 'node:worker_threads';
 import {createServer,request,type IncomingMessage,type ServerResponse} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {timingSafeEqual} from 'node:crypto';
-import {Sub2Api,type Json} from './sub2api.js';
+import {Sub2Api,httpJson,type Json} from './sub2api.js';
 
 const configPath='/etc/astrarouter-tokenhub/worker.json';
 const file=await stat(configPath);if(file.mode&0o077)throw Error('unsafe_tokenhub_config');
@@ -31,6 +31,6 @@ const data=createServer((req,res)=>{
 });
 for(const server of [data,admin]){server.requestTimeout=15000;server.headersTimeout=5000;server.maxConnections=24;}
 await Promise.all([new Promise<void>((resolve,reject)=>{admin.once('error',reject);admin.listen(18083,'0.0.0.0',resolve);}),new Promise<void>((resolve,reject)=>{data.once('error',reject);data.listen(18084,'0.0.0.0',resolve);})]);
-async function report(id?:string){let healthy=false;try{healthy=(await fetch('http://127.0.0.1:18085/health',{signal:AbortSignal.timeout(2500)})).ok;}catch{}const memory=await readFile('/sys/fs/cgroup/astra-tokenhub.slice/memory.current','utf8').then(Number).catch(()=>null);const available=await readFile('/proc/meminfo','utf8').then(v=>Number(/MemAvailable:\s+(\d+)/.exec(v)?.[1]??0)*1024).catch(()=>0);memoryBlocked=available>0&&available<1024**3;parentPort?.postMessage({type:'status',id,data:{backend:'sub2api',healthy,active,requests,failures,port:18084,memoryBytes:memory,memoryBlocked}});}
+async function report(id?:string){let healthy=false;try{healthy=(await httpJson('http://127.0.0.1:18085/health','GET',undefined,undefined,2500)).status===200;}catch{}const memory=await readFile('/sys/fs/cgroup/astra-tokenhub.slice/memory.current','utf8').then(Number).catch(()=>null);const available=await readFile('/proc/meminfo','utf8').then(v=>Number(/MemAvailable:\s+(\d+)/.exec(v)?.[1]??0)*1024).catch(()=>0);memoryBlocked=available>0&&available<1024**3;parentPort?.postMessage({type:'status',id,data:{backend:'sub2api',healthy,active,requests,failures,port:18084,memoryBytes:memory,memoryBlocked}});}
 parentPort?.postMessage({type:'ready',module:'tokenhub',backend:'sub2api',port:18084});void report();const monitor=setInterval(()=>void report(),10000);monitor.unref();
 parentPort?.on('message',m=>{if(m.type==='status')void report(m.id);if(m.type==='shutdown'){clearInterval(monitor);data.closeAllConnections();admin.closeAllConnections();data.close();admin.close();parentPort?.close();}});

@@ -6,7 +6,7 @@ may occur subject to the existing board-side cloud budget.
 import hashlib,json,os,pathlib,secrets,socket,subprocess,tempfile,time,urllib.request
 root=pathlib.Path("/var/lib/astrarouter-cloud")
 # Use the production service identity so command files retain compatible ownership.
-if root.stat().st_uid != os.geteuid():
+if (root / "state" / "commands").stat().st_uid != os.geteuid():
  raise SystemExit("Run as the cloud service user (astracloud), not root.")
 with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
 with tempfile.TemporaryDirectory(prefix="astra-agent-e2e-") as tmp:

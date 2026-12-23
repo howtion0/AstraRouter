@@ -1,4 +1,5 @@
 import {randomBytes} from 'node:crypto';
+import {request} from 'node:http';
 
 export type Json = Record<string, any>;
 const base = 'http://127.0.0.1:18085/api/v1';
@@ -10,14 +11,22 @@ function rows(value:any):Json[]{return Array.isArray(value)?value:Array.isArray(
 function string(value:unknown,max=100){if(typeof value!=='string'||!value.trim()||value.length>max)throw new Error('invalid_input');return value.trim();}
 function id(value:unknown){const n=Number(value);if(!Number.isSafeInteger(n)||n<1)throw new Error('invalid_id');return n;}
 function limit(value:unknown){const n=Number(value);if(!Number.isFinite(n)||n<0||n>1000)throw new Error('invalid_limit');return n;}
+export function httpJson(url:string,method='GET',payload?:unknown,token?:string,timeout=12000):Promise<{status:number;data:Json}>{
+  return new Promise((resolve,reject)=>{
+    const body=payload===undefined?undefined:JSON.stringify(payload);
+    const req=request(url,{method,signal:AbortSignal.timeout(timeout),headers:{...(token?{Authorization:`Bearer ${token}`}:{}) ,...(body===undefined?{}:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(body)})}},res=>{
+      const chunks:Buffer[]=[];let size=0;res.on('data',chunk=>{size+=chunk.length;if(size>2*1024*1024){req.destroy(Error('response_too_large'));return;}chunks.push(chunk);});
+      res.on('error',reject);res.on('end',()=>{try{resolve({status:res.statusCode??502,data:JSON.parse(Buffer.concat(chunks).toString())});}catch(e){reject(e);}});
+    });req.on('error',reject);req.end(body);
+  });
+}
 export class Sub2Api {
   private jwt='';
   private loginPromise?:Promise<string>;
   constructor(private credentials:{email:string;password:string}){}
   private async raw(path:string,method='GET',payload?:unknown,token?:string){
-    const response=await fetch(base+path,{method,headers:{...(token?{Authorization:`Bearer ${token}`}:{}) ,...(payload===undefined?{}:{'Content-Type':'application/json'})},body:payload===undefined?undefined:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
-    const data=await response.json() as Json;
-    if(!response.ok||data.code!==0)throw new Error('sub2api_'+response.status);
+    const {status,data}=await httpJson(base+path,method,payload,token);
+    if(status!==200&&status!==201||data.code!==0)throw new Error('sub2api_'+status);
     return data.data;
   }
   private async login(){if(!this.loginPromise){this.loginPromise=this.raw('/auth/login','POST',this.credentials).then(d=>{if(typeof d?.access_token!=='string')throw Error('sub2api_auth');return this.jwt=d.access_token;}).finally(()=>{this.loginPromise=undefined;});}return this.loginPromise;}
