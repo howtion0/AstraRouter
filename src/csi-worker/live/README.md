@@ -4,7 +4,7 @@
 
 ## 运行
 
-要求板端是已验证的 LubanCat-3、Linux `6.1.99-rk3576`，原厂 FW72，`~/csi-reviewed-trial/` 内已有固定 SHA256 的 FW71、候选 MVM 和 collector。来源、版本与哈希参见 [FW71 复核](../../../docs/evidence/csi-review/FW71-VERIFICATION.md)。使用有线 SSH 管理通道，并在可短暂停止热点的维护时段操作。最多连接一台经同意的实验终端。
+要求板端是已验证的 LubanCat-3、Linux `6.1.99-rk3576`，原厂 FW72 或已核实的 FW71，`~/csi-reviewed-trial/` 内已有固定 SHA256 的 FW71、候选 MVM 和 collector。来源、版本与哈希参见 [FW71 复核](../../../docs/evidence/csi-review/FW71-VERIFICATION.md)。使用有线 SSH 管理通道，并在可短暂停止热点的维护时段操作。最多连接一台经同意的实验终端。
 
 ```bash
 bash src/csi-worker/live/start-board.sh astra-board
@@ -12,7 +12,7 @@ bash src/csi-worker/live/start-board.sh astra-board
 python3 src/csi-worker/live/server.py /var/lib/astra-csi-trial.motion-<id> --host astra-board
 ```
 
-打开 `http://127.0.0.1:18765/`。终端需保持运行。Mac 可用自己的后台服务管理此进程。板端实验由 systemd 管理，20 分钟自动结束并通过 `ExecStopPost` 恢复原厂固件、模块及原有热点服务；用上面打印的停止命令提前结束。运行前确认不存在另一项驱动试验。载入入口还会以专用互斥锁阻止重复启动。
+打开 `http://127.0.0.1:18765/`。终端需保持运行。Mac 可用自己的后台服务管理此进程。板端实验由 systemd 管理，20 分钟自动结束并通过 `ExecStopPost` 恢复试验开始前的固件版本、原厂模块及原有热点服务；用上面打印的停止命令提前结束。运行前确认不存在另一项驱动试验。载入入口还会以专用互斥锁阻止重复启动。
 
 ## 测试方法
 
